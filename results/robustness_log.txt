@@ -1,0 +1,34 @@
+kitab      B (Table 6 × log-normal)   σ=0.05  tam sıralama 100.0%  QÜERTY+6<PÜŞUD 100.0%  fərq min 4.967
+kitab      B (Table 6 × log-normal)   σ=0.1   tam sıralama 100.0%  QÜERTY+6<PÜŞUD 100.0%  fərq min 2.276
+kitab      B (Table 6 × log-normal)   σ=0.2   tam sıralama  92.6%  QÜERTY+6<PÜŞUD  97.7%  fərq min -3.151
+kitab      A (baza səy + normal)      σ=0.25  tam sıralama 100.0%  QÜERTY+6<PÜŞUD 100.0%  fərq min 0.2769
+kitab      A (baza səy + normal)      σ=0.5   tam sıralama 100.0%  QÜERTY+6<PÜŞUD 100.0%  fərq min 0.1856
+kitab      A (baza səy + normal)      σ=1.0   tam sıralama  96.2%  QÜERTY+6<PÜŞUD 100.0%  fərq min 0.0745
+şərh       B (Table 6 × log-normal)   σ=0.05  tam sıralama 100.0%  QÜERTY+6<PÜŞUD 100.0%  fərq min 4.164
+şərh       B (Table 6 × log-normal)   σ=0.1   tam sıralama 100.0%  QÜERTY+6<PÜŞUD 100.0%  fərq min 1.502
+şərh       B (Table 6 × log-normal)   σ=0.2   tam sıralama  92.3%  QÜERTY+6<PÜŞUD  98.0%  fərq min -3.377
+şərh       A (baza səy + normal)      σ=0.25  tam sıralama 100.0%  QÜERTY+6<PÜŞUD 100.0%  fərq min 0.2591
+şərh       A (baza səy + normal)      σ=0.5   tam sıralama 100.0%  QÜERTY+6<PÜŞUD 100.0%  fərq min 0.1884
+şərh       A (baza səy + normal)      σ=1.0   tam sıralama  94.3%  QÜERTY+6<PÜŞUD 100.0%  fərq min 0.0027
+vikipediya B (Table 6 × log-normal)   σ=0.05  tam sıralama 100.0%  QÜERTY+6<PÜŞUD 100.0%  fərq min 5.679
+vikipediya B (Table 6 × log-normal)   σ=0.1   tam sıralama 100.0%  QÜERTY+6<PÜŞUD 100.0%  fərq min 3.161
+vikipediya B (Table 6 × log-normal)   σ=0.2   tam sıralama  92.8%  QÜERTY+6<PÜŞUD  99.4%  fərq min -2.579
+vikipediya A (baza səy + normal)      σ=0.25  tam sıralama 100.0%  QÜERTY+6<PÜŞUD 100.0%  fərq min 0.2153
+vikipediya A (baza səy + normal)      σ=0.5   tam sıralama 100.0%  QÜERTY+6<PÜŞUD 100.0%  fərq min 0.1538
+vikipediya A (baza səy + normal)      σ=1.0   tam sıralama  96.6%  QÜERTY+6<PÜŞUD  99.9%  fərq min -0.0386
+kitab      QÜERTY-Az  yerini dəyişən  0  basmaların 0.00%
+kitab      PÜŞUD      yerini dəyişən 30  basmaların 95.87%
+kitab      QÜERTY+6   yerini dəyişən 12  basmaların 52.10%
+kitab      Optimal    yerini dəyişən 30  basmaların 91.48%
+şərh       QÜERTY-Az  yerini dəyişən  0  basmaların 0.00%
+şərh       PÜŞUD      yerini dəyişən 30  basmaların 95.70%
+şərh       QÜERTY+6   yerini dəyişən 12  basmaların 51.34%
+şərh       Optimal    yerini dəyişən 30  basmaların 89.39%
+vikipediya QÜERTY-Az  yerini dəyişən  0  basmaların 0.00%
+vikipediya PÜŞUD      yerini dəyişən 30  basmaların 95.95%
+vikipediya QÜERTY+6   yerini dəyişən 12  basmaların 52.15%
+vikipediya Optimal    yerini dəyişən 30  basmaların 90.91%
+Uyğunluq (kitab) 1 dəyişmə (hamısı)     n=  496  Spearman ρ = 0.546
+Uyğunluq (kitab) 6 təsadüfi dəyişmə     n= 2000  Spearman ρ = 0.565
+Uyğunluq (kitab) təsadüfi permutasiya   n= 2000  Spearman ρ = 0.687
+Yazıldı: results/robustness.csv, cost_agreement.csv, moved_letters.csv

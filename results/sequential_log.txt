@@ -1,0 +1,10 @@
+O'Brien–Fleming (Lan–DeMets): informasiya [0.625, 1.0], |z| sərhədləri [np.float64(2.479), 2.004], nominal p [0.0132, 0.045], kumulyativ α [np.float64(0.0132), np.float64(0.05)]
+ssenari: H0 (Δ = 0)  τ_γ: 0.5  təkrar: 400  n (aralıq / yekun): 25 / 40  nominal p sərhədi (aralıq): 0.0132  nominal p sərhədi (yekun): 0.045  25-də dayanma: 0.005  gözlənilən n: 39.9  rədd (iki tərəfli, cəmi): 0.03  sabit n = 25 (α = 0,05): 0.052  sabit n = 40 (α = 0,05): 0.037  dəstəklənir: 0.015  qeyri-müəyyən: 0.0  maraq doğuran effekt yoxdur: 0.985  orta β (yekun n): -0.0006
+ssenari: SESOI (Δ ≈ −0,05)  τ_γ: 0.0  təkrar: 400  n (aralıq / yekun): 25 / 40  nominal p sərhədi (aralıq): 0.0132  nominal p sərhədi (yekun): 0.045  25-də dayanma: 0.352  gözlənilən n: 34.7  güc (cəmi): 0.815  sabit n = 25 (α = 0,05): 0.632  sabit n = 40 (α = 0,05): 0.833  dəstəklənir: 0.815  qeyri-müəyyən: 0.185  maraq doğuran effekt yoxdur: 0.0  orta β (yekun n): -0.0558
+ssenari: SESOI (Δ ≈ −0,05)  τ_γ: 0.5  təkrar: 400  n (aralıq / yekun): 25 / 40  nominal p sərhədi (aralıq): 0.0132  nominal p sərhədi (yekun): 0.045  25-də dayanma: 0.352  gözlənilən n: 34.7  güc (cəmi): 0.86  sabit n = 25 (α = 0,05): 0.69  sabit n = 40 (α = 0,05): 0.87  dəstəklənir: 0.86  qeyri-müəyyən: 0.133  maraq doğuran effekt yoxdur: 0.007  orta β (yekun n): -0.0565
+ssenari: proqnoz (k = 1)  τ_γ: 0.0  təkrar: 400  n (aralıq / yekun): 25 / 40  nominal p sərhədi (aralıq): 0.0132  nominal p sərhədi (yekun): 0.045  25-də dayanma: 0.985  gözlənilən n: 25.2  güc (cəmi): 1.0  sabit n = 25 (α = 0,05): 1.0  sabit n = 40 (α = 0,05): 1.0  dəstəklənir: 1.0  qeyri-müəyyən: 0.0  maraq doğuran effekt yoxdur: 0.0  orta β (yekun n): -0.1629
+ssenari: proqnoz (k = 1)  τ_γ: 0.5  təkrar: 400  n (aralıq / yekun): 25 / 40  nominal p sərhədi (aralıq): 0.0132  nominal p sərhədi (yekun): 0.045  25-də dayanma: 0.98  gözlənilən n: 25.3  güc (cəmi): 1.0  sabit n = 25 (α = 0,05): 1.0  sabit n = 40 (α = 0,05): 1.0  dəstəklənir: 1.0  qeyri-müəyyən: 0.0  maraq doğuran effekt yoxdur: 0.0  orta β (yekun n): -0.1639
+
+real	38m28.169s
+user	0m0.016s
+sys	0m0.015s

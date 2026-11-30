@@ -1,0 +1,19 @@
+﻿korpus,model,σ,təkrar,tam sıralama %,QÜERTY+6 < PÜŞUD %,PÜŞUD − QÜERTY+6 min,PÜŞUD − QÜERTY+6 median
+kitab,B (Table 6 × log-normal),0.05,1000,100.0,100.0,4.967,7.809
+kitab,B (Table 6 × log-normal),0.1,1000,100.0,100.0,2.276,7.755
+kitab,B (Table 6 × log-normal),0.2,1000,92.6,97.7,-3.151,7.97
+kitab,A (baza səy + normal),0.25,1000,100.0,100.0,0.2769,0.3582
+kitab,A (baza səy + normal),0.5,1000,100.0,100.0,0.1856,0.3582
+kitab,A (baza səy + normal),1.0,1000,96.2,100.0,0.0745,0.359
+şərh,B (Table 6 × log-normal),0.05,1000,100.0,100.0,4.164,7.089
+şərh,B (Table 6 × log-normal),0.1,1000,100.0,100.0,1.502,7.037
+şərh,B (Table 6 × log-normal),0.2,1000,92.3,98.0,-3.377,7.417
+şərh,A (baza səy + normal),0.25,1000,100.0,100.0,0.2591,0.3679
+şərh,A (baza səy + normal),0.5,1000,100.0,100.0,0.1884,0.3687
+şərh,A (baza səy + normal),1.0,1000,94.3,100.0,0.0027,0.3617
+vikipediya,B (Table 6 × log-normal),0.05,1000,100.0,100.0,5.679,8.047
+vikipediya,B (Table 6 × log-normal),0.1,1000,100.0,100.0,3.161,8.169
+vikipediya,B (Table 6 × log-normal),0.2,1000,92.8,99.4,-2.579,8.038
+vikipediya,A (baza səy + normal),0.25,1000,100.0,100.0,0.2153,0.3144
+vikipediya,A (baza səy + normal),0.5,1000,100.0,100.0,0.1538,0.3178
+vikipediya,A (baza səy + normal),1.0,1000,96.6,99.9,-0.0386,0.3159

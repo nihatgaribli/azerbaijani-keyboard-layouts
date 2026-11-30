@@ -1,0 +1,93 @@
+﻿model,düzülüş,R (yerini dəyişən basma %),xərc,cəbhədə,yerini dəyişən hərf sayı,o biri ələ keçən hərflər,düzülüş sətri
+A,λ=6.0,0.0,2.2918,True,0,,q ü e r t y u i o p ö ğ /  a s d f g h j k l ı ə /   z x c v b n m ç ş
+A,QÜERTY-Az,0.0,2.2918,True,0,,q ü e r t y u i o p ö ğ /  a s d f g h j k l ı ə /   z x c v b n m ç ş
+A,λ=4.0,0.61,2.2632,True,2,,q ü e r t y u i o p ö j /  a s d f g h ğ k l ı ə /   z x c v b n m ç ş
+A,eyni əl k=1,7.42,2.0471,True,2,,q ü e r t y u i o p ö ğ /  a s d f g h n k l ı ə /   z x c v b j m ç ş
+A,acgöz k=1,8.08,2.0295,True,2,fn,q ü e r t y u i o p ö ğ /  a s d n g h j k l ı ə /   z x c v b f m ç ş
+A,λ=2.0,9.89,1.9533,True,4,fjnq,j ü e r t y u i o p ö ğ /  a s d n g h q k l ı ə /   z x c v b f m ç ş
+A,λ=2.5,9.89,1.9533,True,4,fjnq,j ü e r t y u i o p ö ğ /  a s d n g h q k l ı ə /   z x c v b f m ç ş
+A,λ=3.0,9.89,1.9533,True,4,fjnq,j ü e r t y u i o p ö ğ /  a s d n g h q k l ı ə /   z x c v b f m ç ş
+A,eyni əl k=2,19.53,1.8483,True,4,,q ü e r t y u i o p ö ğ /  a s d f g h n ə l ı k /   z x c v b j m ç ş
+A,acgöz k=2,20.34,1.829,True,4,afkn,q ü e r t y u i o p ö ğ /  k s d n g h j a l ı ə /   z x c v b f m ç ş
+A,λ=1.5,24.28,1.7048,True,9,fn,g ü e r t y u i o p ö j /  a s d n q h k ə l ı f /   z x c v b ç m ğ ş
+A,eyni əl k=3,27.24,1.7298,False,6,,q ü e f t y u i o p ö ğ /  a s d r g h n ə l ı k /   z x c v b j m ç ş
+A,acgöz k=3,30.27,1.6953,True,6,afkn,q ü e r t y u i o p ö ğ /  k s d n g h ə a l ı j /   z x c v b f m ç ş
+A,acgöz k=4,36.18,1.6,True,8,afkmnü,q m e r t y u i o p ö ğ /  k s d n g h ə a l ı j /   z x c v b f ü ç ş
+A,acgöz k=5,41.39,1.5203,True,10,aefkmnyü,q m y r t e u i o p ö ğ /  k s d n g h ə a l ı j /   z x c v b f ü ç ş
+A,eyni əl k=4,42.66,1.6186,False,8,,q ü e f t y u i o p ö ğ /  d s a r g h n ə l ı k /   z x c v b j m ç ş
+A,λ=1.25,44.87,1.4016,True,14,aefghkmnyü,q h m r t ğ u i o p f j /  k s d n y e ə a l ı g /   z x c v b ö ü ç ş
+A,eyni əl k=5,45.87,1.5664,False,10,,q ü e f t y ç i o p ö ğ /  d s a r g h n ə l ı k /   z x c v b j m u ş
+A,λ=0.75,49.6,1.3493,True,17,aefgkmnyüş,q ş m r t ö u i h p f j /  k s d n y e a ə l ı g /   z x c v b ü o ğ ç
+A,λ=1.0,49.6,1.3493,True,17,aefgkmnyüş,q ş m r t ö u i h p f j /  k s d n y e a ə l ı g /   z x c v b ü o ğ ç
+A,eyni əl k=6,50.07,1.527,False,12,,q ü e f g y ç i o p ö ğ /  d s a r t h n ə l ı k /   z x c v b j m u ş
+A,Eyni əl +6,50.07,1.527,False,12,,q ü e f g y ç i o p ö ğ /  d s a r t h n ə l ı k /   z x c v b j m u ş
+A,QÜERTY+6,52.1,1.4461,False,12,aefkmnyü,q m y r t e u h o p ö ğ /  k s d n g i ə a l ı j /   z x c v b f ü ç ş
+A,acgöz k=6,52.1,1.4461,False,12,aefkmnyü,q m y r t e u h o p ö ğ /  k s d n g i ə a l ı j /   z x c v b f ü ç ş
+A,λ=0.6,52.88,1.3271,True,18,aefgkmnyçü,q y k r ç ğ u i ş p f j /  t s d n m o ə a l ı h /   z x c v b ö e ü g
+A,eyni əl k=7,55.28,1.4896,False,14,,q ü e f g y ç i o p ö ğ /  d s a r t m n ə l ı k /   z x c v b j h u ş
+A,eyni əl k=8,58.05,1.4618,False,16,,q c e f g y ç i o p ö ğ /  d s a r t m n ə l ı k /   z x ü v b j h u ş
+A,acgöz k=7,60.03,1.3927,False,14,aefkmnyü,q m y g t e u h o p ö ğ /  k s d n r i ə a l ı j /   z x c v b f ü ç ş
+A,eyni əl k=9,60.94,1.4364,False,17,,q c e f g ç y i o p ö ğ /  d s a r t m n ə l ı k /   z x ü v b j h u ş
+A,eyni əl k=10,61.52,1.4134,False,18,,q c e f g ç y i o p ö j /  d s a r t m n ə l ı k /   z x ü v b ğ h u ş
+A,acgöz k=8,62.27,1.3517,False,15,aefkmnyü,q m y g t e u o h p ö ğ /  k s d n r i ə a l ı j /   z x c v b f ü ç ş
+A,acgöz k=9,63.09,1.3275,False,16,aefkmnyü,q m y g t e u o h p f ğ /  k s d n r i ə a l ı j /   z x c v b ö ü ç ş
+A,eyni əl k=11,64.92,1.3902,False,19,,q c e f g ç y i o p ö j /  s d a r t m n ə l ı k /   z x ü v b ğ h u ş
+A,acgöz k=10,66.37,1.3086,False,17,aefkmnyü,q m y t g e u o h p f ğ /  k s d n r i ə a l ı j /   z x c v b ö ü ç ş
+A,acgöz k=11,66.37,1.2948,True,17,aefkmnyü,q m y t g j u o h p f ğ /  k s d n r i ə a l ı e /   z x c v b ö ü ç ş
+A,eyni əl k=12,67.39,1.3731,False,20,,q c e b g ç y i o p ö j /  s d a r t m n ə l ı k /   z x ü v f ğ h u ş
+A,acgöz k=12,70.17,1.2812,True,19,aefkmnyü,q m y t g j u o h p f ğ /  k s d n r i ə a l ı e /   z x c b v ö ü ç ş
+A,λ=0.5,71.12,1.2218,True,20,aefgkmnyçü,q y s k ç ğ u o h p f j /  t r d n m i ə a l ı g /   z x c v b ö e ü ş
+A,λ=0.4,74.57,1.2047,True,23,aefgkmnxyçüş,q ş s k ç ğ u o x p f j /  t r d n m i ə a l ı h /   z c y v b ö e ü g
+A,λ=0.3,84.32,1.1688,True,26,bcdfhijopqrsuvzöıə,g h e ü ö f b k y c ç ğ /  t i ə a ı s n r l d v /   p x o u j q m z ş
+A,λ=0.2,88.34,1.1607,True,27,bcdfhijopqrsuvzöıə,g h e ü ö f k s y c ç ğ /  t i ə a ı m n r l d v /   p x o u j q b z ş
+A,λ=0.1,90.05,1.1581,True,28,bcdfijopqrsuzöıə,g v e ü ö f k s y c ç ğ /  t i ə a ı m n r l d z /   p x o u j q b ş h
+A,λ=0,91.48,1.1573,True,30,bcdfijopqrsuxzöğıə,g v e ü ö x k s y c ç f /  t i ə a ı m n r l d z /   p ğ o u j q b ş h
+A,Optimal,91.48,1.1573,True,30,bcdfijopqrsuxzöğıə,g v e ü ö x k s y c ç f /  t i ə a ı m n r l d z /   p ğ o u j q b ş h
+A,Optimal (B),94.27,1.2953,False,30,bcdfijkopqrstuvzöğıə,j x ü u o c s t q h v f /  e ə i a k b l r n y ç /   p ğ ö ı g d m z ş
+A,PÜŞUD,95.87,1.8043,False,30,bcekpquxzçış,p ü ş u d b m y o h x j /  g ı s a r n ə l i c ğ /   ç f v t k e q z ö
+B,λ=150,0.0,170.4677,True,0,,q ü e r t y u i o p ö ğ /  a s d f g h j k l ı ə /   z x c v b n m ç ş
+B,QÜERTY-Az,0.0,170.4677,True,0,,q ü e r t y u i o p ö ğ /  a s d f g h j k l ı ə /   z x c v b n m ç ş
+B,λ=62.5,1.57,168.6048,True,2,jz,q ü e r t y u i o p ö ğ /  a s d f g h z k l ı ə /   j x c v b n m ç ş
+B,λ=75,1.57,168.6048,True,2,jz,q ü e r t y u i o p ö ğ /  a s d f g h z k l ı ə /   j x c v b n m ç ş
+B,λ=100,1.57,168.6048,True,2,jz,q ü e r t y u i o p ö ğ /  a s d f g h z k l ı ə /   j x c v b n m ç ş
+B,eyni əl k=1,7.42,169.0451,False,2,,q ü e r t y u i o p ö ğ /  a s d f g h n k l ı ə /   z x c v b j m ç ş
+B,acgöz k=1,8.08,169.589,False,2,fn,q ü e r t y u i o p ö ğ /  a s d n g h j k l ı ə /   z x c v b f m ç ş
+B,eyni əl k=2,19.53,164.1521,True,4,,q ü e r t y u i o p ö ğ /  a s d f g h n ə l ı k /   z x c v b j m ç ş
+B,acgöz k=2,20.34,163.502,True,4,afkn,q ü e r t y u i o p ö ğ /  k s d n g h j a l ı ə /   z x c v b f m ç ş
+B,λ=37.5,25.81,154.3228,True,9,aüğş,q f e r t y k i o p ö j /  ğ s d ş g h l a u ı ə /   z x c v b n m ç ü
+B,λ=50,25.81,154.3228,True,9,aüğş,q f e r t y k i o p ö j /  ğ s d ş g h l a u ı ə /   z x c v b n m ç ü
+B,eyni əl k=3,27.24,162.3134,False,6,,q ü e f t y u i o p ö ğ /  a s d r g h n ə l ı k /   z x c v b j m ç ş
+B,acgöz k=3,30.27,157.7225,False,6,afkn,q ü e r t y u i o p ö ğ /  k s d n g h ə a l ı j /   z x c v b f m ç ş
+B,acgöz k=4,36.18,156.564,False,8,afkmnü,q m e r t y u i o p ö ğ /  k s d n g h ə a l ı j /   z x c v b f ü ç ş
+B,λ=31,38.8,149.5877,True,12,aelçüğ,q ğ f r t y k i o p ö j /  ç s d l g h ş a ə ı e /   z x c v b n m u ü
+B,acgöz k=5,41.39,155.4973,False,10,aefkmnyü,q m y r t e u i o p ö ğ /  k s d n g h ə a l ı j /   z x c v b f ü ç ş
+B,eyni əl k=4,42.66,159.9873,False,8,,q ü e f t y u i o p ö ğ /  d s a r g h n ə l ı k /   z x c v b j m ç ş
+B,λ=25,45.8,147.6191,True,13,aelrçüğş,q f ğ ç t y k i o p ö j /  ş s d l g h r a ə ı e /   z x c v b n m u ü
+B,eyni əl k=5,45.87,159.6035,False,10,,q ü e f t y ç i o p ö ğ /  d s a r g h n ə l ı k /   z x c v b j m u ş
+B,eyni əl k=6,50.07,159.3565,False,12,,q ü e f g y ç i o p ö ğ /  d s a r t h n ə l ı k /   z x c v b j m u ş
+B,Eyni əl +6,50.07,159.3565,False,12,,q ü e f g y ç i o p ö ğ /  d s a r t h n ə l ı k /   z x c v b j m u ş
+B,QÜERTY+6,52.1,153.8204,False,12,aefkmnyü,q m y r t e u h o p ö ğ /  k s d n g i ə a l ı j /   z x c v b f ü ç ş
+B,acgöz k=6,52.1,153.8204,False,12,aefkmnyü,q m y r t e u h o p ö ğ /  k s d n g i ə a l ı j /   z x c v b f ü ç ş
+B,λ=12.5,53.41,146.031,True,17,cdfijkoqrsuxzöıə,j ü e g t y q z c p f ğ /  a ə i ı k h r d l s x /   ö u o v b n m ç ş
+B,λ=15,53.41,146.031,True,17,cdfijkoqrsuxzöıə,j ü e g t y q z c p f ğ /  a ə i ı k h r d l s x /   ö u o v b n m ç ş
+B,λ=19,53.41,146.031,True,17,cdfijkoqrsuxzöıə,j ü e g t y q z c p f ğ /  a ə i ı k h r d l s x /   ö u o v b n m ç ş
+B,eyni əl k=7,55.28,159.4929,False,14,,q ü e f g y ç i o p ö ğ /  d s a r t m n ə l ı k /   z x c v b j h u ş
+B,eyni əl k=8,58.05,158.9011,False,16,,q c e f g y ç i o p ö ğ /  d s a r t m n ə l ı k /   z x ü v b j h u ş
+B,acgöz k=7,60.03,153.7156,False,14,aefkmnyü,q m y g t e u h o p ö ğ /  k s d n r i ə a l ı j /   z x c v b f ü ç ş
+B,eyni əl k=9,60.94,158.6812,False,17,,q c e f g ç y i o p ö ğ /  d s a r t m n ə l ı k /   z x ü v b j h u ş
+B,eyni əl k=10,61.52,157.8039,False,18,,q c e f g ç y i o p ö j /  d s a r t m n ə l ı k /   z x ü v b ğ h u ş
+B,λ=10,62.22,144.9566,True,23,bcdfijopqrstuzöğıə,ö ü e p g y t k b h c ç /  a ı ə i x q r d l s f /   j o u v ğ n m z ş
+B,acgöz k=8,62.27,153.3046,False,15,aefkmnyü,q m y g t e u o h p ö ğ /  k s d n r i ə a l ı j /   z x c v b f ü ç ş
+B,acgöz k=9,63.09,152.7885,False,16,aefkmnyü,q m y g t e u o h p f ğ /  k s d n r i ə a l ı j /   z x c v b ö ü ç ş
+B,eyni əl k=11,64.92,157.3137,False,19,,q c e f g ç y i o p ö j /  s d a r t m n ə l ı k /   z x ü v b ğ h u ş
+B,acgöz k=10,66.37,152.7388,False,17,aefkmnyü,q m y t g e u o h p f ğ /  k s d n r i ə a l ı j /   z x c v b ö ü ç ş
+B,acgöz k=11,66.37,153.7583,False,17,aefkmnyü,q m y t g j u o h p f ğ /  k s d n r i ə a l ı e /   z x c v b ö ü ç ş
+B,eyni əl k=12,67.39,157.2243,False,20,,q c e b g ç y i o p ö j /  s d a r t m n ə l ı k /   z x ü v f ğ h u ş
+B,acgöz k=12,70.17,153.5721,False,19,aefkmnyü,q m y t g j u o h p f ğ /  k s d n r i ə a l ı e /   z x c b v ö ü ç ş
+B,λ=7.5,74.62,143.849,True,25,bcdfijkopqrstuvzöğıə,j p e u o y t b v h c f /  ü i ə a k q r d l s ç /   ğ x ö ı g n m z ş
+B,λ=5,91.1,142.9482,True,28,bcdfijkopqrstuvzöğıə,j p e u o c s t q h v f /  ü i ə a k b l r n y ç /   ğ x ö ı g d m z ş
+B,Optimal,91.48,147.1692,False,30,bcdfijopqrsuxzöğıə,g v e ü ö x k s y c ç f /  t i ə a ı m n r l d z /   p ğ o u j q b ş h
+B,λ=0,94.27,142.8041,True,30,bcdfijkopqrstuvzöğıə,j x ü u o c s t q h v f /  e ə i a k b l r n y ç /   p ğ ö ı g d m z ş
+B,λ=2.5,94.27,142.8041,True,30,bcdfijkopqrstuvzöğıə,j x ü u o c s t q h v f /  e ə i a k b l r n y ç /   p ğ ö ı g d m z ş
+B,Optimal (B),94.27,142.8041,True,30,bcdfijkopqrstuvzöğıə,j x ü u o c s t q h v f /  e ə i a k b l r n y ç /   p ğ ö ı g d m z ş
+B,PÜŞUD,95.87,161.6668,False,30,bcekpquxzçış,p ü ş u d b m y o h x j /  g ı s a r n ə l i c ğ /   ç f v t k e q z ö

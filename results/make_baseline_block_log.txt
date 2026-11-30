@@ -1,0 +1,19 @@
+  blok cümlə: 25
+  hissələr: 13+12
+  hovuz (cəmi): 1808
+  hovuz (sessiya 5 ilə ≥4 hərfli ortaq sözsüz): 613
+  JS(A)+JS(M), yalnız set 0 (bit): 0.1951
+  JS(A)+JS(M), set 0 + seçilmiş blok (bit): 0.0522
+  JS(A)+JS(M), set 0 + təsadüfi blok: median (bit): 0.1527
+  təsadüfi blok: 2,5%: 0.1233
+  JS(A)+JS(M), hissə 1 ilə hissə 2 (bit): 0.3573
+  JS(A)+JS(M), hissələr, ilk qarışdırma (bit): 0.4865
+  A token, hissə 1 / hissə 2: 31 / 29
+  A token, sessiya 0 (set 0 / + blok): 49 / 109
+  A token, sessiya 5 (set 5 + məşq): 109
+  M token, sessiya 0 (set 0 / + blok): 562 / 1294
+  M token, sessiya 5 (set 5 + məşq): 1232
+  A tipi, sessiya 5-dəkilərdən sessiya 0-da olan %: 100.0
+  yazı vaxtı 25 WPM ilə: test (dəq): 8.1
+  yazı vaxtı 25 WPM ilə: blok (dəq): 11.2
+Yazıldı: docs\stimuli\baseline_block.csv, results\baseline_block_summary.csv

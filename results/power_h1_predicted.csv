@@ -1,0 +1,7 @@
+﻿dizayn,məlumat,τ_γ,n,təkrar,median: orta Δ,median: güc,LMM: orta β,LMM z: güc,LMM t(n−1): güc
+"cari setlər, proqnoz (k = 1)",test,0.0,25,400,-0.1372,0.98,-0.1448,0.89,0.84
+"cari setlər, proqnoz (k = 1)",test + məşq S5,0.0,25,400,-0.1385,1.0,-0.1578,1.0,1.0
+"cari setlər, proqnoz (k = 1)",test + məşq S5 + blok S0,0.0,25,400,-0.1343,1.0,-0.163,1.0,1.0
+"cari setlər, proqnoz (k = 1)",test,0.5,25,400,-0.1358,0.98,-0.1462,0.87,0.83
+"cari setlər, proqnoz (k = 1)",test + məşq S5,0.5,25,400,-0.1352,0.99,-0.157,0.99,0.99
+"cari setlər, proqnoz (k = 1)",test + məşq S5 + blok S0,0.5,25,400,-0.1328,1.0,-0.1609,1.0,1.0

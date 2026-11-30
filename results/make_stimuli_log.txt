@@ -1,0 +1,18 @@
+Hədəf SFB (kitab): QÜERTY-Az 7.76%, QÜERTY+6 4.17%
+Bigram sinifləri (kitab): A (düzəlir) 62 bigram, cəmi 5.79%; B (pisləşir) 60 bigram, cəmi 2.20%
+  A ən tez-tez: ki 0.78, un 0.59, aq 0.49, qa 0.47, ik 0.47, nu 0.35, ed 0.34, az 0.34, de 0.26, za 0.20
+  B ən tez-tez: ha 0.33, ah 0.25, fə 0.18, fi 0.18, if 0.15, əf 0.15, nt 0.13, ça 0.12, nr 0.09, yd 0.09
+Forma süzgəcindən keçən: 22,916; məzmun süzgəcindən keçən (namizəd): 2,313
+  rədd — xüsusi ad (cümlə ortasında böyük hərf): 10,588
+  rədd — lüğətdə yoxdur (kitab korpusunda < 3 dəfə): 9,069
+  rədd — həssas mövzu: 943
+  rədd — türkcə söz: 3
+  set 0,  cümlə 15,  simvol 1010,  JS (bigram, bit) 0.1157,  SFB % QÜERTY-Az 8.21,  SFB % QÜERTY+6 4.11,  A bigram sayı 49,  B bigram sayı 18
+  set 1,  cümlə 15,  simvol 953,  JS (bigram, bit) 0.1309,  SFB % QÜERTY-Az 7.76,  SFB % QÜERTY+6 4.31,  A bigram sayı 37,  B bigram sayı 13
+  set 2,  cümlə 15,  simvol 913,  JS (bigram, bit) 0.1302,  SFB % QÜERTY-Az 7.63,  SFB % QÜERTY+6 4.19,  A bigram sayı 37,  B bigram sayı 14
+  set 3,  cümlə 15,  simvol 1051,  JS (bigram, bit) 0.1262,  SFB % QÜERTY-Az 7.97,  SFB % QÜERTY+6 4.11,  A bigram sayı 47,  B bigram sayı 17
+  set 4,  cümlə 15,  simvol 985,  JS (bigram, bit) 0.1259,  SFB % QÜERTY-Az 7.68,  SFB % QÜERTY+6 4.31,  A bigram sayı 43,  B bigram sayı 18
+  set 5,  cümlə 15,  simvol 992,  JS (bigram, bit) 0.1297,  SFB % QÜERTY-Az 7.57,  SFB % QÜERTY+6 4.13,  A bigram sayı 41,  B bigram sayı 16
+  set 6,  cümlə 15,  simvol 945,  JS (bigram, bit) 0.1276,  SFB % QÜERTY-Az 7.8,  SFB % QÜERTY+6 4.05,  A bigram sayı 42,  B bigram sayı 16
+Məşq hovuzu: 400 cümlə
+Yazıldı: docs\stimuli/stimuli.csv, sets_summary.csv, results/bigram_classes.csv

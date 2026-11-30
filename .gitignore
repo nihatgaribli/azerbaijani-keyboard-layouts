@@ -1,0 +1,84 @@
+# İştirakçı məlumatları — HEÇ VAXT repozitoriyaya əlavə etməyin (etika, məxfilik)
+data/study/
+results/study/
+
+# Böyük xam fayllar (GitHub limiti 100 MB); data_prep.py özü yükləyir
+data/raw/azwiki_20231101.parquet
+data/raw/book_sentences_200k.txt
+data/raw/SentimentLabeledCommentsTwoDomainsMerged.xlsx
+
+# Python / Node
+__pycache__/
+*.pyc
+node_modules/
+package-lock.json
+
+# LaTeX aralıq faylları
+paper/latex/*.aux
+paper/latex/*.bbl
+paper/latex/*.blg
+paper/latex/*.log
+paper/latex/*.out
+paper/latex/build.log
+
+# Sistem
+.DS_Store
+Thumbs.db
+
+# Quraşdırma logları
+keyboards/windows/*.log
+
+# Müəllif hüququ olan mənbə PDF-ləri (yalnız lokal istifadə üçün)
+docs/sources/
+
+# 136M Keystrokes (Dhakal et al. 2018), 1,5 GB; data_prep.py yükləyir
+data/raw/136m/
+data/dhakal_iki_hist.npz
+data/dhakal_skip_hist.npz
+
+# --- added for GitHub upload (code + docs only) ---
+.venv*/
+venv/
+env/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+node_modules/
+.idea/
+.vscode/
+cmake-build-*/
+*.log
+.env
+.env.*
+!.env.example
+credentials*.json
+client_secret*.json
+token*.pickle
+token*.json
+*.pem
+*.key
+*.exe
+*.dll
+*.gguf
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.h5
+*.npy
+*.npz
+*.parquet
+*.zip
+*.7z
+*.rar
+*.tar
+*.gz
+*.mp4
+*.mkv
+*.avi
+*.mov
+Thumbs.db
+desktop.ini
+data/

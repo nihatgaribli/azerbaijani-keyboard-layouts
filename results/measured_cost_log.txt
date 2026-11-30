@@ -1,0 +1,64 @@
+== Köçürmə yoxlamaları
+  Table 3: 241 cüt = bütün eyni əl cütləri (105 sol + 136 sağ)  OK
+  Table 6 − tənlik 2 (eyni əl): median |fərq| 0.47 ms, ≤2 ms: 211/241, >5 ms: 10
+     (9, 13): Table 6 = 248, tənlik 2 = 261.0  (-13.0)
+     (27, 28): Table 6 = 362, tənlik 2 = 369.9  (-7.9)
+     (9, 10): Table 6 = 234, tənlik 2 = 240.9  (-6.9)
+     (24, 32): Table 6 = 205, tənlik 2 = 211.7  (-6.7)
+     (22, 31): Table 6 = 197, tənlik 2 = 203.5  (-6.5)
+     (24, 29): Table 6 = 220, tənlik 2 = 226.3  (-6.3)
+     (22, 30): Table 6 = 226, tənlik 2 = 232.1  (-6.1)
+     (19, 24): Table 6 = 204, tənlik 2 = 209.5  (-5.5)
+     (16, 24): Table 6 = 220, tənlik 2 = 225.3  (-5.3)
+     (18, 20): Table 6 = 188, tənlik 2 = 193.2  (-5.2)
+  Alternasiya bloku (17×15) additiv model qalığı: max |qalıq| 0.58 ms (yuvarlaqlaşdırma ≤ ~1 ms gözlənilir)
+
+== kitab: 194,368 vahid, 7,480,832 bigram
+  A (Table 6): QÜERTY-Az 170.5,  PÜŞUD 161.7,  QÜERTY+6 153.8,  Optimal 147.2   → Optimal < QÜERTY+6 < PÜŞUD < QÜERTY-Az
+     QÜERTY+6 − PÜŞUD:  -7.85 ms [-7.88, -7.81]  *
+     QÜERTY+6 − QÜERTY-Az: -16.65 ms [-16.68, -16.62]  *
+     PÜŞUD − QÜERTY-Az:  -8.80 ms [-8.84, -8.76]  *
+     Optimal − QÜERTY+6:  -6.65 ms [-6.68, -6.63]  *
+     k əyrisi (ms): 170.5 169.6 163.5 157.7 156.6 155.5 153.8 153.7 153.3 152.8 152.7 153.8 153.6
+     PÜŞUD-u keçən ilk k = 3
+  B (Table 3 → tənlik 2): QÜERTY-Az 170.7,  PÜŞUD 161.8,  QÜERTY+6 153.9,  Optimal 147.3   → Optimal < QÜERTY+6 < PÜŞUD < QÜERTY-Az
+     QÜERTY+6 − PÜŞUD:  -7.93 ms [-7.96, -7.89]  *
+     QÜERTY+6 − QÜERTY-Az: -16.76 ms [-16.79, -16.73]  *
+     PÜŞUD − QÜERTY-Az:  -8.83 ms [-8.87, -8.79]  *
+     Optimal − QÜERTY+6:  -6.64 ms [-6.67, -6.62]  *
+     k əyrisi (ms): 170.7 169.8 163.7 157.8 156.6 155.5 153.9 153.8 153.4 152.9 152.8 153.8 153.7
+     PÜŞUD-u keçən ilk k = 3
+
+== şərh: 55,673 vahid, 3,232,415 bigram
+  A (Table 6): QÜERTY-Az 170.0,  PÜŞUD 162.5,  QÜERTY+6 155.4,  Optimal 148.4   → Optimal < QÜERTY+6 < PÜŞUD < QÜERTY-Az
+     QÜERTY+6 − PÜŞUD:  -7.07 ms [-7.12, -7.01]  *
+     QÜERTY+6 − QÜERTY-Az: -14.59 ms [-14.64, -14.54]  *
+     PÜŞUD − QÜERTY-Az:  -7.52 ms [-7.58, -7.46]  *
+     Optimal − QÜERTY+6:  -7.03 ms [-7.07, -6.99]  *
+     k əyrisi (ms): 170.0 169.4 163.4 159.4 158.6 156.9 155.4 155.3 154.9 154.4 154.4 156.6 156.3
+     PÜŞUD-u keçən ilk k = 3
+  B (Table 3 → tənlik 2): QÜERTY-Az 170.2,  PÜŞUD 162.6,  QÜERTY+6 155.5,  Optimal 148.5   → Optimal < QÜERTY+6 < PÜŞUD < QÜERTY-Az
+     QÜERTY+6 − PÜŞUD:  -7.16 ms [-7.22, -7.11]  *
+     QÜERTY+6 − QÜERTY-Az: -14.70 ms [-14.75, -14.65]  *
+     PÜŞUD − QÜERTY-Az:  -7.54 ms [-7.60, -7.47]  *
+     Optimal − QÜERTY+6:  -7.01 ms [-7.05, -6.97]  *
+     k əyrisi (ms): 170.2 169.6 163.6 159.5 158.7 156.9 155.5 155.4 154.9 154.4 154.5 156.7 156.5
+     PÜŞUD-u keçən ilk k = 3
+
+== vikipediya: 3,344 vahid, 8,487,073 bigram
+  A (Table 6): QÜERTY-Az 169.6,  PÜŞUD 162.1,  QÜERTY+6 154.0,  Optimal 148.0   → Optimal < QÜERTY+6 < PÜŞUD < QÜERTY-Az
+     QÜERTY+6 − PÜŞUD:  -8.08 ms [-8.16, -8.00]  *
+     QÜERTY+6 − QÜERTY-Az: -15.64 ms [-15.73, -15.53]  *
+     PÜŞUD − QÜERTY-Az:  -7.56 ms [-7.68, -7.44]  *
+     Optimal − QÜERTY+6:  -6.03 ms [-6.10, -5.95]  *
+     k əyrisi (ms): 169.6 168.9 162.8 157.6 156.7 155.9 154.0 153.8 153.4 152.9 152.8 154.0 153.9
+     PÜŞUD-u keçən ilk k = 3
+  B (Table 3 → tənlik 2): QÜERTY-Az 169.8,  PÜŞUD 162.2,  QÜERTY+6 154.1,  Optimal 148.1   → Optimal < QÜERTY+6 < PÜŞUD < QÜERTY-Az
+     QÜERTY+6 − PÜŞUD:  -8.12 ms [-8.20, -8.04]  *
+     QÜERTY+6 − QÜERTY-Az: -15.70 ms [-15.80, -15.60]  *
+     PÜŞUD − QÜERTY-Az:  -7.58 ms [-7.71, -7.46]  *
+     Optimal − QÜERTY+6:  -6.03 ms [-6.11, -5.96]  *
+     k əyrisi (ms): 169.8 169.1 163.1 157.7 156.8 156.0 154.1 153.9 153.5 153.0 152.9 154.1 154.0
+     PÜŞUD-u keçən ilk k = 3
+
+* = 95% CI sıfırı əhatə etmir.  Yazıldı: measured_cost.csv, measured_kcurve.csv

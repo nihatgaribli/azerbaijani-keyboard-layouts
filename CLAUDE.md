@@ -1,0 +1,362 @@
+# Azərbaycan klaviatura düzülüşü — məqalə layihəsi
+
+> Bu fayl VS Code-dakı Claude üçün kontekstdir. Layihə qovluğunun kökünə `CLAUDE.md` adı ilə qoy.
+> Müəllif: Nihat Garibli (BDU, AI Researcher). Ünsiyyət dili: **Azərbaycan dili**.
+
+## Məqsəd
+
+Azərbaycan dili üçün klaviatura düzülüşlərini korpus əsaslı müqayisə edən məqalə:
+
+- **QÜERTY-Az** — Windows "Azerbaijani Latin" (KBDAZEL), əksəriyyətin istifadə etdiyi.
+- **PÜŞUD** — Windows "Azerbaijani (Standard)" (KBDAZST). AMEA Kibernetika İnstitutunun alimləri hazırlayıb, yaradıcılardan biri Qorxmaz Əfəndiyevdir. O, Abbasov et al. (2009) məqaləsindəki "G. Afandiyev"dir (müəllif təsdiqləyib, 04.11.2026).
+  - **2010:** Rabitə və İT Nazirliyinin kollegiyasının qərarı ilə standart kimi qəbul edilib, nömrəsi AZS 495-2010-dur (AzStand kataloqu 2023).
+  - **Oktyabr 2013:** Windows 8.1-ə daxil edilib (Milli.az, 8.11.2013; Oxu.az, 29.10.2013).
+  - Keçid məcburi olmayıb və praktikada tutmayıb.
+  - Əvvəllər burada "2013-də standart" yazılmışdı. 2013 standartın qəbulu deyil, Windows-a daxil edilmə ilidir.
+- **QÜERTY + 6 dəyişmə** — minimal dəyişiklikli təklifimiz.
+- **Optimal (SA)** — model xərci ilə tapılmış ən yaxşı düzülüş (yuxarı sərhəd). 03.11.2026-da v2 ilə əvəz olunub, bax 4-cü tapıntı.
+
+Məqalənin hekayəsi (06.11.2026-dan, müəllifin seçimi — "B variantı"): mərkəzdə QÜERTY+6 və minimal dəyişiklik dayanır, PÜŞUD isə əsas müqayisə düzülüşüdür (neytral tonda). Başlıq (21-ci tapıntıdan; üçüncü rəyin təklifi, müəllif geri qaytara bilər): *"Minimal-Change Revisions of the Azerbaijani Keyboard: Gains, Relearning Burden, and the National Standard"*. Əvvəlki başlıqlar: "Six Swaps: A Minimal-Change Revision of the Azerbaijani QWERTY Keyboard" və "Six Swaps Beat a National Standard" (qarşıdurma kimi görünə bilərdi).
+
+## Əsas tapıntılar (03.11.2026)
+
+1. PÜŞUD-da **eyni barmaq bigram (SFB) 14,5%**-dir, QÜERTY-Az-da isə 7,8%, yəni təxminən 2 qat pisdir.
+   - Ən böyük SFB-lər: `ar` 1,82%, `ən` 1,40%, `da` 1,32%, `mə` 1,14%, `ra` 0,89%, `rd` 0,70%.
+   - Səbəb: a, r, d, u, t, k sol şəhadət barmağında; ə, n, m, b, e, q sağ şəhadət barmağındadır. Basmaların 30,4%-i sol şəhadətə, 27,9%-i sağ şəhadətə düşür, cəmi 58% (`results/finger_load.csv`).
+   - Orijinal iş: Abbasov, Hajiyev, Afandiyev (2009), *Applied and Computational Mathematics* 8(1), 36–41; Hajiyev və Afandiyev (2009), *J. Automation and Information Sciences* 41(10), 65–70.
+     - **Tam mətn (04.11.2026, müəllif tapdı):** `docs/sources/Abbasov_Hajiyev_Afandiyev_2009_ACM.pdf` (müəllif hüququ var, repoya əlavə edilmir). Bax 14-cü tapıntı.
+     - Əvvəl yazılan "yalnız tək hərf tezliyi" və "dərc olunmuş təsvirlər eyni barmaq cütlərini qeyd etmir" iddiaları **səhv idi**: dizaynda K₂+K₃ (eyni barmaqla ardıcıl 2 və 3 basma) meyarı var.
+     - Əfəndiyevin 2013-cü il müsahibəsində: "dilin qanunauyğunluqları, hərflərin rastgəlmə tezliyi, barmaqların aktivliyi".
+2. QÜERTY-də cəmi **6 cüt dəyişmə** PÜŞUD-dan yaxşı nəticə verir: `f↔n, a↔k, j↔ə, m↔ü, e↔y, h↔i`.
+   - Acgöz seçim top-600 bigramla da, bütün bigramlarla da eyni 12 dəyişməni eyni ardıcıllıqla verir.
+3. Nəticə **3 korpusda** təsdiqlənib (kitab, sosial şərh, Vikipediya). Düzülüşlər yalnız kitab korpusunda qurulub, şərh və Vikipediya test korpusudur.
+   - Xərc sıralaması hər üç korpusda eynidir: Optimal < QÜERTY+6 < PÜŞUD < QÜERTY-Az.
+   - SFB sıralaması da eynidir: Optimal < QÜERTY+6 < QÜERTY-Az < PÜŞUD.
+   - Dürüst qeyd: hər üç korpusda PÜŞUD-un orta sıra payı QÜERTY+6-dan bir qədər yüksək, çeçələ yükü isə aşağıdır. Bu fərqlər statistik cəhətdən əhəmiyyətlidir (orta sıra 0,8–1,2, çeçələ 3,3–5,5 faiz bəndi). QÜERTY+6 SFB, alternasiya, sıra sıçrayışı və xərcdə üstündür.
+4. **Köhnə Optimal (v1) optimum deyildi** (`sa_model.py`). v1 `kbd_eval.anneal` ilə tapılmışdı (4 seed × 60k, top-600). Onun model xərci 1,18198-dir və sadə 2-opt onu 1,15896-ya endirir, yəni lokal optimum da deyil.
+   - Yeni axtarış: SA 16 seed × 5 mln iterasiya + 2-opt, bütün bigramlarla. Tapılan ən yaxşı nəticə **v2 = 1,15725**.
+   - Yoxlama: müstəqil ILS axtarışının 16 təsadüfi başlanğıcından 14-ü eyni düzülüşə gəlir, ondan aşağı nəticə tapılmayıb. Qlobal optimum sübut olunmur, "tapılmış ən yaxşı" kimi təqdim edilməlidir.
+   - v1 → v2 fərqi: kitab 1,182 → 1,157, şərh 1,237 → 1,233, viki 1,191 → 1,166. Bütün nəticələr v2 ilə yenidən hesablanıb.
+5. **Cəza çəkilərinə həssaslıq** (`sensitivity.py`): SFB ∈ {1,3,5}, same-hand ∈ {0; 0,3; 0,6}, row-jump ∈ {0; 1,5; 3}, cəmi 27 kombinasiya.
+   - Hər üç korpusda **27/27** halda tam sıralama dəyişmir: Optimal < QÜERTY+6 < PÜŞUD < QÜERTY-Az.
+   - PÜŞUD − QÜERTY+6 xərc fərqi 0,051 ilə 0,667 arasındadır. Ən kiçik fərq SFB=1, SH=0, RJ=0 olanda alınır.
+6. **Ölçülmüş digraph xərcləri** (İşeri–Ekşioğlu 2015, Table 6; `measured_cost.py`) ilə də sıralama 3 korpusda və 2 variantda eynidir. Orta interkey vaxtı (kitab / şərh / viki, ms):
+   - QÜERTY-Az: 170,5 / 170,0 / 169,6
+   - PÜŞUD: 161,7 / 162,5 / 162,1
+   - QÜERTY+6: 153,8 / 155,4 / 154,0
+   - Optimal (model, v2): 147,2 / 148,4 / 148,0
+
+   QÜERTY+6 PÜŞUD-dan 7,1–8,1 ms sürətlidir (95% CI sıfırı əhatə etmir). 6 dəyişmə QÜERTY-Az → Optimal (model) fərqinin 71,5 / 67,5 / 72,2%-ni bağlayır. Müqayisə üçün Türk düzülüşləri (İşeri–Ekşioğlu): Q 170, F 149, I 141 ms.
+7. **k dəyişmə əyrisi** (`kcurve.py`; dəyişmələr kitabda seçilib, şərh və viki test korpusudur). Ardıcıllıq: f↔n, a↔k, j↔ə, m↔ü, e↔y, h↔i, g↔r, h↔o, f↔ö, g↔t, e↔j, b↔v.
+   - **Xərcdə PÜŞUD-u keçmək üçün 3 dəyişmə kifayətdir** (şərhdə 2). Ölçülmüş xərclə də 3 dəyişmə kifayətdir.
+   - 6 dəyişmə QÜERTY-Az → Optimal (v2) fərqinin **74,5 / 70,2 / 72,9%**-ni bağlayır (model xərci).
+   - Kəskin "dirsək" nöqtəsi yoxdur, qazanc hər addımda tədricən azalır.
+   - SFB monoton azalmır: `j↔ə` dəyişməsi SFB-ni 4,41-dən 7,84%-ə qaldırır.
+   - Ölçülmüş xərclə ən aşağı nöqtə kitab və vikidə k=10-da, şərhdə k=9-dadır. k=11 və k=12 hər korpusda k=10-dan pisdir (12-ci dəyişmə 11-ciyə nisbətən bir az yaxşılaşdırır). Bu, 6 dəyişmədə dayanmağın xeyrinə arqumentdir.
+8. **Bootstrap 95% CI** (`bootstrap.py`, 2000 təkrar; vahid: cümlə / şərh / məqalə). Korpus daxilində intervallar çox dardır: SFB ±0,01–0,07 faiz bəndi, xərc ±0,001–0,004. Cütləşmiş fərqlərin hamısı əhəmiyyətlidir, bir istisna ilə: kitabda QÜERTY+6 ilə PÜŞUD-un sol əl payı eynidir (fərq 0,00, CI [−0,04; 0,04]). Bu səhv `tests/check_paper_numbers.py` ilə tapılıb.
+   - Korpuslar arasındakı fərq (məsələn, QÜERTY+6 SFB: 4,17 / 4,31 / 4,69) CI-dən çox böyükdür, yəni əsas dəyişkənlik mətn növündən gəlir.
+9. **SA ölçülmüş xərclə** (`sa_measured.py`; kitab korpusu, 8 seed × 1 mln + 2-opt). Yuxarı sərhəd: **142,80 / 143,87 / 143,66 ms** (kitab / şərh / viki).
+   - Axtarış yığılır: SA-nın 8 seed-indən 6-sı, ILS-in 16 təsadüfi başlanğıcının hamısı (16/16) eyni düzülüşə gəlir.
+   - QÜERTY+6 bu sərhədə qədər olan fərqin 60,2 / 55,9 / 60,2%-ni bağlayır.
+   - Model Optimal-ı (v2) ölçülmüş xərclə 147,2 ms alır, yəni ikinci yerdədir. Ölçülmüş Optimal isə model xərci ilə 1,295 alır. Deməli, iki xərc modeli hansı düzülüşün yaxşı olduğu barədə razılaşır.
+   - Ölçülmüş Optimal-ın yükləri: çeçələ 9,75%, sol əl 48,1%, alternasiya 81,4%, SFB 2,93%.
+10. **Acgöz dəyişmələr ölçülmüş xərclə** fərqli seçim verir: a↔l, k↔ə, f↔r, ü↔ş, j↔k, e↔ğ. Bizim 6 dəyişmə ilə ortaq heç bir dəyişmə yoxdur (0/6).
+    - Bu "ölçülmüş QÜERTY+6" ölçülmüş xərcdə daha yaxşıdır: kitabda 150,3 ms, bizim QÜERTY+6 isə 153,8 ms.
+    - Amma model xərcində zəifdir: 1,779 / 1,888 / 1,805, PÜŞUD-un 1,804 / 1,914 / 1,779 nəticəsinə qarşı. Vikipediyada PÜŞUD-a uduzur, sıra sıçrayışı 7,9%, orta sıra cəmi 50%-dir.
+    - **Bizim QÜERTY+6 isə hər iki xərc modelində və hər üç korpusda PÜŞUD-u keçir.** Ən yaxşı 6 (A) və ən yaxşı 6 (B) da keçir (12-ci tapıntı), yəni bu dayanıqlıq QÜERTY+6-ya xas deyil. Kövrək olan B ilə acgöz seçimdir. (Əvvəl "yeganə" yazılmışdı, səhv idi; simulyasiya edilmiş rəy tapdı.)
+11. **Bigram sinifləri** (`results/bigram_classes.csv`):
+    - A sinfi: QÜERTY-Az-da SFB olub QÜERTY+6-da olmayan bigramlar. 62 bigram, kitab mətninin 5,79%-i (`ki, un, aq, qa, ik, nu`).
+    - B sinfi: QÜERTY+6-da yeni SFB olan bigramlar. 60 bigram, mətnin 2,20%-i (`ha, ah, fə, fi`).
+    - Fərq 3,59 faiz bəndidir, bu da SFB-nin 7,76-dan 4,17%-ə düşməsinə bərabərdir. İstifadəçi testində mexanizm testi bu siniflər üzərində qurulub.
+12. **Acgöz seçim nə qədər yaxşıdır?** (`kswap_optimal.py`, kitab korpusu). QÜERTY-Az-dan ən çox k dəyişmə (Cayley məsafəsi ≤ k) ilə alınan ən yaxşı düzülüş axtarılıb.
+   - Üsul: k ≤ 3 üçün dəqiq tam sayma (17 954 456 düzülüş), k = 1…12 üçün dəyişmə siyahısı üzərində ILS (16 iş × 150; iş 0 acgöz həldən başlayır). ILS k ≤ 3-də dəqiq optimumu 16/16 tapır. Əvvəlki cəhd (məsafə məhdudiyyətli SA) yığılmadı və atıldı.
+   - **Model A:** acgöz k ≤ 3-də dəqiq optimaldır, k=4-də tapılan ən yaxşı ilə eynidir (16/16). k=6-da acgöz 1,44609, ən yaxşı 1,43086: acgöz ən yaxşı qazancın **98,2%**-ni alır. k = 1…12 üzrə ən az 95,4%.
+   - **Model B:** acgöz qazancın ən az 93,7%-ni alır.
+   - **Ən yaxşı 6 (A):** f↔n, a↔k, e↔m, h↔ə, i↔j, y↔ü (13/16 iş). Bizim 6 dəyişmə ilə eyni 12 hərfi oynadır, fərq yalnız cütləşmədədir.
+     - 3 korpusda A xərci 1–5% aşağıdır, SFB 3,52 (bizdə 4,17).
+     - B xərci kitabda praktik olaraq eynidir (153,8247 və 153,8204 ms), şərh və vikidə 0,5–1,2 ms yaxşıdır.
+     - Sıra sıçrayışı bir az pisdir (1,82 və 1,69).
+     - Ən yaxşı 6 (B) isə A xərcində pisdir (1,74), sıçrayış 8%-dir.
+   - **Ən yaxşı düzülüşlər iç-içə deyil:** ən yaxşı 3-də j↔ə var, ən yaxşı 6-da yoxdur. Acgöz düzülüşlər isə iç-içədir, ona görə QÜERTY+3 → QÜERTY+6 keçidində öyrənilmiş dəyişmə geri qaytarılmır.
+   - **Qərar (müəllif, 03.11.2026):** QÜERTY+6 təklif kimi qalır, ən yaxşı 6 məqalədə müqayisə kimi verilir (draft §4.7, Table 4; LaTeX `tab:kswap`).
+13. **Model qeyri-müəyyənliyi və rəyçi qeydləri** (`robustness.py`; simulyasiya edilmiş rəy: `docs/review/simulated_review_2026-11-03.md`).
+   - **B modeli.** Table 6-ya log-normal səs-küy: σ=0,10 olanda tam sıralama 1000/1000 qorunur, 3 korpusda. σ=0,20 olanda QÜERTY+6 < PÜŞUD 97,7–99,4%, tam sıralama 92,1–92,8%.
+   - **A modeli.** Baza səyə səs-küy: σ=0,5 olanda tam sıralama 100%. σ=1,0 olanda QÜERTY+6 < PÜŞUD 99,9–100%.
+   - **İki model arasında uyğunluq ortadır:** Spearman ρ = 0,55–0,69 (kitab; 496 tək dəyişmə, 2000 düzülüş 6 təsadüfi dəyişmə ilə, 2000 təsadüfi permutasiya). Bu dörd düzülüşün sıralamasında razılaşırlar, ümumilikdə yox. Əvvəl "modellər razılaşır" deyilirdi, bu ifadə yumşaldıldı.
+   - **Yerini dəyişən 12 hərf basmaların 52,10%-ini təşkil edir** (şərh 51,41, viki 52,24%), PÜŞUD-da isə 95,87%. Onların arasında a, ə, i var. "6 dəyişmə" kiçik görünür, amma öyrənmə yükü kiçik deyil. Bu, indi məqalədə yazılıb, interferensiya məhdudiyyəti də əlavə edilib.
+   - QÜERTY+6 PÜŞUD-dan 4,4–5,0% sürətlidir (B modeli).
+   - Yeni istinadlar: Feit et al. 2021 (AZERTY amélioré, CACM 64(2)), Bi, Smith, Zhai 2010 (Quasi-QWERTY, CHI), Carpalx (Krzywinski). Crossref ilə yoxlanılıb, tam mətnləri oxunmayıb.
+
+14. **PÜŞUD-un orijinal dizaynı** (Abbasov, Hajiyev, Afandiyev 2009, tam mətn; `pusud_original.py`).
+   - Metod: tək hərf, hərf cütü və üçlük tezlikləri (~400 min hərf); baza model ("samitlər həmişə saitlərin ətrafında"); KS testi ilə 14 klaster; klaster sərhədlərində dəyişmə ilə ~500 variant; 120 min hərflik mətndə simulyasiya. Meyarlar: T = Σ vᵢmᵢ → min və **K₂ + K₃ → min** (eyni barmaqla ardıcıl 2 və 3 basma). QWERTY-yə qarşı ~14,5% qazanc iddia olunub.
+   - Fig. 1-dəki düzülüş hərf-hərf KBDAZST ilə eynidir (`assert`). Amma orijinalda boşluq 3 hissəyə bölünür: sol və sağ hissə "lər" və "lar" yazır. Windows-da bu düymələr yoxdur.
+   - **Mexanizm:** PÜŞUD SFB-lərinin 85,7% (kitab) / 87,4% (şərh) / 85,2% (viki)-i sait–samit cütləridir. Baza model qaydası tezlik cütlərini eyni şəhadət barmağına yığıb, K₂+K₃ isə yalnız bu modelin ~500 variantı arasında seçib.
+   - **lər/lar düymələri ilə** (kitab: hərflərin 4,44%-i baş barmaqla): PÜŞUD SFB 14,28%, xərc A 1,837, B 162,1 ms; düymələrsiz QÜERTY+6: 4,17%, 1,446, 153,8 ms. 3 korpusda eyni. Düymələri bütün düzülüşlərə versək də sıralama dəyişmir. Məhdudiyyət: 3 hərfin bir basma ilə yığılmasından gələn qazanc hesablanmır.
+   - Ölçülmüş xərclə PÜŞUD-un QÜERTY-Az-a qarşı qazancı 5,2%-dir (iddia: 14,5%).
+   - Məqalənin hekayəsi dəyişdi: "bigramlara baxmayıblar" yox, "baxıblar, amma baza model tezlik cütlərini eyni barmağa yığıb, dar axtarış bunu düzəldə bilməyib".
+
+15. **Öyrənmə yükü və eyni əl alternativi** (`learning_burden.py`, 06.11.2026).
+   - QÜERTY+6-nın 4 dəyişməsi (f↔n, a↔k, m↔ü, e↔y) hərfi o biri ələ keçirir: basmaların 31,46%-i o biri ələ, orta yerdəyişmə 4,23 düymə. PÜŞUD: 21,27% və 2,88; Optimal: 53,85% və 4,51.
+   - **Eyni əl +6** (acgöz, yalnız eyni əl daxilində dəyişmə; kitab, top-600, xərc A): j↔n, k↔ə, f↔r, a↔d, u↔ç, g↔t. O biri ələ 0%, yerdəyişmə 1,92 düymə, eyni barmaqda qalan 19,32%.
+   - Kitab: SFB 3,52, orta sıra 59,74, alternasiya 50,31 (dəyişə bilməz), çeçələ 16,60, xərc A 1,5270, B 159,36 ms. Şərh / viki: A 1,6103 / 1,5062, B 160,41 / 159,12.
+   - PÜŞUD-u hər korpusda A və B üzrə keçir, 27/27 çəkidə və B′-də də. Amma B fərqi kiçikdir (2,1–3,0 ms): B səs-küyü σ=0,1 → 87,0–95,1%, σ=0,2 → 70,2–80,9% (`samehand_robustness.csv`). QÜERTY+6 daha dayanıqlıdır.
+   - **Qərar (06.11.2026):** QÜERTY+6 əsas təklif qalır, eyni əl +6 daha asan öyrənilən alternativ kimi verilir (draft §4.4, Table 3, Appendix B; LaTeX `tab:burden`, `fig:tradeoff`).
+
+### Nəticə cədvəli (06.11.2026, `analysis.py` → `results/metrics_wide.csv`; Optimal = v2; Azərbaycan kiçik hərf qaydası)
+
+| Metrika (korpus) | QÜERTY-Az | PÜŞUD | QÜERTY+6 | Optimal |
+|---|---|---|---|---|
+| Orta sıra % (kitab) | 43,72 | 59,59 | 58,76 | 68,04 |
+| Orta sıra % (şərh) | 40,85 | 55,21 | 54,32 | 64,36 |
+| Orta sıra % (viki) | 43,29 | 60,07 | 58,86 | 67,54 |
+| Yuxarı sıra % (kitab) | 35,32 | 25,65 | 29,10 | 19,00 |
+| Yuxarı sıra % (şərh) | 37,55 | 28,34 | 33,20 | 21,79 |
+| Yuxarı sıra % (viki) | 36,25 | 24,77 | 29,33 | 19,53 |
+| Aşağı sıra % (kitab) | 20,96 | 14,76 | 12,14 | 12,97 |
+| Aşağı sıra % (şərh) | 21,60 | 16,45 | 12,48 | 13,85 |
+| Aşağı sıra % (viki) | 20,46 | 15,16 | 11,82 | 12,92 |
+| Sol əl % (kitab) | 43,79 | 45,37 | 45,37 | 49,60 |
+| Sol əl % (şərh) | 46,33 | 44,44 | 46,21 | 48,57 |
+| Sol əl % (viki) | 44,18 | 46,15 | 45,02 | 49,91 |
+| Çeçələ barmaqlar % (kitab) | 28,93 | 5,75 | 11,25 | 14,01 |
+| Çeçələ barmaqlar % (şərh) | 25,94 | 6,98 | 10,34 | 14,64 |
+| Çeçələ barmaqlar % (viki) | 27,56 | 5,59 | 10,61 | 13,73 |
+| SFB % (kitab) | 7,76 | 14,48 | 4,17 | 1,17 |
+| SFB % (şərh) | 8,24 | 14,52 | 4,31 | 1,30 |
+| SFB % (viki) | 7,73 | 14,13 | 4,69 | 1,38 |
+| Əl alternasiyası % (kitab) | 50,31 | 52,22 | 72,81 | 80,00 |
+| Əl alternasiyası % (şərh) | 50,38 | 51,35 | 73,26 | 80,72 |
+| Əl alternasiyası % (viki) | 50,51 | 53,09 | 71,79 | 78,89 |
+| Sıra sıçrayışı % (kitab) | 9,31 | 3,38 | 1,69 | 0,58 |
+| Sıra sıçrayışı % (şərh) | 9,55 | 4,14 | 2,10 | 0,93 |
+| Sıra sıçrayışı % (viki) | 9,60 | 3,19 | 1,95 | 0,78 |
+| Xərc (kitab) | 2,29 | 1,80 | 1,45 | 1,16 |
+| Xərc (şərh) | 2,29 | 1,91 | 1,55 | 1,23 |
+| Xərc (viki) | 2,27 | 1,78 | 1,47 | 1,17 |
+
+Qeyd: `ə`-nin payı kitabda 9,89%, Vikipediyada 8,95%, sosial şərhlərdə isə 7,56%-dir (`results/corpus_stats.csv`). İnsanlar qeyri-rəsmi yazıda xüsusi hərfləri buraxırlar, bu da məqalədə müzakirə üçün maraqlı bir mövzudur.
+
+### Rəylərdən sonrakı əlavələr (06–24.11.2026; 16–32-ci tapıntılar)
+
+16. **Məqalənin çərçivəsi (B variantı, müəllifin seçimi):** başlıq "Six Swaps: A Minimal-Change Revision of the Azerbaijani QWERTY Keyboard"; draft v0.3. İki xarici rəyin tövsiyələri tətbiq olunub: annotasiya ≤ 250 söz (244), B üçün yalnız B-optimumuna qədər fərq (60,2 / 55,9 / 60,2%), dairəvilik paraqrafı (§3.7), Yılmaz–Çiçək fərqi, David (1985), istinadlar əlifba sırası ilə, Table 2 tam (k = 1…12), MacKenzie–Soukoreff mətndə istinad edilir.
+17. **Trigram metrikləri** (`trigram_metrics.py`): QÜERTY+6-da SFS ən yüksəkdir (kitab 15,24%; QÜERTY-Az 8,68, PÜŞUD 12,11), redirect isə 14,75 → 5,31%. SFS cəzası (w = 0,25/0,5/1 × SFB cəzası) ilə də QÜERTY+6 < PÜŞUD hər korpusda.
+18. **Pareto cəbhəsi** (`pareto.py`, C + λ·R, R = yerini dəyişən basma payı): QÜERTY+6 cəbhədə deyil. Eyni R-də cəbhə: A 1,3493 (R 49,60%, 17 hərf), B 147,62 ms (R 45,80%, 13 hərf). Yəni basma payı ilə ölçəndə daha çox, amma nadir hərfləri dəyişmək səmərəlidir; dəyişmə sayı ilə ölçəndə QÜERTY+6 ən yaxşıya yaxındır.
+19. **Xərc modeli C** (`dhakal_cost.py`, 136M Keystrokes, Dhakal et al. 2018; 77 323 iştirakçı, 30 583 684 cüt; lisenziya: qeyri-kommersiya, istinadla; repoya daxil edilmir).
+   - Xam C: QÜERTY+6 ilə PÜŞUD yaxındır (kitab 184,92 / 182,80; şərh 184,09 / 184,69; viki 182,61 / 182,07). 369/1024 xana < 100 müşahidə, modellə doldurulur; QÜERTY+6 bigramlarının 27,97%-i doldurulmuş xanalara düşür. 5 doldurma qaydası × 3 korpus: QÜERTY+6 15-in 13-də qabaqdadır. Strata (modelsiz) yoxlaması xam C ilə razılaşır.
+   - İngilis məşqi: cüt 10 dəfə tez-tez → IKI × 0,824 [0,809; 0,840]. Məşqdən təmizlənmiş C-də sıralama A/B ilə eynidir, QÜERTY+6 PÜŞUD-dan 7,9–9,0 ms sürətlidir. Təmizləmə nəticəni gördükdən sonra əlavə olunub (məqalədə açıq yazılıb).
+   - Eyni əl +6 C-də PÜŞUD-u keçmir (xam və əsas təmizlənmiş versiyada). Uyğunluq zəifdir: ρ(C, A) 0,28–0,49, ρ(C, B) 0,47–0,53.
+20. **Güc simulyasiyası** (`power_sim.py`; küy 0,55 136M datasından, τ = 0,1): β = 0,15 → n = 25 güc 0,97, n = 6 (pilot) 0,35; β = 0,08 → n = 25 güc 0,67. 136M-də SFB xam medianda 43% yavaş, reqressiyada "eyni barmaq" əlavəsi 7%. Pilot planı: `docs/user_study_plan.md` §6a.
+
+21. **Üçüncü rəy (06.11.2026):** başlıq dəyişdi: "Minimal-Change Revisions of the Azerbaijani Keyboard: Gains, Relearning Burden, and the National Standard" (rəyin təklifi; müəllif geri qaytara bilər). Draft v0.4. Annotasiyaya SFS (8,7 → 15,2%) və "post hoc adjustment" əlavə olundu.
+22. **Ölçülmüş skipgram vaxtı** (`dhakal_cost.py` → `skipgram_c.csv`; 21 248 220 a·x·c üçlüyü): eyni barmaq skipgramları yavaş deyil — median 286 ms, digərləri 303 ms; düymə və həndəsə nəzərə alınanda əmsal 0,962 (log n ilə 0,979). Yəni QÜERTY+6-nın yüksək SFS-i vaxt baxımından cərimə gətirmir (rahatlıq ölçülməyib).
+23. **Pareto ədaləti** (`pareto.py` → `pareto_eval.csv`): cəbhə A nöqtəsi (17 hərf, **15 dəyişmə**, R 49,6%) QÜERTY+6-dan A, B (1,2–2,3 ms) və xam C-də (4,9–6,6 ms) hər korpusda yaxşıdır, təmizlənmiş C-də 0,4–1,3 ms pisdir. Cəbhə B nöqtəsi (13 hərf, 12 dəyişmə) və acgöz B +6 A-da QÜERTY+6-dan pisdir — B-yə uyğunlaşıblar. **Açıq sual (müəllif):** təklif QÜERTY+6 olaraq qalsın, yoxsa cəbhə A düzülüşü də alternativ kimi verilsin?
+24. **Model əsaslı güc** (`power_sim.py` → `power_model_pred.csv`, `power_model_sim.csv`): təmizlənmiş C ilə H1 kontrastının proqnozu Δ = −0,101 (xam C −0,311, B −0,223); simulyasiyada n = 25 üçün d_z −0,84…−0,91, güc 0,97–0,99; pilot (n = 6) 0,38–0,47.
+
+25. **Dördüncü rəy (06.11.2026):** müəllif QÜERTY+6-nı təklif olaraq saxladı. Əsas arqument: cəbhə A-nın üstünlüyü yalnız bərabər məşqi təsvir edən təmizlənmiş C-də yox olur, üstəlik 17 düymə interferensiya və etiketləmə deməkdir. Cəbhə A müqayisə kimi qalır, A, B və xam C-dəki üstünlüyü açıq yazılıb.
+26. **Ən kiçik maraqlı effekt** (`power_sim.py` → `power_min_effect.csv`): müşahidə olunan Δ = −0,05 üçün n = 25 ilə güc 0,35–0,37, n = 40 ilə 0,47–0,53. 0,80 güc üçün n ≈ 71. n = 25 ilə MDE |Δ| ≈ 0,087. Test proqnozlaşdırılan effekt üçün yetərlidir, ən kiçik maraqlı effekt üçün yox. Bu, ön qeydiyyatda və planda yazılıb.
+27. **SFS izahı:** QÜERTY+6-nın SFS-lərinin 86,33%-ində orta hərf o biri əldədir (QÜERTY-Az 52,70%). Beşinci rəy: orta düymənin əli nəzarətə alınanda eyni barmaq əmsalı ~1-dir (0.968; yalnız orta o biri əldə 0.987, yalnız orta eyni əldə 0.947), sürət orta düymənin o biri əldə olmasından gəlir (əmsal 0.928). Xərc A cəzası "konservativ ssenari" kimi qalır.
+28. **Beşinci rəy (06.11.2026):** (1) pilotdan sonra n yalnız Δ-nın iştirakçılar arası SD-si və səhvlər səbəbindən itən sözlərin payı ilə seçilir, pilotun effekt ölçüsü ilə yox (plan §6a, ön qeydiyyat) [31-ci tapıntı ilə əvəz olunub: n ardıcıl dizaynla müəyyəndir — aralıq 25, yekun 40; pilot sessiya 0-ın müddətini və seçim nisbətini ölçür]. Zənginləşdirmə simulyasiyası (`power_sim.enriched_power` → `power_enriched.csv`, |Δ| ≈ 0,05): 15 cümlə, cümlədə A ≥ 3–4 → n = 25 güc 0,46–0,56, n = 40 0,68–0,75; 30 cümlə, A ≥ 2–4 → 0,66–0,72 və 0,89–0,91. Zənginləşdirilməmiş təsadüfi setlərdə |Δ| 0,030–0,033 / 0,078–0,079, yəni setin tərkibi effekti dəyişir. (2) SFS izahı orta düymənin əli ilə nəzarət olunub (27-ci tapıntı).
+29. **Altıncı rəy (06.11.2026):** (1) median göstəricisi stimul setinin tərkibindən asılıdır, ölçüsündən yox (`stimulus_sampling.csv`: küysüz orta Δ 15 və 30 cümlə ilə −0,0384 / −0,0375, set cütləri arası SD 0,012–0,013). Düzülüş dəyişmədikdə median testi H0-ı 0,045–0,268 rədd edir, qarışıq model (`lmm.py`, çarpaz iştirakçı + bigram effektləri) t(n − 1) ilə 0,028–0,052 (normal z ilə 0,030–0,068 — liberal, ona görə t(n − 1) seçildi). Əsas test (H1, H1b) indi qarışıq modeldir, median testi əlavədir. `lmm.py` statsmodels ilə yoxlanılıb (`tests/test_lmm.py`). (2) Sessiya 5 məşqinin sabit ilk 25 cümləsi H1 məlumatına daxildir. (3) −0,05: A bigramı başına 10,9 ms, orta bigram başına 0,63 ms (`min_effect_basis.csv`) ["proqnozun yarısı (0,494)" iddiası geri götürülüb — iki miqyası qarışdırırdı; əsas testin miqyasında SESOI proqnozun 0,31 qatıdır, 32-ci tapıntı].
+30. **Sessiya 0 baza bloku (müəllif təsdiqlədi, 06.11.2026):** 25 cümlə (13 + 12; hər hissədən əvvəl 60 s məcburi fasilə, cəmi iki fasilə), testdən sonra; `make_baseline_block.py`. A/M tipləri sessiya 5 məlumatına uyğunlaşdırılıb: JS(A)+JS(M) 0,1951 → 0,0522 bit (təsadüfi blok median 0,1527); sessiya 5 ilə 4+ hərfli ortaq söz yoxdur. Qarışıq model t(n − 1), |Δ| = 0,05: n = 25 ilə 0,70–0,71, n = 40 ilə 0,85–0,87 (bloksuz 0,47–0,49 / 0,66); proqnozda 1,00. 25 WPM ilə blok 11,2 dəq, sessiya 0 ≤ 45 dəq (etika sənədləri yeniləndi). Yorğunluq yoxlaması qarışıq modellə (sinif × hissə), çünki median nisbətləri hissələrin tərkibinə həssasdır. Yazı testi v1.1; jsdom və Chrome testləri keçib. **Pilotda:** sessiya 0-ın müddəti və seçim nisbəti (n = 40 realdırmı?).
+31. **Yeddinci rəy (06.11.2026):** (1) iki mərhələli ardıcıl dizayn: aralıq n = 25, yekun n = 40, Lan–DeMets O'Brien–Fleming; nominal p həddi 0,0132 / 0,0450; yalnız effektivlik üçün dayanma; işə götürmə 40-a çatmasa aralıqda faktiki istifadə olunan sərhəd (|z| 2,479) saxlanılır, yekun hədd isə ümumi α = 0,05 olsun deyə korrelyasiya √(25/n) ilə həll edilir (32-ci tapıntıda düzəldilib; n ≤ 25: tək analiz, α = 0,05) (`analyze_study.seq_p_bound`, `--stage`). Simulyasiya (`power_sequential.csv`): H0-da ümumi rədd 0,030; SESOI-də güc 0,775–0,807, gözlənilən n 35,2–35,3; proqnozda 25-də dayanma 0,980–0,985 (SESOI 32-ci tapıntıdakı əmsal kalibrasiyası ilə; median üzrə köhnə kalibrasiyada güc 0,815–0,860, gözlənilən n 34,7 idi). (2) Nəticənin üç ssenarisi əvvəlcədən yazılıb (`analyze_study.classify`): dəstəklənir / qeyri-müəyyən (qalan bütün hallar: dəstəklənmir və 90% CI-nin aşağı həddi ≤ −0,05; adətən CI həm 0-ı, həm −0,05-i əhatə edir) / maraq doğuran effekt yoxdur (90% CI aşağı həddi > −0,05). H0-da 3-cü ssenari 0,985, SESOI-də qeyri-müəyyən 0,180–0,193 (köhnə kalibrasiyada 0,133–0,185).
+
+32. **Draft-ın bərpası və ardıcıllıq yoxlaması (24.11.2026).** (1) 06.11 saat 18:00-da `paper/draft.md` VS Code-da Undo ilə v0.3-ə qayıtmışdı (tarixçədə mənbə `undoRedo.source`). Sessiya tarixçəsindən bərpa olundu: 09:23-dəki tam Write + sonrakı bütün draft əməliyyatları ardıcıllıqla; aralıq vəziyyət (09:27) geri qaytarılmış faylla tam eyni çıxdı (bir boşluq istisna). (2) Tam təkrar (`run_all.py`): `run_all.py` 24.11.2026-da 2 saat 36 dəqiqə çəkdi: 22 analiz addımının hamısı OK (son addım — yoxlayıcı — sənədlər yenilənənə qədər gözlənildiyi kimi uğursuz idi). `power_sim`-dən əvvəlki 59 çıxış faylı (CSV, PNG, stimullar, yazı testi, klaviatura faylları) və `power_sim`-in 10 çıxışı əvvəlki nüsxə ilə bayt-bayt eynidir; yalnız `power_sequential.csv` qəsdən dəyişib (SESOI kalibrasiyası), `sesoi_calibration.csv` yenidir. (3) Altı rəyçi + üç təsdiqçi agentlə sənədlərarası ardıcıllıq yoxlaması: 130 tapıntıdan 105-i təsdiqləndi və düzəldildi (köhnə n = 25 / median testi / 0,35–0,37 / "proqnozun yarısı" ifadələri, pilotun rolu, etika sənədlərində 25–40 iştirakçı, H3 istiqamətsiz, H2 analizi, işləmə müddəti). (4) Kod: `analyze_study.seq_p_bound` düzəldildi — işə götürmə 40-dan tez bitəndə aralıq sərhəd (0,0132) saxlanılır, yekun hədd ümumi α = 0,05 olsun deyə √(25/n) ilə həll edilir (əvvəlki üsul konservativ idi; n = 30-da indi 0,0486); `--stage` məcburidir; aralıqda "davam et" qərarı; pilot rejimi `--post 2`; H3 istiqamətsiz. (5) SESOI əsas testin əmsalı üzrə kalibrləndi (`calibrate_sesoi`, k = 0,3252; köhnə median üzrə k = 0,3574); eyni miqyasda SESOI proqnozun 0,31 qatıdır ("yarısı" iddiası iki miqyası qarışdırırdı). Ardıcıl dizayn yeni kalibrasiya ilə: güc 0,775–0,807, gözlənilən n 35,2–35,3, sabit n = 25 / 40: 0,603–0,632 / 0,792–0,823; H0-da ümumi rədd 0,030. (6) İkinci müstəqil yoxlama (4 rəyçi + 2 təsdiqçi): 55 tapıntıdan 40-ı təsdiqləndi və düzəldildi — draft-da aralıqda "davam et" qaydası, LaTeX-də köhnə median miqyasının adı, ön qeydiyyatda 40-dan sonra qoşulan iştirakçılar və çatışmayan məlumat qaydası, plan Markdown quruluşu (§4 başlığı, şərh bloku), draft fiqurlarının ilk istinad sırasına görə nömrələnməsi, H3-dən p-dəyərinin çıxarılması, qalıq SD-nin hesabata yazılması, etika sənədlərində pilot. PDF 7 səhifə; analiz testləri keçir.
+
+## Düzülüşlər (ANSI, 32 hərf yeri)
+
+Sıralar: yuxarı 12 düymə (Q…]), orta 11 düymə (A…'), aşağı 9 düymə (Z….).
+
+```text
+QÜERTY-Az                  PÜŞUD
+q ü e r t y u i o p ö ğ    p ü ş u d b m y o h x j
+ a s d f g h j k l ı ə      g ı s a r n ə l i c ğ
+  z x c v b n m ç ş          ç f v t k e q z ö
+
+QÜERTY + 6 dəyişmə         Optimal v2 (model xərci; analysis.OPTIMAL)
+q m y r t e u h o p ö ğ    g v e ü ö x k s y c ç f
+ k s d n g i ə a l ı j      t i ə a ı m n r l d z
+  z x c v b f ü ç ş          p ğ o u j q b ş h
+
+Optimal (ölçülmüş xərc)    QÜERTY + 6 (ölçülmüş acgöz; təklif deyil)
+j x ü u o c s t q h v f    q ş ğ f t y u i o p ö e
+ e ə i a k b l r n y ç      l s d r g h k ə a ı j
+  p ğ ö ı g d m z ş          z x c v b n m ç ü
+
+Eyni əl +6 (alternativ; learning_burden.py)
+q ü e f g y ç i o p ö ğ
+ d s a r t h n ə l ı k
+  z x c v b j m u ş
+
+Optimal v1 (köhnə; analysis.OPTIMAL_V1, optimum deyil)
+f g ü o ö ç z s ş v x p
+ t i a ə e m n r l d k
+  c ğ u ı j q b y h
+```
+
+PÜŞUD mənbəyi: kbdlayout.info/KBDAZST/shiftstates. QÜERTY-Az mənbəyi: kbdlayout.info/KBDAZEL. KLC ixracı `data/raw/KBDAZEL_kbdlayout.info.klc`-dədir və hərf düzülüşünün `kbd_eval.QUERTY_AZ` ilə eyni olduğu `assert` ilə yoxlanılıb.
+
+## Data
+
+| Korpus | Mənbə | Lisenziya | Lokal fayl | Həcm |
+|---|---|---|---|---|
+| Kitab (47 kitab, 6 sahə) | github.com/NijatZeynalov/norvig-s-spell-checker-algorithm-for-azerbaijani-language → `data/book_sentences_200k.txt` | GPL-3.0 | `data/book.txt` | 194 min cümlə, 8,9 mln hərf |
+| Sosial şəbəkə və e-ticarət şərhləri | github.com/evrenaykac/SentimentLabeledComments (Y. E. Aykac, 2025) → `SentimentLabeledCommentsTwoDomainsMerged.xlsx` (1-ci sütun, başlıq sətri yoxdur) | MIT | `data/comments.txt` | 55,7 min şərh, 3,9 mln hərf |
+| Vikipediya | huggingface.co/datasets/wikimedia/wikipedia → `20231101.az` (parquet, SHA-256 `e89a396f…b213532`) | CC BY-SA 4.0 | `data/wiki.txt` | 3 344 məqalə, 10,0 mln hərf |
+
+**Mənşə (03.11.2026):** `data_prep.py` URL-ləri konkret commit/revizyaya bağlayır və SHA-256-ı yoxlayır: kitab `9b90371`, Aykac `777fc5a`, Hugging Face `b04c8d1`. 04.11.2026-dan şərh korpusu birbaşa Aykac-ın orijinal `.xlsx`-indən oxunur (əvvəl SentimentAZ-dakı CSV nüsxəsindən). `comments.txt` bayt-bayt eyni qaldı (md5 `fd5a4a9c…`). SentimentAZ-a istinad məqalədən çıxarılıb (müəllifin qərarı).
+
+**Vikipediya nümunəsinin seçimi:**
+
+- Uzunluğu ≥1000 simvol olan, "(dəqiqləşdirmə)" olmayan məqalələr (80 103 namizəd) seed=42 ilə qarışdırılıb və 10 mln hərfə çatana qədər götürülüb.
+- "İstinadlar / Xarici keçidlər / Ədəbiyyat / Həmçinin bax / Mənbə(lər) / Qeydlər" bölmələri kəsilib, yalnız ≥40 simvolluq sətirlər saxlanılıb.
+- Məqalələr boş sətirlə ayrılır (bootstrap vahidi). Xam fayllar `data/raw/`-dadır.
+
+**Kitab korpusunun xüsusiyyətləri:**
+
+- Böyük `İ` kiçildilərkən bəzən itib (məs. "nsan"). Kiçik bir səs-küydür, amma təmizləmədə nəzərə al.
+- Fayl cümlələrə görə tərs əlifba sırasında düzülüb, ona görə hansı cümlənin hansı kitabdan olduğu bilinmir.
+- Bəzi sətirlər kəsilib və `�` simvolu ilə bitir.
+
+**Ölçülmüş xərclər:** `data/iseri2015_table6_lower.txt` (Table 6, 32×32 ms, aşağı üçbucaq) və `data/iseri2015_table3.txt` (Table 3, 241 eyni əl tapping sürəti). Hər ikisi PDF-dən əl ilə köçürülüb.
+
+- Düymə nömrələri Fig. 1-ə görədir: yuxarı sıra 1,4,…,28,30,32; orta 2,5,…,29,31; aşağı 3,6,…,27. 1–15 sol əl, 16–32 sağ əldir. Bu, `kbd_eval.finger()` ilə eynidir.
+- Köçürmə yoxlanılıb: alternasiya blokunda additivlik qalığı ≤0,58 ms-dir. 241 eyni əl xanasının 211-i tənlik 2-dən ≤2 ms fərqlənir, 10-u isə >5 ms. Bu 10 xana PDF ilə tutuşdurulub və uyğunsuzluğun məqalənin özündə olduğu müəyyən edilib. Ona görə B variantı da hesablanır.
+
+## Kod: `kbd_eval.py`
+
+- `load_stats(path)`: sözlər daxilində unigram və bigram sayır (boşluq baş barmaqla basıldığı üçün söz sərhədindən keçən bigramlar sayılmır).
+- Barmaq xəritəsi standart toxunma-yazı qaydasıdır. Sütun 4 sol şəhadət, sütun 5–6 sağ şəhadət, sütun 9+ sağ çeçələdir.
+- **Xərc modeli** (sadələşdirilmiş, Carpalx ruhunda):
+  - `BASE[row][col]`: düymə başına baza səy (orta sıra şəhadət/orta barmaq = 0).
+  - Eyni əllə ardıcıl basmada `SAME_HAND_PEN` = 0,3, üstəgəl `SFB_PEN` = 3,0 (eyni barmaq), üstəgəl `ROW_JUMP_PEN` = 1,5 (yuxarı↔aşağı).
+  - `score = orta baza səy + orta bigram cəzası`.
+- `anneal()`: simulated annealing, 4 seed × 60k iterasiya, top-600 bigram (kütlənin 99,6%-i). **Yığılmır**, bax 4-cü tapıntı. Yuxarı sərhəd üçün `sa_model.py` istifadə olunur.
+- `greedy_swaps()`: QÜERTY-dən başlayaraq hər addımda ən faydalı cüt dəyişməni seçir.
+- İşə salmaq: `python3 kbd_eval.py corpus.txt` (təxminən 1,5 dəqiqə). Windows-da: `python -X utf8 kbd_eval.py data/book.txt` (~1 dəq). `-X utf8` olmasa konsol `ə`-ni çap edə bilmir. Çıxış: `results/kbd_eval_book_log.txt`.
+
+## Kod: analiz boru xətti
+
+Hamısını işə salmaq üçün: `python -X utf8 run_all.py` (`--prep` ilə korpusları da hazırlayır). ~2 saat 36 dəq çəkir (16 nüvədə), əsasən `power_sim.py`. Hər skriptin çıxışı `results/<ad>_log.txt`-dədir. CSV-lər `utf-8-sig` kodlaşdırmasındadır (Excel üçün).
+
+- `data_prep.py`: üç korpusu yükləyir (`data/raw/`, artıq varsa yenidən yükləmir) və `data/{book,comments,wiki}.txt` yaradır (`WIKI_SEED = 42`). Nəticə md5 ilə yoxlanılıb və təkrarlanır.
+- `analysis.py`: 4 düzülüşü 3 korpusda `kbd_eval.metrics()` ilə qiymətləndirir. Burada `OPTIMAL` (v2) və `OPTIMAL_V1` (köhnə) sabitləri saxlanılır. Çıxışlar: `metrics_long.csv`, `metrics_wide.csv`, `corpus_stats.csv`.
+- `kcurve.py`: k = 0…12 acgöz dəyişmə (kitab korpusu, top-600), sonra 3 korpusda qiymətləndirmə. Çıxış: `kcurve.csv`.
+- `sensitivity.py`: 27 cəza çəkisi kombinasiyası × 3 korpus. Çıxış: `sensitivity.csv`.
+- `bootstrap.py`: hər mətn vahidi üçün kifayət edən statistikalar, 2000 təkrar (`SEED = 42`). Nöqtə qiymətinin `metrics()` ilə eyni olduğunu `assert` yoxlayır. Çıxış: `bootstrap_ci.csv`.
+- `measured_cost.py`: İşeri–Ekşioğlu xərcləri, A və B variantları, köçürmə yoxlamaları, bootstrap CI, ölçülmüş xərclə k əyrisi. Çıxış: `measured_cost.csv`, `measured_kcurve.csv`.
+- `sa_measured.py`: ölçülmüş xərclə SA (T0=0,5, 8 seed × 1 mln + 2-opt) və ILS yoxlaması (16 təsadüfi başlanğıc × 3000), acgöz dəyişmələr. Burada `anneal`, `polish`, `ils`, `greedy` istənilən xərc funksiyası ilə işləyir. Çıxış: `sa_measured.csv`, `sa_measured_layouts.txt`.
+- `sa_model.py`: model xərci QAP formasında yazılır (`kbd_eval.score()` ilə eyniliyi `assert` olunur). v1-ə 2-opt tətbiq olunur, sonra SA (T0=0,02, 16 seed × 5 mln, paralel) və ILS yoxlaması aparılır. `analysis.OPTIMAL`-ın tapılan düzülüşlə eyni olduğunu `assert` yoxlayır. Çıxış: `sa_model.csv`, `sa_model_layouts.txt`.
+  - T0 seçimi: 1 mln iterasiyada heç bir T0 yığılmadı. 5 mln iterasiyada T0=0,02 → 3/4 seed eyni nəticə; T0=0,005 → 1/4; T0=0,01 → 0/4.
+- `plots.py`: `results/figures/` qovluğunda PDF və PNG (300 dpi). Qrafiklər: `fig_kcurve`, `fig_sfb` (CI ilə), `fig_key_heatmap`, `fig_finger_load`, `fig_tradeoff` (öyrənmə yükü və xərc, bir sütunluq; eyni əl seriyası 5-ci kateqorial rəngdədir, `#e87ba4`). LaTeX versiyasında `fig_finger_load` yoxdur (6 səhifəyə sığmaq üçün). Etiketlər ingiliscədir (`NAME`, `CORPUS` lüğətləri). Rəng hər düzülüşə bağlıdır və palitra yoxlanılıb. Cədvəl ekvivalentləri: `finger_load.csv`, `key_load.csv`.
+- `power_analysis.py`: köhnə iştirakçı səviyyəli t-testi üçün ilkin güc analizi (qeyri-mərkəzi t paylanması; yalnız müqayisə üçün). Çıxış: `power_analysis.csv`. Cari dizaynın gücü `power_sim.py`-dədir.
+- `make_stimuli.py`: yazı testi üçün 7 set × 15 cümlə (Vikipediya, `SEED = 2026`). Setlər bigram paylanması və SFB baxımından balanslaşdırılıb. Çıxış: `docs/stimuli/`, `results/bigram_classes.csv`.
+- `make_baseline_block.py`: sessiya 0-ın 25 cümləlik baza bloku (altıncı rəy): sessiya 5 məlumatı ilə A/M bigram tipləri uyğunlaşdırılır (JS), sessiya 5 ilə 4+ hərfli ortaq söz yoxdur, iki hissə (13 + 12) tərkibcə balanslaşdırılıb; `EXCLUDE` — əl ilə atılan cümlələr. Çıxış: `docs/stimuli/baseline_block.csv`, `baseline_block_summary.csv`. `run_all.py`-də `make_stimuli`-dən sonra gəlir; `power_sim` indi `make_typing_test`-dən sonradır (stimul fayllarından asılıdır).
+- `make_keyboards.py`: QÜERTY+6 klaviatura faylları (`keyboards/`). Mənbə KBDAZEL KLC-dir. Yaradılan fayllar geri oxunub yoxlanılır.
+- `robustness.py`: model qeyri-müəyyənliyi (13-cü tapıntı). B: Table 6 xanalarına log-normal səs-küy; A: baza səyə normal səs-küy; hər σ üçün 1000 təkrar (`SEED = 42`). Bundan başqa, C_A ilə C_B arasında Spearman ρ və yerini dəyişən hərflərin basma payı hesablanır. Çıxışlar: `robustness.csv`, `cost_agreement.csv`, `moved_letters.csv`.
+- `pusud_original.py`: PÜŞUD-un orijinal dizaynı ilə müqayisə (14-cü tapıntı). Fig. 1 = KBDAZST `assert`-i, SFB-də sait–samit payı, lər/lar düymələri ilə bütün düzülüşlər. Çıxışlar: `pusud_original.csv`, `pusud_cv_sfb.csv`.
+- `learning_burden.py`: öyrənmə yükü (15-ci tapıntı): yerini dəyişən hərflərin basma payı, eyni barmaq / eyni əl / o biri əl bölgüsü, orta yerdəyişmə; acgöz və eyni əl k-əyriləri, PÜŞUD, Optimal; eyni əl +6 üçün dayanıqlıq (B səs-küyü, A səs-küyü, B′, 27 çəki). Çıxışlar: `learning_burden.csv`, `samehand_robustness.csv`.
+- `pareto.py`: dəyişiklik–qazanc Pareto cəbhəsi (18-ci tapıntı). Çıxışlar: `pareto.csv`, `pareto_summary.csv`.
+- `trigram_metrics.py`: SFS, rolls, redirects və SFS cəzası ilə həssaslıq (17-ci tapıntı). Çıxış: `trigram_metrics.csv`.
+- `dhakal_cost.py`: xərc modeli C (19-cu tapıntı). Ağır hissə (zip-dən oxuma, ~1 dəq) `data/dhakal_iki_hist.npz`-də keşlənir. Çıxışlar: `cost_c.csv`, `cost_c_agreement.csv`, `cost_c_matrix.csv`, `cost_c_practice.csv`.
+- `power_sim.py`: simulyasiya əsaslı güc analizi (20, 24, 26, 28–32-ci tapıntılar). Çıxışlar: `power_sim.csv`, `power_sim_anchor.csv`, `power_model_pred.csv`, `power_model_sim.csv`, `power_min_effect.csv`, `min_effect_basis.csv`, `power_enriched.csv` (~16 dəq), `power_h1_models.csv` və `stimulus_sampling.csv` (~58 dəq), `power_h1_predicted.csv` (29-cu tapıntı, ~15 dəq), `power_sequential.csv` və `sesoi_calibration.csv` (31–32-ci tapıntılar); bütün `power_sim.py` 24.11.2026-da ~2 saat çəkdi.
+- `lmm.py`: H1 üçün çarpaz təsadüfi effektli qarışıq model (REML, lme4 forması). `analyze_study.py` və `power_sim.py` istifadə edir; `tests/test_lmm.py` statsmodels MixedLM ilə tutuşdurur (statsmodels yalnız bu test üçün lazımdır).
+- `kswap_optimal.py`: ən yaxşı k-dəyişmə axtarışı (12-ci tapıntı). Təxminən 16 dəqiqə çəkir (16 nüvədə, 24.11.2026). Çıxışlar: `kswap_optimal.csv`, `kswap_best6.csv`, `kswap_optimal_layouts.txt`.
+- `analysis.py` həm də `sfb_top_bigrams.csv`-ni yazır: hər düzülüş və korpus üçün ən böyük 10 SFB bigramı. Draft §4.1-dəki `ar 1,82%` və s. buradan gəlir.
+- **`tests/check_paper_numbers.py`**: draft, LaTeX, CLAUDE.md, plan və ön qeydiyyatdakı rəqəmləri `results/` fayllarına qarşı yoxlayır (559 yoxlama). Bunlara cədvəllər sətir-sətir, mətn iddiaları və məntiqi iddialar daxildir. `run_all.py`-nin son addımıdır. **Mətndə rəqəm dəyişəndə və ya yeni rəqəm əlavə ediləndə yoxlayıcıya da əlavə et.**
+
+## Sənədlər və materiallar
+
+- **`docs/MENIM_ISLERIM.md`**: müəllifin addım-addım iş siyahısı. Hansı işlərin müəllifə qaldığı burada yazılıb.
+- `docs/user_study_plan.md` (+ `.docx`): istifadəçi testi planı. Subyekt daxili dizayn, 7 sessiya, iki mərhələli ardıcıl dizayn (aralıq analiz n = 25, yekun n = 40; p həddi 0,0132 / 0,0450). Əsas test (H1, H1b): token səviyyəsində log(IKI) üzrə qarışıq modeldə sinif × sessiya əmsalı, t(n − 1) ilə; A/M median nisbəti testi əlavədir (aşağıya bax).
+- `docs/preregistration.md`: OSF ön qeydiyyat mətni (ingiliscə).
+- `docs/ethics/`: məlumat vərəqəsi, razılıq forması, ilkin anket, etika komitəsinə müraciətin xülasəsi (`.md` və `.docx`).
+- `docs/stimuli/`: test setləri (7 × 15), `sets_summary.csv`, məşq hovuzu `practice.csv` (400). Hamısı insan gözü ilə yoxlanmalıdır.
+- `study/typing_test.html`: oflayn yazı testi (versiya 1.1: sessiya 0-da testdən sonra 60 s məcburi fasilələrlə baza bloku, `phase: "baseline"`, `block: 1/2`). Şablonu `study/typing_test_template.html`-dir, faylı `make_typing_test.py` yaradır.
+  - jsdom testi: `tests/e2e_typing_test.js`.
+  - **Real Chrome testi:** `tests/browser_typing_test.js` (puppeteer-core). Düymələr CDP ilə göndərilir, fayl yükləmə real şəkildə yoxlanılır. Sessiya 0 və 3, səhv düzəltmə və düzülüş xəbərdarlığı — hamısı OK. Ekran görüntüləri: `docs/ethics/screenshots/`.
+- `tests/validate_keylayout.py`: macOS faylını Apple-ın TN2056 DTD-sinə (`tests/KeyboardLayout_TN2056.dtd`) və qaydalarına qarşı yoxlayır — OK. Real Mac-də sınanmayıb.
+- `analyze_study.py`: test məlumatının təhlili. `tests/test_analyze_study.py` onu süni məlumatla yoxlayır (`tests/simulate_study.py`).
+  - **Bigram sinifləri:** A — SFB olmaqdan çıxır; B — yeni SFB olur; M — yerini dəyişən hərf var, SFB statusu dəyişmir; S — qalanlar.
+  - A və B bigramlarının hamısında yerini dəyişən hərf var. Ona görə müqayisə qrupu M-dir (mətnin 72,43%-i), S deyil: belə olanda tanışsızlıq effekti ayrılır.
+- `keyboards/README.md`: Windows, Linux və macOS üçün quraşdırma təlimatı.
+- `paper/draft.md`: ingiliscə məqalə qaralaması. `paper/latex/main.tex`: IEEE versiyası (pdflatex ilə yığılır, 7 səhifə). `paper/overleaf_ieee.zip`: Overleaf-ə yükləmək üçün arxiv.
+- `README.md`, `LICENSE` (kod MIT, data mənbə lisenziyaları ilə), `CITATION.cff`, `.gitignore` (`data/study/` heç vaxt əlavə edilmir).
+
+## Ədəbiyyat (mütləq istinad)
+
+- Abbasov A. M., Hajiyev A. H., Afandiyev G. J. (2009). Statistical approach for an optimal placement of the letters of different alphabets on a computer keyboard. *Applied and Computational Mathematics* 8, 36–41. (PÜŞUD-un elmi əsası)
+- Yılmaz A.E., Çiçek E. (2016). Optimized Rearrangements of Turkish Q and F Keyboards… *Hittite J. Sci. Eng.* 3(1), 23–28. DOI 10.17350/HJSE19030000028. (minimal swap ideyası, Türk Q: orta sıra 43,9% → 60,6%)
+- İşeri A., Ekşioğlu M. (2015). Estimation of digraph costs for keyboard layout optimization. *Int. J. Industrial Ergonomics* 48, 127–138. DOI 10.1016/j.ergon.2015.04.006. (ölçülmüş digraph xərcləri, Türk I-layout)
+- Onsorodi A.H.H., Korhan O. (2020). Application of a genetic algorithm to the keyboard layout problem. *PLOS ONE* 15(1): e0226611.
+- Nivasch K., Azaria A. (2023). Keyboard Layout Optimization and Adaptation. *Int. J. on AI Tools* 32(5). (300 nəfərlik adaptasiya təcrübəsi)
+- Klein A. (2026). Optimizing Comfortable Keyboard Layouts Using Human Typing Preferences and Language-Dependent n-Grams: The Engram Study. *Int. J. Human–Computer Interaction*, 1–30 (onlayn 21.05.2026). DOI 10.1080/10447318.2026.2665409. Məlumat Crossref API-dən götürülüb, tam mətn oxunmayıb.
+- Wagner et al. (2003), *J. Engineering Design* 14, 187–208 (Ant Colony); Malas et al. (2008), Arabic GA; Deshwal & Deb (2006), Hindi GA.
+- Turkish F-keyboard (Yener, 1955) və Türk E-layout (2014).
+- MacKenzie I.S., Soukoreff R.W. (2003), Phrase sets…, *CHI EA*; Soukoreff R.W., MacKenzie I.S. (2003), Metrics for text entry research…, *CHI* (istifadəçi testi üçün).
+
+## Növbəti tapşırıqlar (prioritet sırası ilə)
+
+1. [x] **Üçüncü korpus**: Vikipediya (CC BY-SA 4.0, 10 mln hərf). Xərc və SFB sıralaması 3 korpusda dəyişmir. İstəyə görə: xəbər korpusu.
+2. [x] **Xərc modelini ölçülmüş data ilə yoxla**: İşeri–Ekşioğlu Table 6 ilə sıralama 3 korpusda və 2 variantda dəyişmir. Ölçülmüş xərclə SA aparıldı (142,80 ms) və ILS ilə təsdiqləndi (16/16).
+3. [x] **Bootstrap / güvən intervalları**: bütün metriklər və cütləşmiş fərqlər üçün.
+4. [x] **k dəyişmə əyrisi**: k = 0…12, model və ölçülmüş xərclə. Qrafik: `fig_kcurve`.
+5. [x] **Qrafiklər**: `fig_kcurve`, `fig_sfb`, `fig_key_heatmap`, `fig_finger_load`. İstəyə görə: ölçülmüş xərc üçün də qrafik.
+6. [x] **Draft** (ingiliscə): `paper/draft.md`. Növbəti addım: müəllifin yoxlaması, PÜŞUD tarixçəsi üçün mənbələr, sonra hədəf jurnalın şablonuna köçürmək.
+7. [x] **İstifadəçi testi planı**: plan, stimullar, yazı testi proqramı, analiz skripti (testlərlə), etika sənədləri, OSF mətni hazırdır. Müəllifə qalan işlər `docs/MENIM_ISLERIM.md`-dədir.
+8. [x] **Klaviatura faylları**: `keyboards/` (MSKLC `.klc`, xkb, macOS `.keylayout`). Hər platformanın öz aləti ilə yoxlanılıb:
+   - **Windows:** `kbdutool` 3.40 ilə yoxlanılıb və DLL-ə yığılıb. Xəbərdarlıqlar orijinal KBDAZEL ilə eynidir. DLL cədvəlləri `tests/verify_kbd_dll.py` ilə oxunub. Nəzarət testi: orijinal DLL 12 hərfdə xəta verir.
+   - **Linux:** `xkbcli` 1.7.0 ilə kompilyasiya olunub (Docker, Alpine 3.20) və `tests/verify_xkb_keymap.py` ilə yoxlanılıb: 32 hərf + 385 digər düymə.
+   - **macOS:** TN2056 DTD-yə uyğundur.
+   - **Windows quraşdırması (03.11.2026, müəllifin kompüteri):** müəllifin icazəsi ilə skriptlərlə quraşdırılıb.
+     - Skriptlər: `keyboards/windows/install_system.ps1` (UAC ilə) və `install_user.ps1`; geri qaytarmaq üçün `uninstall_*`.
+     - Qeydiyyat: KLID `a001042c`, Layout Id `00d6`, DLL-lər `build/amd64` və `build/wow64`-dədir.
+     - Dil siyahısı əvvəl yalnız en-US idi. İndi en-US və az-Latn (Azeri Latin + QÜERTY+6) var. Ehtiyat nüsxə: `%LOCALAPPDATA%\QWERTY6\languages_before.json`.
+     - `tests/verify_installed_layout.py` Windows API (ToUnicodeEx) ilə yoxlayıb — OK. Gidiş-dönüş testi də keçib.
+     - PowerShell 5.1 xüsusiyyəti: `Get-WinUserLanguageList` boru ilə və ya `foreach ($x in <əmr>)` ilə elementlərə bölünmür. Siyahını əvvəlcə dəyişənə yazmaq lazımdır.
+   - **Real yazı testi** (`tests/verify_typing_notepad.py`, müəllifin istəyi ilə). Notepad açılır və Win+Space ilə QÜERTY+6 seçilir, çünki Win11 Notepad-ı `WM_INPUTLANGCHANGEREQUEST`-i qəbul etmir. Sonra SendInput ilə skan-kodlar göndərilir.
+     - Nəticə: cümlə hərfi-hərfinə düzgündür (Ə, İ, I, @, ₼ daxil); Ctrl+A (fiziki K) + Ctrl+C işləyir; Azeri Latin ilə nəzarət testi gözlənilən kimidir. OK.
+     - Test sonda düzülüşü, panonu və Notepad-ı bərpa edir.
+     - Qeyd: Win11 Notepad-ının avtomatik düzəlişi "azərbaycan" sözünü "Azərbaycan" edir, adi düzülüşdə də. Bu, düzülüşün xətası deyil.
+9. [x] Model SA-nın v1 → v2 dəyişikliyini müəllif təsdiqlədi (04.11.2026). Məqalədə Optimal = v2-dir.
+10. [x] **Ən yaxşı k-dəyişmə** (`kswap_optimal.py`, 12-ci tapıntı). Müəllif QÜERTY+6-nı saxlamağı seçdi. Məqaləyə §4.7 və Table 4 əlavə olundu.
+11. [x] **Rəqəm yoxlayıcısı** (`tests/check_paper_numbers.py`, 559 yoxlama). Tapdığı və düzəldilən səhvlər:
+    - "bütün cütləşmiş fərqlər əhəmiyyətlidir" iddiası səhv idi: kitabda QÜERTY+6 − PÜŞUD sol əl fərqi CI [−0,04; 0,04];
+    - SFB CI yarım-eni 0,08 deyil, 0,07-dir;
+    - ölçülmüş k əyrisinin minimumu şərhdə k=9-dadır, "11 və 12-ci dəyişmələr artırır" ifadəsi dəqiqləşdirildi;
+    - ən yaxşı 6-nın B xərci "eyni" deyil, "praktik olaraq eyni"dir (0,004 ms fərq);
+    - LaTeX-də çeçələ fərqinin işarəsi draft ilə uyğunlaşdırıldı.
+12. [x] **Sıfırdan təkrar** (03.11.2026): boş qovluqda yalnız mənbə fayllarla `run_all.py --prep`, 15 addımın hamısı OK, ~23 dəq.
+    - Xam korpuslar bayt-bayt eyni yükləndi.
+    - 43 çıxış faylı (data, CSV, stimullar, klaviatura faylları, yazı testi, PNG) bayt-bayt eynidir.
+    - Fərqlər yalnız loglardakı qovluq yolunda və PDF-lərin `CreationDate` sahəsindədir. `kswap_best6.csv`-də B xərci 4 onluq rəqəmlə yazılır (yeni).
+13. [x] **Stimul süzgəci**: xüsusi adlar, kitab lüğəti (≥3), həssas mövzular, türkcə sözlər; 22 916 → 2 313 namizəd. Plan, ön qeydiyyat, MENIM_ISLERIM yeniləndi. Brauzer testləri (Chrome və jsdom) yeni stimullarla keçdi, ekran görüntüləri yeniləndi. Müəllif yenə də bütün cümlələri oxumalıdır.
+
+## Hədəf nəşrlər
+
+- **1-ci mərhələ (yalnız simulyasiya):** IEEE AICT (Bakı), Hittite J. Sci. Eng. / DergiPark, *Applied and Computational Mathematics*.
+- **2-ci mərhələ (yazı testi ilə):** PLOS ONE, *Int. J. on Artificial Intelligence Tools*.
+- **Q1 (Int. J. Industrial Ergonomics):** yalnız ölçülmüş xərclər və ciddi istifadəçi testi ilə realdır.
+- **Ən uyğun namizədlər (06.11.2026, dördüncü rəy):** IJIE və IJHCI. Jurnalı tez seçmək lazımdır, çünki struktur, uzunluq və istinad üslubu ondan asılıdır.
+- **Nəşr yolu: qərar təxirə salınıb (03.11.2026).** Müəllif əvvəl bütün işlərin bitməsini istəyir. Müzakirə olunan variantlar:
+  - **A (Claude-un tövsiyəsi).** İndi simulyasiya məqaləsi PLOS ONE və ya IJAIT-ə göndərilir, istifadəçi testi isə ayrıca 2-ci məqalə olur və HCI/erqonomika jurnalına gedir. Bu yolda AICT ötürülür, ki "əvvəlcədən dərc" problemi yaranmasın.
+    - Presedentlər: Onsorodi və Korhan (2020) simulyasiya ilə PLOS ONE-da çıxıb; Nivasch və Azaria (2023) IJAIT-də.
+    - Lazım olanlar: PLOS formatı, Vancouver istinad üslubu, data availability bəyanatı, GitHub və Zenodo DOI, APC.
+  - **B.** İstifadəçi testini gözləyib bir güclü məqalə (IJHCS, IJHCI, IJIE).
+  - **C.** Əvvəl AICT, sonra genişləndirilmiş jurnal versiyası.
+  - Yüksək səviyyəli HCI jurnallarının istifadəçi testi olmadan risk olmasının səbəbləri: yenidən öyrənmə və interferensiya ölçülməyib; iki xərc modelinin uyğunluğu ortadır (ρ = 0,55–0,69).
+
+## Məhdudiyyətlər (rəyçi soruşacaq)
+
+- Xərc modeli empirik kalibrasiya olunmayıb. SFB və sıra faizləri isə modeldən asılı olmayan xam ölçülərdir. Qismən cavab: ölçülmüş İşeri–Ekşioğlu xərcləri ilə də eyni sıralama alınır.
+- İşeri–Ekşioğlu xərclərinin öz məhdudiyyətləri var:
+  - 7 iştirakçı;
+  - vuruş istiqaməti nəzərə alınmır (matris simmetrikdir);
+  - alternasiya xərcləri ölçülməyib, Salthouse (1984) əsasında törədilib;
+  - Table 6 ilə Table 3 arasında 10 xanada >5 ms uyğunsuzluq var.
+- Optimal düzülüşlər "tapılmış ən yaxşı" düzülüşlərdir, qlobal optimum sübut olunmayıb (QAP, n = 32). Hər ikisi iki müstəqil metodla (SA və ILS, təsadüfi başlanğıclar) təkrar tapılıb.
+- Bootstrap yalnız korpus daxilindəki seçim qeyri-müəyyənliyini ölçür. Kitab korpusunda kitab mənsubiyyəti itdiyi üçün vahid cümlədir, bu da CI-ni bir qədər dar göstərə bilər.
+- Kiçiltmə qaydası (06.11.2026-dan): `kbd_eval.az_lower` Azərbaycan qaydasını tətbiq edir (I → ı, İ → i). Böyük `I` şərhlərdə hərflərin 0,072%-i, vikidə 0,088%-idir, kitabda yoxdur. Şərhlərdə `I` çox vaxt `İ` əvəzinə yazılır (ingilis klaviaturası); alternativ qayda (I → i) ilə ən böyük fərq 0,09 faiz bəndidir (`analysis.py` → `corpus_stats.csv`). Bu dəyişiklik kitab rəqəmlərinə təsir etmir, şərh və viki rəqəmləri 2-ci onluqda dəyişib.
+- Vikipediya nümunəsi müəllif tərəfindən müəyyən edilmiş süzgəclərlə seçilib (bax: Data bölməsi).
+- Rəqəmlər, durğu işarələri və Shift nəzərə alınmayıb.
+- Mobil (baş barmaqla) yazı ayrıca problemdir və bu işin əhatəsinə daxil deyil.
+- Hələlik istifadəçi testi aparılmayıb.

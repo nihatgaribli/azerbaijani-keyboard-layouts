@@ -1,0 +1,10 @@
+C:\Users\Nihat\Desktop\Articles\QWERTY\tests/test_lmm.py:44: ConvergenceWarning: The MLE may be on the boundary of the parameter space.
+  m = smf.mixedlm("y ~ c * s", df, groups="g", re_formula="0", vc_formula=vc).fit(reml=True, method=["powell", "lbfgs"], maxiter=5000)
+C:\Users\Nihat\Desktop\Articles\QWERTY\tests/test_lmm.py:44: ConvergenceWarning: The MLE may be on the boundary of the parameter space.
+  m = smf.mixedlm("y ~ c * s", df, groups="g", re_formula="0", vc_formula=vc).fit(reml=True, method=["powell", "lbfgs"], maxiter=5000)
+C:\Users\Nihat\Desktop\Articles\QWERTY\tests/test_lmm.py:44: ConvergenceWarning: The MLE may be on the boundary of the parameter space.
+  m = smf.mixedlm("y ~ c * s", df, groups="g", re_formula="0", vc_formula=vc).fit(reml=True, method=["powell", "lbfgs"], maxiter=5000)
+seed 0: N = 2607; max|Δβ| = 1.77e-06, max|se nisbəti − 1| = 2.87e-04, max|ΔSD| = 1.09e-04, |Δ logL| = 3.29e-07; c:s = -0.0559 (statsmodels -0.0559)
+seed 1: N = 2556; max|Δβ| = 1.65e-06, max|se nisbəti − 1| = 1.03e-02, max|ΔSD| = 3.44e-04, |Δ logL| = 3.20e-05; c:s = -0.0709 (statsmodels -0.0709)
+seed 2: N = 2457; max|Δβ| = 1.18e-06, max|se nisbəti − 1| = 3.29e-04, max|ΔSD| = 6.72e-05, |Δ logL| = 4.68e-07; c:s = -0.1011 (statsmodels -0.1011)
+OK: lmm.fit statsmodels ilə uyğundur (ən böyük se fərqi 1.0%)

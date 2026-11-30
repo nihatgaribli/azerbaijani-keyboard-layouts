@@ -1,0 +1,96 @@
+Acgöz:           f↔n, a↔k, j↔ə, m↔ü, e↔y, h↔i, g↔r, h↔o, f↔ö, g↔t, e↔j, b↔v
+Acgöz, eyni əl:  j↔n, k↔ə, f↔r, a↔d, u↔ç, g↔t, h↔m, c↔ü, y↔ç, j↔ğ, d↔s, b↔f
+
+kitab:
+  acgöz            0  hərf  0  basma   0.00%  (eyni barmaq  0.00, eyni əl  0.00, o biri əl  0.00)  məsafə 0.00  A 2.2918  SFB  7.76  B 170.47
+  acgöz            1  hərf  2  basma   8.08%  (eyni barmaq  0.00, eyni əl  0.00, o biri əl  8.08)  məsafə 2.69  A 2.0295  SFB  6.86  B 169.59
+  acgöz            2  hərf  4  basma  20.34%  (eyni barmaq  0.00, eyni əl  0.00, o biri əl 20.34)  məsafə 5.29  A 1.8290  SFB  4.41  B 163.50
+  acgöz            3  hərf  6  basma  30.27%  (eyni barmaq  0.00, eyni əl  9.93, o biri əl 20.34)  məsafə 4.87  A 1.6953  SFB  7.84  B 157.72
+  acgöz            4  hərf  8  basma  36.18%  (eyni barmaq  0.00, eyni əl  9.93, o biri əl 26.25)  məsafə 5.07  A 1.6000  SFB  6.07  B 156.56
+  acgöz            5  hərf 10  basma  41.39%  (eyni barmaq  0.00, eyni əl  9.93, o biri əl 31.46)  məsafə 4.81  A 1.5203  SFB  4.47  B 155.50
+  acgöz            6  hərf 12  basma  52.10%  (eyni barmaq  0.00, eyni əl 20.64, o biri əl 31.46)  məsafə 4.23  A 1.4461  SFB  4.17  B 153.82
+  acgöz            7  hərf 14  basma  60.03%  (eyni barmaq  7.93, eyni əl 20.64, o biri əl 31.46)  məsafə 3.88  A 1.3927  SFB  4.17  B 153.72
+  acgöz            8  hərf 15  basma  62.27%  (eyni barmaq  7.93, eyni əl 22.89, o biri əl 31.46)  məsafə 3.80  A 1.3517  SFB  2.94  B 153.30
+  acgöz            9  hərf 16  basma  63.09%  (eyni barmaq  7.93, eyni əl 23.70, o biri əl 31.46)  məsafə 3.86  A 1.3275  SFB  2.24  B 152.79
+  acgöz           10  hərf 17  basma  66.37%  (eyni barmaq 11.21, eyni əl 23.70, o biri əl 31.46)  məsafə 3.71  A 1.3086  SFB  2.24  B 152.74
+  acgöz           11  hərf 17  basma  66.37%  (eyni barmaq 11.24, eyni əl 23.67, o biri əl 31.46)  məsafə 3.89  A 1.2948  SFB  2.37  B 153.76
+  acgöz           12  hərf 19  basma  70.17%  (eyni barmaq 15.04, eyni əl 23.67, o biri əl 31.46)  məsafə 3.73  A 1.2812  SFB  2.37  B 153.57
+  acgöz, eyni əl   1  hərf  2  basma   7.42%  (eyni barmaq  7.42, eyni əl  0.00, o biri əl  0.00)  məsafə 1.12  A 2.0471  SFB  7.76  B 169.05
+  acgöz, eyni əl   2  hərf  4  basma  19.53%  (eyni barmaq  7.42, eyni əl 12.12, o biri əl  0.00)  məsafə 2.29  A 1.8483  SFB  6.76  B 164.15
+  acgöz, eyni əl   3  hərf  6  basma  27.24%  (eyni barmaq 15.12, eyni əl 12.12, o biri əl  0.00)  məsafə 1.93  A 1.7298  SFB  6.76  B 162.31
+  acgöz, eyni əl   4  hərf  8  basma  42.66%  (eyni barmaq 15.12, eyni əl 27.54, o biri əl  0.00)  məsafə 1.96  A 1.6186  SFB  5.23  B 159.99
+  acgöz, eyni əl   5  hərf 10  basma  45.87%  (eyni barmaq 15.12, eyni əl 30.76, o biri əl  0.00)  məsafə 2.00  A 1.5664  SFB  3.52  B 159.60
+  acgöz, eyni əl   6  hərf 12  basma  50.07%  (eyni barmaq 19.32, eyni əl 30.76, o biri əl  0.00)  məsafə 1.92  A 1.5270  SFB  3.52  B 159.36
+  acgöz, eyni əl   7  hərf 14  basma  55.28%  (eyni barmaq 24.52, eyni əl 30.76, o biri əl  0.00)  məsafə 1.91  A 1.4896  SFB  3.52  B 159.49
+  acgöz, eyni əl   8  hərf 16  basma  58.05%  (eyni barmaq 24.52, eyni əl 33.53, o biri əl  0.00)  məsafə 1.95  A 1.4618  SFB  2.79  B 158.90
+  acgöz, eyni əl   9  hərf 17  basma  60.94%  (eyni barmaq 27.41, eyni əl 33.53, o biri əl  0.00)  məsafə 1.91  A 1.4364  SFB  2.79  B 158.68
+  acgöz, eyni əl  10  hərf 18  basma  61.52%  (eyni barmaq 27.38, eyni əl 34.14, o biri əl  0.00)  məsafə 1.95  A 1.4134  SFB  2.42  B 157.80
+  acgöz, eyni əl  11  hərf 19  basma  64.92%  (eyni barmaq 27.38, eyni əl 37.54, o biri əl  0.00)  məsafə 1.82  A 1.3902  SFB  2.30  B 157.31
+  acgöz, eyni əl  12  hərf 20  basma  67.39%  (eyni barmaq 29.84, eyni əl 37.54, o biri əl  0.00)  məsafə 1.85  A 1.3731  SFB  2.30  B 157.22
+  PÜŞUD               hərf 30  basma  95.87%  (eyni barmaq 22.27, eyni əl 52.33, o biri əl 21.27)  məsafə 2.88  A 1.8043  SFB 14.48  B 161.67
+  Optimal             hərf 30  basma  91.48%  (eyni barmaq 11.40, eyni əl 26.23, o biri əl 53.85)  məsafə 4.51  A 1.1573  SFB  1.17  B 147.17
+
+şərh:
+  acgöz            0  hərf  0  basma   0.00%  (eyni barmaq  0.00, eyni əl  0.00, o biri əl  0.00)  məsafə 0.00  A 2.2900  SFB  8.24  B 169.99
+  acgöz            1  hərf  2  basma   6.74%  (eyni barmaq  0.00, eyni əl  0.00, o biri əl  6.74)  məsafə 2.69  A 2.0743  SFB  7.38  B 169.39
+  acgöz            2  hərf  4  basma  19.15%  (eyni barmaq  0.00, eyni əl  0.00, o biri əl 19.15)  məsafə 5.48  A 1.8815  SFB  5.23  B 163.38
+  acgöz            3  hərf  6  basma  26.75%  (eyni barmaq  0.00, eyni əl  7.60, o biri əl 19.15)  məsafə 5.06  A 1.7973  SFB  8.43  B 159.40
+  acgöz            4  hərf  8  basma  33.12%  (eyni barmaq  0.00, eyni əl  7.60, o biri əl 25.52)  məsafə 5.26  A 1.6949  SFB  6.44  B 158.59
+  acgöz            5  hərf 10  basma  40.88%  (eyni barmaq  0.00, eyni əl  7.60, o biri əl 33.28)  məsafə 4.83  A 1.6120  SFB  4.38  B 156.90
+  acgöz            6  hərf 12  basma  51.34%  (eyni barmaq  0.00, eyni əl 18.06, o biri əl 33.28)  məsafə 4.26  A 1.5479  SFB  4.31  B 155.40
+  acgöz            7  hərf 14  basma  59.74%  (eyni barmaq  8.41, eyni əl 18.06, o biri əl 33.28)  məsafə 3.88  A 1.4960  SFB  4.31  B 155.30
+  acgöz            8  hərf 15  basma  62.64%  (eyni barmaq  8.41, eyni əl 20.96, o biri əl 33.28)  məsafə 3.77  A 1.4563  SFB  3.20  B 154.87
+  acgöz            9  hərf 16  basma  63.43%  (eyni barmaq  8.41, eyni əl 21.74, o biri əl 33.28)  məsafə 3.82  A 1.4324  SFB  2.57  B 154.39
+  acgöz           10  hərf 17  basma  66.29%  (eyni barmaq 11.27, eyni əl 21.74, o biri əl 33.28)  məsafə 3.69  A 1.4193  SFB  2.57  B 154.39
+  acgöz           11  hərf 17  basma  66.29%  (eyni barmaq 11.31, eyni əl 21.70, o biri əl 33.28)  məsafə 4.04  A 1.3942  SFB  2.79  B 156.62
+  acgöz           12  hərf 19  basma  70.23%  (eyni barmaq 15.25, eyni əl 21.70, o biri əl 33.28)  məsafə 3.87  A 1.3748  SFB  2.79  B 156.35
+  acgöz, eyni əl   1  hərf  2  basma   6.19%  (eyni barmaq  6.19, eyni əl  0.00, o biri əl  0.00)  məsafə 1.12  A 2.0864  SFB  8.24  B 168.72
+  acgöz, eyni əl   2  hərf  4  basma  15.91%  (eyni barmaq  6.19, eyni əl  9.72, o biri əl  0.00)  məsafə 2.27  A 1.9438  SFB  7.44  B 165.41
+  acgöz, eyni əl   3  hərf  6  basma  23.69%  (eyni barmaq 13.97, eyni əl  9.72, o biri əl  0.00)  məsafə 1.86  A 1.8205  SFB  7.44  B 163.76
+  acgöz, eyni əl   4  hərf  8  basma  39.33%  (eyni barmaq 13.97, eyni əl 25.35, o biri əl  0.00)  məsafə 1.92  A 1.6948  SFB  5.52  B 161.14
+  acgöz, eyni əl   5  hərf 10  basma  43.15%  (eyni barmaq 13.97, eyni əl 29.18, o biri əl  0.00)  məsafə 1.98  A 1.6389  SFB  3.80  B 160.66
+  acgöz, eyni əl   6  hərf 12  basma  47.23%  (eyni barmaq 18.05, eyni əl 29.18, o biri əl  0.00)  məsafə 1.90  A 1.6102  SFB  3.80  B 160.43
+  acgöz, eyni əl   7  hərf 14  basma  53.47%  (eyni barmaq 24.29, eyni əl 29.18, o biri əl  0.00)  məsafə 1.89  A 1.5621  SFB  3.80  B 160.59
+  acgöz, eyni əl   8  hərf 16  basma  55.82%  (eyni barmaq 24.29, eyni əl 31.53, o biri əl  0.00)  məsafə 1.92  A 1.5314  SFB  2.95  B 160.07
+  acgöz, eyni əl   9  hərf 17  basma  59.12%  (eyni barmaq 27.59, eyni əl 31.53, o biri əl  0.00)  məsafə 1.88  A 1.5044  SFB  2.95  B 159.77
+  acgöz, eyni əl  10  hərf 18  basma  59.47%  (eyni barmaq 27.55, eyni əl 31.92, o biri əl  0.00)  məsafə 1.91  A 1.4923  SFB  2.77  B 159.28
+  acgöz, eyni əl  11  hərf 19  basma  62.85%  (eyni barmaq 27.55, eyni əl 35.30, o biri əl  0.00)  məsafə 1.77  A 1.4690  SFB  2.66  B 158.82
+  acgöz, eyni əl  12  hərf 20  basma  65.63%  (eyni barmaq 30.33, eyni əl 35.30, o biri əl  0.00)  məsafə 1.82  A 1.4459  SFB  2.66  B 158.64
+  PÜŞUD               hərf 30  basma  95.70%  (eyni barmaq 21.51, eyni əl 50.28, o biri əl 23.91)  məsafə 2.91  A 1.9138  SFB 14.52  B 162.47
+  Optimal             hərf 30  basma  89.39%  (eyni barmaq 11.12, eyni əl 26.06, o biri əl 52.21)  məsafə 4.44  A 1.2332  SFB  1.30  B 148.37
+
+vikipediya:
+  acgöz            0  hərf  0  basma   0.00%  (eyni barmaq  0.00, eyni əl  0.00, o biri əl  0.00)  məsafə 0.00  A 2.2716  SFB  7.73  B 169.64
+  acgöz            1  hərf  2  basma   8.39%  (eyni barmaq  0.00, eyni əl  0.00, o biri əl  8.39)  məsafə 2.69  A 2.0103  SFB  6.88  B 168.93
+  acgöz            2  hərf  4  basma  21.08%  (eyni barmaq  0.00, eyni əl  0.00, o biri əl 21.08)  məsafə 5.29  A 1.8146  SFB  4.74  B 162.85
+  acgöz            3  hərf  6  basma  30.11%  (eyni barmaq  0.00, eyni əl  9.03, o biri əl 21.08)  məsafə 4.90  A 1.6853  SFB  7.54  B 157.56
+  acgöz            4  hərf  8  basma  35.38%  (eyni barmaq  0.00, eyni əl  9.03, o biri əl 26.35)  məsafə 5.08  A 1.6059  SFB  6.15  B 156.69
+  acgöz            5  hərf 10  basma  40.86%  (eyni barmaq  0.00, eyni əl  9.03, o biri əl 31.84)  məsafə 4.80  A 1.5453  SFB  5.06  B 155.92
+  acgöz            6  hərf 12  basma  52.15%  (eyni barmaq  0.00, eyni əl 20.31, o biri əl 31.84)  məsafə 4.20  A 1.4653  SFB  4.69  B 154.01
+  acgöz            7  hərf 14  basma  59.88%  (eyni barmaq  7.73, eyni əl 20.31, o biri əl 31.84)  məsafə 3.86  A 1.4052  SFB  4.69  B 153.80
+  acgöz            8  hərf 15  basma  62.26%  (eyni barmaq  7.73, eyni əl 22.69, o biri əl 31.84)  məsafə 3.77  A 1.3644  SFB  3.48  B 153.39
+  acgöz            9  hərf 16  basma  62.91%  (eyni barmaq  7.73, eyni əl 23.34, o biri əl 31.84)  məsafə 3.83  A 1.3375  SFB  2.59  B 152.87
+  acgöz           10  hərf 17  basma  66.45%  (eyni barmaq 11.28, eyni əl 23.34, o biri əl 31.84)  məsafə 3.68  A 1.3141  SFB  2.59  B 152.82
+  acgöz           11  hərf 17  basma  66.45%  (eyni barmaq 11.35, eyni əl 23.27, o biri əl 31.84)  məsafə 3.88  A 1.3018  SFB  2.79  B 153.99
+  acgöz           12  hərf 19  basma  70.38%  (eyni barmaq 15.28, eyni əl 23.27, o biri əl 31.84)  məsafə 3.72  A 1.2943  SFB  2.79  B 153.87
+  acgöz, eyni əl   1  hərf  2  basma   7.63%  (eyni barmaq  7.63, eyni əl  0.00, o biri əl  0.00)  məsafə 1.12  A 2.0201  SFB  7.73  B 168.22
+  acgöz, eyni əl   2  hərf  4  basma  18.90%  (eyni barmaq  7.63, eyni əl 11.27, o biri əl  0.00)  məsafə 2.24  A 1.8493  SFB  6.90  B 164.02
+  acgöz, eyni əl   3  hərf  6  basma  26.84%  (eyni barmaq 15.57, eyni əl 11.27, o biri əl  0.00)  məsafə 1.88  A 1.7280  SFB  6.90  B 162.27
+  acgöz, eyni əl   4  hərf  8  basma  42.26%  (eyni barmaq 15.57, eyni əl 26.69, o biri əl  0.00)  məsafə 1.93  A 1.6098  SFB  5.45  B 159.74
+  acgöz, eyni əl   5  hərf 10  basma  45.54%  (eyni barmaq 15.57, eyni əl 29.97, o biri əl  0.00)  məsafə 1.98  A 1.5551  SFB  3.67  B 159.41
+  acgöz, eyni əl   6  hərf 12  basma  49.71%  (eyni barmaq 19.74, eyni əl 29.97, o biri əl  0.00)  məsafə 1.90  A 1.5062  SFB  3.67  B 159.12
+  acgöz, eyni əl   7  hərf 14  basma  54.53%  (eyni barmaq 24.56, eyni əl 29.97, o biri əl  0.00)  məsafə 1.89  A 1.4737  SFB  3.67  B 159.28
+  acgöz, eyni əl   8  hərf 16  basma  57.28%  (eyni barmaq 24.56, eyni əl 32.72, o biri əl  0.00)  məsafə 1.93  A 1.4533  SFB  3.08  B 158.90
+  acgöz, eyni əl   9  hərf 17  basma  60.15%  (eyni barmaq 27.43, eyni əl 32.72, o biri əl  0.00)  məsafə 1.89  A 1.4274  SFB  3.08  B 158.66
+  acgöz, eyni əl  10  hərf 18  basma  60.62%  (eyni barmaq 27.36, eyni əl 33.26, o biri əl  0.00)  məsafə 1.92  A 1.4100  SFB  2.81  B 157.99
+  acgöz, eyni əl  11  hərf 19  basma  64.40%  (eyni barmaq 27.36, eyni əl 37.04, o biri əl  0.00)  məsafə 1.79  A 1.3943  SFB  2.70  B 157.64
+  acgöz, eyni əl  12  hərf 20  basma  66.68%  (eyni barmaq 29.64, eyni əl 37.04, o biri əl  0.00)  məsafə 1.83  A 1.3806  SFB  2.70  B 157.53
+  PÜŞUD               hərf 30  basma  95.95%  (eyni barmaq 22.28, eyni əl 52.63, o biri əl 21.04)  məsafə 2.82  A 1.7793  SFB 14.13  B 162.09
+  Optimal             hərf 30  basma  90.91%  (eyni barmaq 11.15, eyni əl 26.63, o biri əl 53.12)  məsafə 4.47  A 1.1661  SFB  1.38  B 147.98
+
+QÜERTY+6 (eyni əl) vs PÜŞUD — dayanıqlıq:
+  korpus: kitab  B (ms) eyni əl: 159.36  B (ms) PÜŞUD: 161.67  B′ (ms) eyni əl: 159.6  B′ (ms) PÜŞUD: 161.84  B σ=0.1: eyni əl < PÜŞUD %: 89.5  B σ=0.2: eyni əl < PÜŞUD %: 74.2  A σ=0.5: eyni əl < PÜŞUD %: 100.0  A σ=1.0: eyni əl < PÜŞUD %: 97.0  A çəki kombinasiyası: eyni əl < PÜŞUD: 27/27
+  korpus: şərh  B (ms) eyni əl: 160.43  B (ms) PÜŞUD: 162.47  B′ (ms) eyni əl: 160.65  B′ (ms) PÜŞUD: 162.64  B σ=0.1: eyni əl < PÜŞUD %: 86.9  B σ=0.2: eyni əl < PÜŞUD %: 69.9  A σ=0.5: eyni əl < PÜŞUD %: 100.0  A σ=1.0: eyni əl < PÜŞUD %: 98.2  A çəki kombinasiyası: eyni əl < PÜŞUD: 27/27
+  korpus: vikipediya  B (ms) eyni əl: 159.12  B (ms) PÜŞUD: 162.09  B′ (ms) eyni əl: 159.35  B′ (ms) PÜŞUD: 162.25  B σ=0.1: eyni əl < PÜŞUD %: 95.0  B σ=0.2: eyni əl < PÜŞUD %: 81.0  A σ=0.5: eyni əl < PÜŞUD %: 100.0  A σ=1.0: eyni əl < PÜŞUD %: 97.8  A çəki kombinasiyası: eyni əl < PÜŞUD: 27/27
+
+Yazıldı: results/learning_burden.csv, results/samehand_robustness.csv

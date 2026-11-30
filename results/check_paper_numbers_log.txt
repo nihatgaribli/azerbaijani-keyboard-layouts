@@ -1,0 +1,9 @@
+XƏTA [—] Ardıcıl dizayn: SESOI-də güc ≥ 0,80, gözlənilən n < 40: 
+XƏTA [plan] Ardıcıl cədvəl (SESOI): tapılmadı: '| SESOI (Δ ≈ −0,05) | 0,315–0,318 | 35,2–35,3 | 0,775–0,807 | 0,180–0,193 | 0,013–0,033 | 0,603–0,632 | 0,792–0,823 |'
+XƏTA [prereg] Ardıcıl OC (prereg): tapılmadı: 'an overall two-sided rejection rate of 0.030; at the smallest effect of interest, power 0.775–0.807 with expected n 35.2–35.3 (fixed n = 40: 0.792–0.823); at the predicted effect, a stop at n = 25 in 0.980–0.985 of replications'
+XƏTA [prereg] Üç ssenari (prereg): tapılmadı: 'the simulated design ends in category 3 in 0.985 of replications; at the smallest effect of interest it is inconclusive in 0.180–0.193'
+XƏTA [claude] Ardıcıl (CLAUDE): tapılmadı: 'H0-da ümumi rədd 0,030; SESOI-də güc 0,775–0,807, gözlənilən n 35,2–35,3; proqnozda 25-də dayanma 0,980–0,985'
+XƏTA [claude] Üç ssenari (CLAUDE): tapılmadı: 'H0-da 3-cü ssenari 0,985, SESOI-də qeyri-müəyyən 0,180–0,193'
+XƏTA [md] Ardıcıl dizayn (md): tapılmadı: 'in simulations it stops at *n* = 25 in 98.0–98.5% of runs at the predicted effect, and at the smallest effect of interest it has power 0.775–0.807 with an expected *n* of 35.2–35.3'
+
+Yoxlama: 533, uğurlu: 526, xəta: 7

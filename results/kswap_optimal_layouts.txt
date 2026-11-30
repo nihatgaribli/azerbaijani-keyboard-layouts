@@ -1,0 +1,120 @@
+model A, k = 1: (f n)
+q ü e r t y u i o p ö ğ
+ a s d n g h j k l ı ə
+  z x c v b f m ç ş
+
+model A, k = 2: (a k) (f n)
+q ü e r t y u i o p ö ğ
+ k s d n g h j a l ı ə
+  z x c v b f m ç ş
+
+model A, k = 3: (a k) (f n) (j ə)
+q ü e r t y u i o p ö ğ
+ k s d n g h ə a l ı j
+  z x c v b f m ç ş
+
+model A, k = 4: (a k) (f n) (j ə) (m ü)
+q m e r t y u i o p ö ğ
+ k s d n g h ə a l ı j
+  z x c v b f ü ç ş
+
+model A, k = 5: (a k) (e m) (f n) (j ə) (y ü)
+q y m r t ü u i o p ö ğ
+ k s d n g h ə a l ı j
+  z x c v b f e ç ş
+
+model A, k = 6: (a k) (e m) (f n) (h ə) (i j) (y ü)
+q y m r t ü u j o p ö ğ
+ k s d n g ə i a l ı h
+  z x c v b f e ç ş
+
+model A, k = 7: (a k) (e m) (f n) (g r) (h ə) (i j) (y ü)
+q y m g t ü u j o p ö ğ
+ k s d n r ə i a l ı h
+  z x c v b f e ç ş
+
+model A, k = 8: (a k) (e m) (f o n) (g r) (h ə) (i j) (y ü)
+q y m g t ü u j f p ö ğ
+ k s d n r ə i a l ı h
+  z x c v b o e ç ş
+
+model A, k = 9: (a k) (e m) (f o n) (g t) (h ə) (i j) (r s) (y ü)
+q y m s g ü u j f p ö ğ
+ k r d n t ə i a l ı h
+  z x c v b o e ç ş
+
+model A, k = 10: (a d) (b u) (f ə) (g t ı) (h y) (i s) (j r) (k n) (o v)
+q ü e j g h b s v p ö ğ
+ d i a ə ı y r n l t f
+  z x c o u k m ç ş
+
+model A, k = 11: (a d) (b n j) (f ə) (g t ı) (h y) (i s) (k u r) (o v)
+q ü e u g h k s v p ö ğ
+ d i a ə ı y n r l t f
+  z x c o j b m ç ş
+
+model A, k = 12: (a d) (b n j) (c ö) (f ə) (g t ı) (h y) (i s) (k u r) (o v)
+q ü e u g h k s v p c ğ
+ d i a ə ı y n r l t f
+  z x ö o j b m ç ş
+
+model B, k = 1: (a l)
+q ü e r t y u i o p ö ğ
+ l s d f g h j k a ı ə
+  z x c v b n m ç ş
+
+model B, k = 2: (a l) (k ə)
+q ü e r t y u i o p ö ğ
+ l s d f g h j ə a ı k
+  z x c v b n m ç ş
+
+model B, k = 3: (a k) (j ə l)
+q ü e r t y u i o p ö ğ
+ k s d f g h l a ə ı j
+  z x c v b n m ç ş
+
+model B, k = 4: (a k) (f r) (j ə l)
+q ü e f t y u i o p ö ğ
+ k s d r g h l a ə ı j
+  z x c v b n m ç ş
+
+model B, k = 5: (a k) (f r) (j ə l) (ü ş)
+q ş e f t y u i o p ö ğ
+ k s d r g h l a ə ı j
+  z x c v b n m ç ü
+
+model B, k = 6: (a k) (f r) (j ə l) (u ş) (ü ğ)
+q ğ e f t y ş i o p ö ü
+ k s d r g h l a ə ı j
+  z x c v b n m ç u
+
+model B, k = 7: (a k) (e ğ) (f r) (j ə l) (u ş) (ç ü)
+q ç ğ f t y ş i o p ö e
+ k s d r g h l a ə ı j
+  z x c v b n m ü u
+
+model B, k = 8: (a k) (d n) (e ş) (f r) (i ı) (j ə l) (ç ü)
+q ç ş f t y u ı o p ö ğ
+ k s n r g h l a ə i j
+  z x c v b d m ü e
+
+model B, k = 9: (a k) (d j ə l) (e ş) (f r) (i ı) (n s) (ç ü)
+q ç ş f t y u ı o p ö ğ
+ k n l r g h d a ə i j
+  z x c v b s m ü e
+
+model B, k = 10: (a k) (d j ə l) (e ş) (f r) (i ı) (n s) (v y) (ç ü)
+q ç ş f t v u ı o p ö ğ
+ k n l r g h d a ə i j
+  z x c y b s m ü e
+
+model B, k = 11: (a f ə s ı) (b o) (d k i) (j r) (p z) (q ö) (t u)
+ö ü e j u y t k b z q ğ
+ ı ə i a g h r d l s f
+  p x c v o n m ç ş
+
+model B, k = 12: (a f ğ ü) (b o) (c ö) (d j ə) (i s) (k n) (p z) (r ı) (t u)
+q ğ e ı u y t s b z c f
+ ü i ə a g h d n l r j
+  p x ö v o k m ç ş
+

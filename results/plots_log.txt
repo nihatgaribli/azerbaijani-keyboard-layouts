@@ -1,0 +1,6 @@
+Yazılır: C:\Users\Nihat\Desktop\Articles\QWERTY\results\figures
+  fig_kcurve.pdf / .png
+  fig_sfb.pdf / .png
+  fig_key_heatmap.pdf / .png
+  fig_finger_load.pdf / .png
+  fig_tradeoff.pdf / .png

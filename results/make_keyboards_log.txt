@@ -1,0 +1,9 @@
+KBDAZEL (KLC) hərf düzülüşü = kbd_eval.QUERTY_AZ  OK
+Yaradıldı:
+  keyboards\windows\KBDAZQ6.klc
+  keyboards\linux\az_qwerty6
+  keyboards\macos\Azerbaijani-QWERTY6.keylayout
+Geri oxuma yoxlamaları:
+  KLC: 32 hərf yeri = QÜERTY+6; hərf olmayan 18 düymə KBDAZEL ilə eyni; dəyişən düymə 12  OK
+  xkb: 32 hərf yeri = QÜERTY+6  OK
+  macOS: XML düzgün; 32 hərf yeri = QÜERTY+6; Caps+i = İ  OK

@@ -1,0 +1,13 @@
+Cütləşmiş t-testi (subyekt daxili): lazım olan n
+  d_z = 0.5: güc 0.80 → n = 34,  güc 0.90 → n = 44
+  d_z = 0.6: güc 0.80 → n = 24,  güc 0.90 → n = 32
+  d_z = 0.8: güc 0.80 → n = 15,  güc 0.90 → n = 19
+  d_z = 1.0: güc 0.80 → n = 10,  güc 0.90 → n = 13
+İki müstəqil qrup: qrup başına lazım olan n
+  d = 0.8: güc 0.80 → n = 26/qrup,  güc 0.90 → n = 34/qrup
+  d = 1.0: güc 0.80 → n = 17/qrup,  güc 0.90 → n = 23/qrup
+  d = 1.2: güc 0.80 → n = 12/qrup,  güc 0.90 → n = 16/qrup
+Planlaşdırılan n üçün güc (cütləşmiş)
+  n = 20: d_z=0.5: 0.56,  d_z=0.6: 0.72,  d_z=0.8: 0.92
+  n = 25: d_z=0.5: 0.67,  d_z=0.6: 0.82,  d_z=0.8: 0.97
+  n = 30: d_z=0.5: 0.75,  d_z=0.6: 0.89,  d_z=0.8: 0.99

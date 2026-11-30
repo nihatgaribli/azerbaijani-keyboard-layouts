@@ -1,0 +1,10 @@
+dizayn: cari setlər, proqnoz (k = 1)  məlumat: test  τ_γ: 0.0  n: 25  təkrar: 400  median: orta Δ: -0.1372  median: güc: 0.98  LMM: orta β: -0.1448  LMM z: güc: 0.89  LMM t(n−1): güc: 0.84
+dizayn: cari setlər, proqnoz (k = 1)  məlumat: test + məşq S5  τ_γ: 0.0  n: 25  təkrar: 400  median: orta Δ: -0.1385  median: güc: 1.0  LMM: orta β: -0.1578  LMM z: güc: 1.0  LMM t(n−1): güc: 1.0
+dizayn: cari setlər, proqnoz (k = 1)  məlumat: test + məşq S5 + blok S0  τ_γ: 0.0  n: 25  təkrar: 400  median: orta Δ: -0.1343  median: güc: 1.0  LMM: orta β: -0.163  LMM z: güc: 1.0  LMM t(n−1): güc: 1.0
+dizayn: cari setlər, proqnoz (k = 1)  məlumat: test  τ_γ: 0.5  n: 25  təkrar: 400  median: orta Δ: -0.1358  median: güc: 0.98  LMM: orta β: -0.1462  LMM z: güc: 0.87  LMM t(n−1): güc: 0.83
+dizayn: cari setlər, proqnoz (k = 1)  məlumat: test + məşq S5  τ_γ: 0.5  n: 25  təkrar: 400  median: orta Δ: -0.1352  median: güc: 0.99  LMM: orta β: -0.157  LMM z: güc: 0.99  LMM t(n−1): güc: 0.99
+dizayn: cari setlər, proqnoz (k = 1)  məlumat: test + məşq S5 + blok S0  τ_γ: 0.5  n: 25  təkrar: 400  median: orta Δ: -0.1328  median: güc: 1.0  LMM: orta β: -0.1609  LMM z: güc: 1.0  LMM t(n−1): güc: 1.0
+
+real	16m5.130s
+user	0m0.015s
+sys	0m0.031s

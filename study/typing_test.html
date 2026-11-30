@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yazı testi</title>
+<style>
+  :root {
+    --bg: #fcfcfb; --panel: #ffffff; --ink: #0b0b0b; --ink2: #52514e; --muted: #898781;
+    --line: #e1e0d9; --accent: #2a78d6; --accent-ink: #ffffff; --warn-bg: #fdecec; --warn: #b42318;
+    --ok: #006300;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 18px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 900px; margin: 0 auto; padding: 32px 16px; }
+  h1 { font-size: 24px; margin: 0 0 16px; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 24px; }
+  .hidden { display: none !important; }
+  label { display: block; margin: 12px 0 4px; color: var(--ink2); }
+  input[type=text], select { font: inherit; padding: 8px 12px; border: 1px solid var(--muted); border-radius: 6px; }
+  button { font: inherit; padding: 10px 20px; border: 0; border-radius: 6px; background: var(--accent);
+           color: var(--accent-ink); cursor: pointer; margin-top: 16px; }
+  button.secondary { background: transparent; color: var(--ink2); border: 1px solid var(--line); }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+  .target { font-size: 28px; line-height: 1.4; padding: 16px 0; min-height: 3em; letter-spacing: 0.01em; }
+  #typing { width: 100%; font-size: 26px; padding: 12px 14px; border: 2px solid var(--accent); border-radius: 6px; }
+  #typing:focus { outline: 3px solid color-mix(in srgb, var(--accent) 35%, transparent); outline-offset: 1px; }
+  .meta { display: flex; justify-content: space-between; color: var(--muted); font-size: 15px; }
+  .banner { background: var(--warn-bg); color: var(--warn); border-radius: 6px; padding: 12px 16px;
+            margin-bottom: 16px; font-weight: 600; }
+  .note { color: var(--ink2); font-size: 16px; }
+  .ok { color: var(--ok); font-weight: 600; }
+  kbd { border: 1px solid var(--muted); border-radius: 4px; padding: 0 6px; font-size: 15px; }
+</style>
+</head>
+<body>
+<main>
+  <!-- 1. Qurulum (tədqiqatçı doldurur) -->
+  <section id="s-setup" class="panel">
+    <h1>Yazı testi — qurulum</h1>
+    <p class="note">Bu ekranı tədqiqatçı doldurur.</p>
+    <label for="pid">İştirakçı kodu (məs. P01)</label>
+    <input id="pid" type="text" autocomplete="off" spellcheck="false" placeholder="P01">
+    <label for="session">Sessiya</label>
+    <select id="session"></select>
+    <p id="session-info" class="note"></p>
+    <p id="setup-error" class="banner hidden"></p>
+    <button id="btn-start">Başla</button>
+  </section>
+
+  <!-- 2. Təlimat -->
+  <section id="s-intro" class="panel hidden">
+    <h1 id="intro-title"></h1>
+    <div id="intro-text" class="note"></div>
+    <button id="btn-go">Davam et</button>
+  </section>
+
+  <!-- 3. Yazı -->
+  <section id="s-type" class="panel hidden">
+    <div id="layout-banner" class="banner hidden"></div>
+    <div class="meta"><span id="phase-label"></span><span id="progress"></span></div>
+    <div id="target" class="target" aria-live="polite"></div>
+    <input id="typing" type="text" autocomplete="off" autocorrect="off" autocapitalize="off"
+           spellcheck="false" aria-label="Cümləni buraya yazın">
+    <p class="note">Cümləni yazın və <kbd>Enter</kbd> basın. Səhvi <kbd>Backspace</kbd> ilə düzəltmək olar.</p>
+    <button id="btn-skip" class="secondary hidden">Məşqi bitir (tədqiqatçı üçün)</button>
+  </section>
+
+  <!-- 4. Son -->
+  <section id="s-done" class="panel hidden">
+    <h1>Sessiya bitdi. Təşəkkür edirik!</h1>
+    <p id="done-summary"></p>
+    <p class="note">Nəticə faylı avtomatik yüklənir. Yüklənməyibsə, düyməni basın.</p>
+    <p id="done-file" class="ok"></p>
+    <button id="btn-download">Nəticə faylını yüklə</button>
+  </section>
+</main>
+
+<script>
+"use strict";
+// make_typing_test.py bu yeri stimullar, düzülüş xəritələri və sessiya planı ilə doldurur
+const CONFIG = {"version": "1.1", "sets": {"0": ["azərbaycan toylarında gəlin paltarını oğlan evinin adamları hazırlayırdı", "bayraq istifadəyə yararsız olanda onu xüsusi şəkildə yandırırlar", "təşkilatların vasitəsilə də öz siyasətini yürüdür", "belə axmaq fikirləri başından çıxar deyir", "onun apardığı tədqiqatları yenilik effekti adlanan ümumi bir nəzəriyyəyə aid edə bilərik", "kinoda geyim rəssamı və rəssam olaraq fəaliyyət göstərir", "bu bütün şəbəkənin işləmə gücünün kompüter sayına bölünərək azalması deməkdir", "bundan başqa külək əslində istənilən ölkənin malik olduğu daimi təbii enerji mənbəyidir", "bunlar istəyərək şüurlu olaraq etdiyimiz hərəkətlərdir", "əsərin hansı rəng tonunda işlənməsi onun məzmunundan asılı olaraq dəyişir", "bu hadisə həmin dairələri şəhərin su təchizatı ilə ciddi məşğul olmağa vadar etdi", "lakin tezliklə bu çətinlikdən də çıxış yolu tapıldı", "nəhəng su axınları və buz gölünün fəaliyyəti nəticəsində yaranmışdır", "danışıqlar bitəndən sonra ziyafət verildi və bundan sonra bizi dincəlməyə göndərdilər", "tamaşa bir qocanın xəstəlikdən dünyasını dəyişməsindən bəhs edir"], "1": ["onlara insanların yaşayış məntəqələrinə yaxın ərazilərində belə rast gəlinir", "uşaqlıq illəri ilə bağlı yetərli məlumat yoxdur", "bəzən bir əlamətin özünəməxsus bir geni olmur", "bu termin adətən maliyyə menecmenti ilə məşğul olan iqtisadçılar tərəfindən tətbiq edilir", "onlar son istifadə tarixi tələblərinə uyğun olaraq dərmanın qorunmasını təmin edirlər", "yəni yaşasaydı daha çox yazıb yarada bilərdi", "buna görə də heç vaxt kişinin papağı başından əskik olmazdı", "təhlükəsizlik və ətraf mühitin mülki təyyarələrin yaratdığı tullantılardan qorunması", "nə vaxt ki domino düşür onun növbəti qonşusu da düşəcək", "bir birinin davamı şəklində olan mifoloji dağların ən əhəmiyyətli üç dənəsi bu şəkildədir", "həm də maliyyə və inzibati məsələlərlə məşğul olur", "çox ağıllı iş görmüsən ki bura oxumağa gəlmisən", "üzərində adi gözlə görünməyən qırışlar var", "göldə müxtəlif əyləncə formalarından istifadə edərək istirahət etmək mümkündür", "bu hüceyrələr həmçinin sütun və ya kötük hüceyrələri də adlanır"], "2": ["uşaqlıqdan musiqiyə şəkil çəkməyə meyilli olub", "nadir də olsa bəzən gələcəyə dair yuxular görür", "yeni hökumət bir sıra mütərəqqi iqtisadi və sosial tədbirlər həyata keçirdi", "təhsil sistemi elmi tədqiqatlardan həmişə geri qalır", "çınqıl qum qarışığından asfalt beton işlərində istifadə olunur", "oradan qoşun dəstəsinin keçməsi üçün ən adi bir şərait yox idi", "roma hakim sinfi daxilində təqiblərə dəstək universal deyildi", "buna baxmayaraq siyasətdə gözlər önündə olmadı", "çünki ümumi olan bir şey öz hissələrinin cəmidir", "yaşayış məntəqəsi sahilində yerləşdiyi çayın adını daşıyır", "yeniyetməlik dövründə məktəb dəhlizində tanış olan iki gənc bir birinin acısını hiss edir", "məbəd bir neçə dəfə təmir olunmuş və əvvəlki görkəmi xeyli dəyişikliyə məruz qalmışdır", "bəstəkar fransız italyan ədəbi mənbələrinə də müraciət etmişdir", "ədəbi fəaliyyəti ilə paralel olaraq teatr və film rəylərini yazırdı", "hüceyrələrin ölçüləri kimi formaları da müxtəlifdir"], "3": ["burada irəli sürülən yeni fikirlər təkliflər qlobal iqtisadiyyata yeni istiqamətlər verir", "artıq iri müəssisələr qeyri müəyyən alıcı üçün istehsal etmir", "oyun üçün yeni bir süni intellekt strukturu qurulmuşdur", "ayılan zaman boynunda iki dənə dəlik görür", "bu tikili günümüzdə hələ də bir dünya möcüzəsi olaraq qəbul edilməkdədir", "ölkənin sahəsinə görə ikinci böyük gölü hesab edilir", "kəsiklər bağlanır və lazım gələrsə toxuma nümunələri analiz üçün laboratoriyaya göndərilir", "ekoloji təhsil sisteminin bağlayıcı onun əsas inkişaf amillərindən biri olmalıdır", "malayziya tərəfindən axtarış və xilasetmə əməliyyatlarında bir neçə dəfə iştirak etmişdir", "harada danışacağını bilən xoş söhbət eyni zamanda cəsur səyahətçi idi", "ədəbi tənqidi ədəbiyyat olduğu müddətcə mövcud olmuşdur", "ancaq yay aylarında nadir hallarda kənar hissələr qardan azad olur", "qonaqları ev sahibləri həyətdə qarşılayıb hal əhval tutduqdan sonra evə dəvət edirlər", "uyğun olmur bəzən hətta təəccüb doğura biləcək dərəcədə bir birindən", "demokratiya tərəfdarı olduğu üçün radikal sosialist meyilli qəzetlərdə işlədi"], "4": ["mədəniyyətlər yalnız bu xüsusiyyətlərinə görə fərqlənirlər", "bu proqramların hədəfi tələbələrə ingilis dilində keyfiyyətli təhsili verməkdən ibarətdir", "qanad pərdələri bozumtul açıq sarıdan tünd qonur rəng arasında dəyişir", "əgər yerdə atmosfer olmasa idi canlı aləm olmazdı", "orta əsrlər dövründə şəhər daha çox ətrafında yerləşən qəsəbə və şəhərlərə bağlı qalmışdır", "türk mifologiyasında zamanın təcəssümü kimi görünür", "azərbaycanlı könüllülər kəndi müdafiə etməyə çalışmışdı", "beləliklə uşaq obyektləri tanımaq üçün onlarla qarşılıqlı əlaqədə olmalıdır", "kanal bölgəsinin sosial vəziyyəti inkişaf etmişdir", "özəl sektorda əsasən tərəvəz yetişdirilir digər bölgələrə ixrac olunan pomidor xiyar soğan", "bu ilk əsərlərin heç biri onun sağlığında nəşr olunmamışdır", "dəniz suyunda duz dedikdə tərkibindəki minerallar nəzərdə tutulur", "yəni sənədləri təsvir edən nümunələr və ya modellər hazırlamaq vəzifəsi qoyuldu", "lakin zaman keçdikcə abidə öz xarici görkəmini dəyişmişdir", "təsvir etmək üsulları ilə tanış olmaq mümkündür"], "5": ["müasir elm bu günə qədər yalnız ikinci ulduzu kəşf edə bilib", "xüsusilə ordunun vahid mərkəzdən idarə olunmasında ciddi problemlər yaşayırdılar", "lakin evin əşyalarının bir çoxu götürülür bir qismi isə evdə saxlanılır", "uğur ilk hücumla əldə edilməli və nəticələr qış gəlməmiş əldə edilməli idi", "xromosomları aşkara çıxarmaq üçün müxtəlif toxuma kulturası üsullarından istifadə olunur", "əsasən iki təcrid etmə və inteqrativ mövqelər geniş yayılmışdır", "rayon ərazisində dəmir yolu vağzalı yerləşir", "tikintidə üzlük daş kimi istifadə edilir", "avropanın müxtəlif yerlərindən onun şagirdləri yanına axışırdı", "amma bəzən yemək və ya alkoqol qəbulundan sonra meydana çıxır", "ədəbi fəaliyyətə orta məktəbdə ikən başlamışdır", "dövri mətbuat deyəndə ilk növbədə qəzetin yada düşməsi də təsadüfi deyildir", "qışda bitki örtüyünü qoruyan qar yanvar ayında düşür və martın ortalarına qədər qalır", "bu mənzərə istər yerli istərsə xarici turistləri bölgəyə cəlb edir", "insan fəaliyyəti dünyanın canlılar üçün həyat mənbəyi olmasını çətinləşdirir"], "6": ["onu iki əllə tutdular bu halda bir qayda olaraq qalxan istifadə edilmirdi", "yazıların bir qismi hansısa səbəbdən sındırılmış daşın digər parçası üzərində qalmışdır", "müvəqqəti çaylar axım yalnız güclü yağışlar zamanı olur", "qalan bütün mənəvi keyfiyyətlər bu əsas xüsusiyyətə tabe edilmişdir", "bədən səthini birqatlı dəri epiteli örtür", "yayılma yerlərində mühafizə tədbirlərinin həyata keçirilməsi təklif olunur", "rayonun sənayesinin əsas hissəsini metallurgiya sənayesi təşkil edir", "mən bu sahədə fəaliyyətə başlamaq istəyirdim", "dünya isə heç nədən yaranır özü də heç nədir", "bu da onların yüngül olmalarına kömək edir", "bunlardan başqa bir sıra mineral sular da vardır ki onlar hələ lazımınca öyrənilməmişdir", "bu qadınların çoxu aciz doğum nümayəndələri idilər", "yalnız gənc heyvanlar ailə dağıldıqdan sonra yeni ərazilər tapmaq üçün uzaqlara gedirlər", "onu ancaq okean və ya dənizin dibindən yığmaq mümkündür", "tərəvəz əslində bitkinin qida məhsulu kimi istifadə olunan hissəsidir"]}, "practice": ["universitet cəmiyyətə keyfiyyətli təhsil tədqiqat və xidmət verməyə çalışır", "bu yaxınlıq informasiya olaraq qarşımıza çıxır", "xarici dairə kifayət qədər genişdir və klub iştirakçılarının yarıdan çoxu oraya daxildir", "bu yırtıcılar ov edərkən iki üsuldan istifadə edirlər", "bu gerçəkliklə barışmaq taleyin hökmünə baş əymək deyildir", "gəlir vergisi fiziki şəxslərdən tutulduğu kimi hüquqi şəxslərdən də tutulur", "yetkin erkəklərin bel nahiyyəsində gümüşü zolaq vardır", "mağara həm də insan yaşayan ən böyük mağara hesab olunur", "deyilənə görə tüstünün yamac boyunca yerləşməsi müəyyən bir məna daşıyırdı", "onlar bu fikri alçaldılmış kimi hiss etdilər", "quşlar burada özlərini təhlükəsiz hiss edirlər çünki insan fəaliyyətləri çox azdır", "tikinti sahəsi üzrə orta ixtisas təhsili almışdır", "lakin bu iddia yerli partiya orqanı və əyalət rəhbərliyi tərəfindən inkar edildi", "burada bir müddət çalışmış sonra şəhəri tərk etmişdir", "əməliyyat xərcləri nəzəriyyəsinin yenidən nəzərdən keçirilməsi", "yay isti quru qış mülayim və rütubətli keçir", "onlar bunu geridə qalmış bir şey kimi görürlər", "lakin bu sahədə mütəxəssis hazırlığı bir sıra ciddi çətinliklərlə üzləşir", "vatikan qeyri kommersiya iqtisadi planına sahibdir", "ümumilikdə bağın planı kvadrat şəklində idi", "yanğın nəticəsində şəhərin böyük bir hissəsi məhv olur", "qarışıq hərəkətlər həm balans həm də dinamik hərəkətlərin birləşməsini təşkil edir", "bu adət bir zamanlar çox geniş yayılmışdı", "tikmə prosesinin daha dəqiq olması üçün alətləri təkmilləşdirir", "bu heykəllərin heç biri bir birinə bənzəmir", "beləliklə kənd əhalisinin həyatında dəyişikliklər əmələ gəlib", "dağın coğrafiyasına görə eyni növlər min illər ərzində fərqli yollarla inkişaf etmişdir", "şəhəri əhatə edən yeni və daha davamlı qala inşa edildi", "bu günə kimi də təyyarənin qalıqlarına rast gəlmək mümkün olmayıb", "ancaq heç bir tərəfdar qaçmadı və səhərə qədər ibadət etdilər", "taxta keçdiyi ilk illər siyasi olaraq çətin bir dövr idi", "burada bütün sənətkarlıq emalatxanaları və dəyirmanlar işlək vəziyyətdə nümayiş etdirilir", "ağıl fəlsəfəsi antik dövrə qədər gedib çıxır", "aşağıda verilmiş qaydalara əsasən sözünü qurmalı", "ölkə neftin və təbii qazın böyük ehtiyatlarına malikdir", "müəssisələr dövlət qurumları yüz minlərlə işçini ixtisara salmaq məcburiyyətində qaldı", "bu isə ona öz müstəqil dövlətini qurmaq imkanı verirdi", "görüş gərgin idman mübarizəsi şəraitində baş tutdu", "bu cəhənnəmdən xilas olmaq isə mümkün deyildi", "bu müasir burjua cəmiyyətində qohumluq əlaqələrinin pozulmasına sübutdur", "dastanda ana obrazı xüsusilə diqqəti cəlb edir", "kəndin şərq hissəsində digər ərazilərdən öz iqliminə görə seçilən bir ərazi yerləşir", "daxili bazarda toxumun çatışmazlığın aradan qaldırılması", "bu bütün dünyanın kütləvi informasiya vasitələrinin əsas mövzusuna çevrildi", "yuxarıda göstərilən sahələrdə boz torpaqların ibtidai növləri də inkişaf etmişdir", "dərhal bu barədə müvafiq qurumlara məlumat verdilər", "iqtisad elmləri doktoru siyasi elmlər doktoru", "bunların əksəriyyəti tarix etibarı ilə orta əsrlərə aiddir", "həmçinin mərkəz nəzdində tələbələrin ixtiyarına verilmiş kitabxana da mövcuddur", "qayıq qədim su nəqliyyatı vasitəsi su nəqliyyatının ən mükəmməl növü", "əsasən adaların və materikin sahillərində yerləşirlər", "çay sularında çoxlu sayda balıq növləri yaşayır", "buna görə də yerli iqtisadiyyat sadəcə kənd təsərrüfatı və turizmə bağlıdır", "məhz cəmiyyət deyil mədəniyyət insanı fərqləndirən əsas əlamət kimi çıxış edir", "onlar isə differensiasiya edərək sonra unipotent toxuma hüceyrələrinə çevrilirlər", "bu canlılar çay boyunca miqrasiya edirlər", "yerli əhalinin sonrakı dövrə aid mədəniyyət abidələri aşkar edilməmişdir", "heykəlin tarixində yeganə sui qəsd hadisəsi isə beş il sonra baş verdi", "həmin kabus yuxular hər gecə davam etməyə başlayır", "quyruğu az tüklü olduğundan nazik görünür", "fərz edək ki mərkəzi bank birdən birə pul təklifini aşağı endirdi", "bu dövrdə şəhər yeni bir memarlıq üslubu ilə genişlənmişdir", "torpağı həmişə çox az miqdarda rütubətli olmalıdır", "dili çox tez öyrənmişdi və bu dildə möhtəşəm bir danışıq üslubu vardı", "bununla belə inqilab daha böyük siyasi nəticələrə gətirib çıxardı", "bu əməliyyatdan sonra ona mayor rütbəsi verilmişdir", "quba rayonu yuxarı dağ meşə qurşağında rast gəlinir", "bildiyimiz kimi həmin illərdə təhsilli qadınlar barmaqla sayılacaq qədər az idi", "son anda maliyyə məsələsində razılıq əldə edə bilməyərək geri dönmüşdü", "mənəvi sərvətlərin qorunmasında varislik prinsipi böyük rol oynamışdır", "ibtidai təhsilini kənd orta məktəbində almışdır", "burda ədəbiyyat sahəsində mükafatlar da təqdim olunur", "türbə yerli və xarici turistlərin ziyarətinə açıqdır", "hal hazırda qitədə yalnız iki mülki məntəqə mövcuddur", "tənqidi baxımdan hekayəsi və aktyor heyətinin çıxışları üçün mənfi rəylər almışdır", "çox az adam yaşayan yerlər isə deputatlar seçməklə davam edirdilər", "dağlarda qış uzun şaxtalı yay isə qısa və mülayim keçir", "atası gömrük işçisi anası evdar qadın olub", "işsiz qalan yüz minlərlə işçi üçün qısa müddətə bu da kifayət edirdi", "həmin ayda bir çox şirkətlər yeni işçilər cəlb edir əməkhaqqı sistemində təftiş aparır", "bu toxumanın hüceyrələrində mübadilə prosesi eyni formada gedir", "onlar qapıya yaxınlaşdıqda onun heç də vertikal olmadığını görürlər", "tüstünün evdən çıxması üçün deşik yox idi", "sosial media kimi dostlarının siyahısını yaratmaq qrup yaratmaq qruplara daxil olmaq", "bu zonada yeraltı sular çoxlu bulaqlar şəklində üzə çıxır", "buna görə də hökumət geri çəkilməli olur", "qurumda qadın məsələləri ilə məşğul olan komitə də yaradılıb", "mədəniyyət və cəmiyyət anlayışlarının qarşılıqlı əlaqələrinin analizi", "bu cərəyan mədəni irsi insanlar tərəfindən yaradılmış simvollar kimi təsəvvür edirlər", "bankın fəaliyyəti cəmi bir il çəkir və bu biznes uğursuzluqla nəticələnir", "dördüncüsü demək olar ki yer üzündə müstəmləkə qalmadı", "elm mədəniyyət ədəbiyyat incəsənət hüquq təhsil və səhiyyə sahələrində xidmətlərinə görə", "bundan sonra həmin yolda bir dənə də qəza baş vermir", "onun kitabları bir neçə xaricə dilə tərcümə olunmuşdur", "toxucu quş əvvəlcə istifadə edəcəyi materialı toplayır", "əvvəlcə əldə edilən məlumat hələ də axtarış prosesindən keçməlidir", "sanki öncədən bu danışıqların onun üçün sonuncu ola biləcəyini hiss etmişdi", "bu gün heç bir iş görülmür elektrik istifadə edilmir", "həmin andan etibarən tamaşaların göstərilməsi daha da artırılır", "ancaq hətta orada da su kütləsi mədəni irsə təhlükə yarada bilərdi", "bu onun yerləşməsi və relyefi ilə əlaqədardır", "bağ park salınmasında qiymətli material hesab olunur", "hakimiyyət bölgüsü prinsipinə uyğun olaraq ayrılır", "bundan başqa çox kiçik yaşdan etibarən idman və rəqsə marağı var idi", "ingilislər və hollandlar regionda dominant ticarət gücləri idilər", "bu risk müəyyən sığorta mükafatının ödənilməsi əvəzinə örtülür", "rus ingilis və türk dillərində sərbəst danışır", "lakin onun tarixinə izləmək çox çətindir", "birləşdirici toxumanın müxtəlif funksiya yerinə yetirən bir neçə növü var", "cənubda yer səthinin böyük hissəsini qum örtür", "bunun nəticəsində də neftin qiyməti dünyada görünməmiş dərəcədə qalxdı", "ədəbi tənqid tez tez inşa və ya kitab şəklində dərc olunur", "hazırda kənddə buğda və arpa sahələri az da olsa mövcuddur", "göl insan fəaliyyəti nəticəsində meydana gəlmişdir", "bir sıra əsərləri dərinin köçürülməsi və plastik əməliyyat məsələlərinə həsr edilmişdir", "doğuş zamanı onlardan birinin əli görünmüşdür", "atasının təsiri ilə xarici dillərə və elmə maraq göstərmişdir", "bina regional əhəmiyyətli mədəni irs obyekti siyahısına daxildir", "ögey anasının vasitəsilə mükəmməl təhsil aldı", "nizamnamə söz və mətbuat azadlığı prinsiplərinə əsaslanırdı", "bu inkişaf da iki ölçülü bir görünüş təqdim edir", "beləliklə əmək məhsullarının mübadiləsi prosesi başlandı", "kitabxanada nadir tapılan kitablar da var", "divarın alt cərgə daşları hər iki yandan irihəcmli qaya daşlarından qurulmuşdur", "kənd sakinləri hələ də məişət qazıntıları apararkən bu qalıqlara rast gəlir", "sonra yerli elektrik qatarı sizi son məntəqəyə qədər aparır", "və tədqiqata təkcə son dövrlər cəlb edilmir", "çiçəkləri tək tək və ya cüt cüt yerləşir", "cavan orqanizmdə onların sayı çox yaşlı orqanizmdə isə az olur", "xarici ölkələrdə isə bu say hər il azalır", "elmi və populyar əsərlərin müəllifi publisist", "beynəlxalq münasibətlərin sülh vasitəsi ilə həll edilməsi", "bu səviyyəli xəstəliklərin siyahısını artırmaq olar", "avtomobilin sosial həyata təsirləri hər zaman müzakirə mövzusu olmuşdur", "hər bir rayonda bir və ya bir neçə sağlamlıq mərkəzi var", "zamanı müəyyən informasiya vasitələrindən istifadə etməklə prosesi asanlaşdırmaq mümkündür", "kəndin adının mənşəyi ilə bağlı bir neçə versiya var", "yalnız ictimai münasibətləri yəni insanlar arasındakı münasibətləri tənzimləyir", "onların kütləvi çıxışı may ayında baş verir", "onun bədii üslubu ispan dilinin inkişafında mühüm rol oynamışdır", "müasir coğrafiya aid xəritələr kitabxanalar kitablar yox idi", "ərəb fars dillərini bilir tarix oxumağı xoşlayır", "mutasiyalar nukleotidlər üzərində ola bildiyi kimi xromosomlarda da meydana gələ bilir", "amazon çayı və qolları üzərində gəmiçilik və nəqliyyat yüksək səviyyədədir", "atom müstəviləri ailəsində iki qonşu müstəvi arasındakı məsafə bərabərdir", "bundan sonra dövri mətbuatda radio və mavi ekranda müntəzəm çıxış edir", "başqasının köməyi olmadan düşmən buna müvəffəq ola bilməzdi", "üç ay müddətinə ümummilli matəm elan edildi", "kareliyada xeyli miqdarda qranit və mərmər ehtiyatı vardır", "həmin məktubun bəzi hissələrində hər iki şəxs arasında yaşanan dialoq təsvir olunmuşdur", "nəhayət onlar onu insan bədəninə saldılar", "tomas həyat yoldaşının yanına qayıda bilir", "elçinin işə gəlmədiyini görən dostları onun evinə getdilər", "ancaq avtomobilin uğursuz olması planları yenidən dəyişməyə səbəb olur", "film yalançı liderin iç üzünü açıb göstərir", "adanın daxili hissəsi qabarma zamanı suyun altında qalır", "ancaq bu mübarizə onun üçün uğursuz bitdi", "normal tam dəyərli dənin tərkibində kompleks fermentlər olur", "bir neçə gün dalbadal səs tonu dəyişmədən oxuyurdu", "bibər mədə bağırsaq sisteminin yaxşı işləməsinə kömək edir", "nəsildən nəslə ötürülən əlamətlər xromosomlarda yerləşən genlərlə idarə olunur", "iki şah doğma dilləri olan türkcə danışmağa başladılar", "parçalanma tədricən digər idman növlərində də özünü büruzə verdi", "bir çox inkişaf etməkdə olan ölkələrdə rəsmi yaş standartları sadəcə təlimat şəklindədir", "arzu və potensial isə onu həmişə başqa bir səmtə çəkir", "bunun yalnız müvəqqəti bir nəticə olduğu görüldü", "birbaşa olaraq dövlət başçısı bu kimi hallara qadağa qoymuşdu", "buna görə də gözünə qəribə kabuslar görünür", "bu üzdən də iki axın arasında qalmışdılar", "hərb elminin və hərbi texnikanın inkişafında xüsusi xidmətlərinə görə", "daxildə gedən əsas canlanma maliyyə sahəsində baş verdi", "həmin qadın isə yalnız qaçaraq canını qurtara bilib", "fəlsəfə əqli nəqli elmləri mükəmməl bilirdi", "nəticədə binada böyük yağın baş vermişdir", "bəşəriyyətin inkişafı və sülhün ilkin şərti", "bu qol da özlüyündə iki qola ayrılmışdır", "kimi digər elektrik avadanlıqları meydana çıxdı", "onlar bəyan etdilər ki burada qorxulu heç bir şey yoxdur", "dənizdən yardım qüvvələri alan qala bu səbəblə alına bilmədi", "ibtidai təhsil ala bilmiş erkən çağlardan oxumağa həvəs göstərmişdir", "və buna görə borunun keçdiyi mağaraya gedir", "bu üz isə sanki canlı kimi oxucunun qarşısında dayanır", "doğulan uşaqlar arasında anadangəlmə qüsurlu uşaqların sayı artmaqdadır", "bu səbəblə sultanın siyasi gücü azalmış və saray dövlət idarəsinin mərkəzindən ayrılmışdı", "okeanın təsiri güclü hiss olunan çox dar sahil zolağı", "nüvənin vəziyyəti hal hazırda səbəbi bilinməyən kükürd konsentrasiyası ilə də bağlıdır", "bu zaman onları gözlənilmədən müxtəlif yerlərə atmağa başlayır", "alp dağları ölkənin böyük hissəsini əhatə edir", "heyətin demək olar ki bütün üzvləri ölür", "azərbaycan türk rus ingilis alman fransız fars və ərəb dillərində", "əksər hallarda toylarda gəlinlərin belinə qırmızı bir qurşaq lent bənd edilir", "anadolu xalqının bir ruhu vardı nüfuz edə bilmədin", "əsasən qumlu gilli əraziləri üstün tuturlar", "əvvəlki illərin imtahan nümunələrini elektron poçt vasitəsilə əldə etmək olar", "ingilis ədəbiyyatı və teatr sənədi xeyli inkişaf etmişdi", "iki ölkə arasında müxtəlif sahələrdə əməkdaşlığa dair bir sıra sənədlər imzalanmışdır", "dastanda adlar adətən gəncin göstərdiyi hünər ilə əlaqəli olur", "adanın qırmızı mərcan və qumlu sahilləri vardır", "mərkəzi və şərq hissəsində demək olar ki təbii halda bitki örtüyü yoxdur", "başqalarının fikrini oxuyub uzaqdan əlaqəyə keçməyə belə qadirdir", "beləliklə onun sonrakı taleyi müəyyən edilir", "hər şeyi dəhşətli bir yuxu kimi yaddan çıxarır", "binanın hazır ki vəziyyəti ideal vəziyyətdədir", "əlavə abidələr sonrakı əsrlərdə əlavə edilib", "çünki onların böyük əksəriyyəti əkinçilik məhsullarının ölçüsünü göstərir", "mağarada müasir dövrdə də qazıntı işləri aparılır", "danimarka hökuməti bu prosesin qarşısını almaq üçün bir çox tədbirlər həyata keçirir", "qiyabi təhsil fakültəsində təhsilin qiyabi forması üzrə kadrlar hazırlanır", "faktiki olaraq ruslar tərəfindən assimilyasiya olunmuşlar", "bu suala birmənalı cavab vermək çətindir", "lerik rayonunda dağ meşə ərazisində yanğın olub", "hətta orta əsrlərdə onu ləl cəvahirat qiymətinə satırdılar", "əvvəllər ada özünün içkiləri ilə məşhur olmuşdur", "ingilis dilində bu vəziyyətin izah edilməsi üçün sözündən istifadə olunmuşdur", "bu isə məhsulların keyfiyyətinə mənfi təsir göstərir", "bundan sonra onun gələcək taleyi iyirmi ilə kimi naməlum olaraq qalır", "atropatena bu dövlətdə əhəmiyyətli yer tuturdu", "istər xarici ölkələrdə istərsə də respublikamızda gicitkən dərman bitkisi kimi işlədilir", "toy geyimi ümumiyyətlə geyimə xas olan iki əsas üslub ilə xarakterizə olunur", "xalqlar dostluğu mövzusu filmin ana xəttini təşkil edir", "hər biri tərtəmiz insan həyatı yaşamışlar", "quru öskürək bu xəstəliyin başlanğıc mərhələsi üçün xarakterikdir", "kulturologiyanın təşəkkül və inkişafının aşağıdakı mərhələlərini qeyd etmək olar", "yayda qoca erkəklər tək yaşayır və ya ayrılmış qruplara qoşulur", "mağaranın qabaq hissəsində bir neçə iri qaya daşlar var", "amma dövrümüzə onun əsasən klassik şəkildə yazılmış şeirləri gəlib çatmışdır", "belə ki artıq taxt varisi olan qardaşının övladı olmuş nəslin davamı təmin edilmişdi", "tarixi mənbələr yer adları bunu təsdiq edir", "şəhərdəki nəqliyyat sistemi demək olar ki avqust ayının əvvəllərinə qədər bərpa edildi", "fərq yalnız torpaqla müqayisədə torpaq yerinin daha geniş anlayış olmasıdır", "qərardan sonra ilk forma şokolad rəngi üzərində göy çubuqlardan ibarət idi", "divarın arxasından söhbət eşidib ora bir qədər də yaxınlaşdı", "bəzi ölkələrdə bu gün tətil kimi qeyd olunur", "halbuki son illərdə bu proses baş verməmişdir", "cərrahiyyə təzyiqə səbəb olan toxumaları çıxarmaq üçün istifadə edilə bilər", "onların rəngləri isə çox müxtəlif olur göyümtül və hava rəngində mavi tona malikdirlər", "üçün rəsmi istirahət günləri müəyyən edilmişdir", "çox sürətli olması ona böyük üstünlük qazandırır", "şəhərdə şəkər istehsalı üstünlük təşkil edir", "bir neçə dişi və onların qohumlarından ibarət qrupun lideri ən yaşlı dişi olur", "azərbaycanda da ənənəvi kitabxanalar mövcud olmuşdur", "çimərlik mövsümündə xüsusi xilas edici xidmət fəaliyyət göstərir", "hər hansı işi başqalarının yanında görmək", "mağara əslində üç fərqli mağaralardan ibarətdir və böyük bir kompleks formalaşdırır", "xüsusilə sarayın divarında rus əsgəri tərəfindən edilmiş yazı hamıya çox yaxşı məlumdur", "onlar həmçinin bölünərək özlərinə bənzər kök hüceyrələr yarada bilərlər", "gölün dərinliyi məlum deyil çünki suyunun səviyyəsi daimi olmur", "ən məşhur nağıllar və hekayələr arasında bunlardır", "ertəsi mövsüm isə klub yaşlılarla yollarını ayıraraq gənclərə üstünlük verməyə başlamışdır", "laboratoriya bölməsinin bir hissəsində genetik materialın satış mərkəzi yerləşir", "buna səbəb təklif olunan layihələrin böyük xərc tələb etməsi idi", "buna görə onları da fəlsəfənin tədqiq etməsi lazımdır", "plov süfrəyə verildikdə üstünə çığırtma qoyulur", "lakin gələcəyi yaratmaq üçün real güc tələb olunur", "yumurta qoyulan zaman onun içərisində artıq yetkin sürfələr olur", "birincisi təqdim etmə şəklindədir ki bu təbii prosesdir", "onların bir çoxu tropik və ya subtropik bölgələrdə yerləşir", "azərbaycan kino sənəti tarixində onun adı birincilər sırasındadır", "bu halda insan özünün kim olduğunu dərk edir", "işlənib hazırlanması və tətbiq olunmasında geniş istifadə olunmuşdur", "bu dövrdə ölkədə avtomobil istehsalı dörd dəfə artdı", "məqsədi əhaliyə hərtərəfli tibbi xidməti təşkil etməkdir", "azərbaycanda ilk yeni nəsil kinoteatr şəbəkəsi hesab olunur", "məhkəmə prosesi televiziya ilə birbaşa translyasiya edilirdi", "çayın təxminən yarısı düzənlik xarakteri daşıyır", "bölgə iki əsas baza ərazisindən ibarətdir", "burada mədəniyyətin mənşəyini tarixi proseslərdə görürlər", "yəni dünyanın inkar edilməsi onda mövcud olan qanunların da inkar edilməsi ilə nəticələnir", "medalyon üzərində qırx iki brilyant daş olan daxili halqa ilə əhatə olunmuşdur", "özbəkistan mədəniyyəti xalqın çoxəsrlik ənənələrinə qədim irsə əsaslanır", "bina mədəniyyət evi və kinoteatr kimi istifadə edilmişdir", "poliqrafiya sənayesində istifadəsi yararlı olaraq ehtiyatda saxlanılır", "ilk təhsilini burada alıb ərəb və fars dillərini mükəmməl öyrənib", "bu heyvan hüceyrələrində formaca bir qədər fərqlənir", "hər iki dövlət eyni əraziləri öz tərkibində görmək istəyirdi", "bakı şəhərində yaşayır işləyir və ədəbi fəaliyyətini müntəzəm davam etdirir", "qısa və qeyri standart yollarda havaya qalxma xüsusiyyətinə malikdir", "xromosomların kəşfi tədqiqi və sitogenetik öyrənilmə üsulları", "kəlbəcər rayonunda ucqar kəndlər və hərbi hissələr elektrik enerjisi ilə təmin olunub", "onun təmin edilməsi hökumətin vəzifəsi hesab olunur", "kral qəbul etdi və nəticədə təxminən iki qatı sayı işə alındı", "şeir və əsərləri ingilis alman fransız ispan italyan və digər dillərə tərcümə edilmişdir", "buranın relyef səthində alp bitkilərinin inkişaf etdiyi nazik torpaq örtüyü var", "torpağın dərinliyi artdıqca mikroorqanizmlərin miqdarı da azalır", "binada restoran və bilyard zalı mövcud idi", "beləliklə son dərəcə müntəzəm toxuma əmələ gətirir", "tikintidə istifadə edilən sement əhəng qum və su qarışığından yaranmışdır", "hər bir nukleotid üç komponenti özündə birləşdirir", "anlaşılan məna halında vermək imkanı yaradan açarı", "mübarizəni davam etdirmək daha mümkün deyildi", "bunu hazırlamaq yarım və bir neçə sutka vaxt tələb olunur", "əfqanıstanda çayların qidalanma mənbəyinin buzlaqlar olduğu güman edilirdi", "hüceyrə bütün canlı formalarının ən kiçik vahididir", "əsərləri bir sıra xarici dillərə tərcümə olunmuşdur", "burada işlədiyi müddətdə bir qadınla tanış olur", "valyuta işarəsi və ya simvolu pul vahidi adının qısa işarə olunması", "mağazanın gəlirləri bir neçə dəfə azalır", "qədim dövr və orta əsrlər yapon ədəbiyyatı", "hazırda bu iki növ bölgədən yoxa çıxmışdır", "bu müəyyən yerdə küləyin gücünün qiymətləndirilməsi deməkdir və hündürlükdən asılıdır", "burada macar və latın dillərini sənət tarixini öyrənir", "ümumi termini və sabit ədədi olan ardıcıllıq dur", "axı digər qadınlara da kömək etmək lazımdır", "buna qarşı etiraz etmək demək olar ki mümkünsüzdür", "bütün sistematik müşahidəçilər üçün daha açıqdır", "heyvanlar ənənəvi olaraq rəngli zolaqlar şəklində boyanır", "bu komitələr ildə bir neçə dəfə iş yerlərində araşdırmalar aparır", "şimalı rütubətli olub zəngin bitki örtüyünə malikdir", "bu səfər ölkələrin ikitərəfli münasibətlərini yeni səviyyəyə qaldırır", "həndəsi naxışlar iki qrupa bölünür sadə və mürəkkəb", "ekoloji mədəniyyətin formalaşmasında əsas vasitələrdən biri məqsədyönlü ekoloji təhsildir", "ədəbiyyat nəzəriyyəsi inkişaf mərhələləri və problemləri", "şirin sulu bulaqları və təbii bitki örtüyü var", "bununla da komandanın işləri də yenidən qaydasına düşdü", "torpaq sahəsi üzərində hüququ əldə edən şəxs barədə məlumat", "gücləri məkan zaman yeraltı dünya və qaranlıq ilə əlaqələndirilir", "bu isə adı digər ərazilərdən seçilməsinə səbəb olur", "adının haradan gəldiyi qəti olaraq bilinmir", "rusiyanın iqlimi bir neçə həlledici amillərin təsiri altında formalaşmışdı", "ifrazat sistemi funksiyasını bir cüt böyrək yerinə yetirir", "sən mənə qadağan etdin mən isə asi oldum", "xarici dövlətlərlə və beynəlxalq təşkilatlarla danışıqlar aparır", "müxtəlif metodlarla ətrafda yerləşən ağacların yaşı müəyyən edilmişdir", "bu ümumiyyətlə post sənaye iqtisadi sistemi üçün xarakterikdir", "əsas girişi ilə yanaşı bir də su girişi mövcuddur", "müxtəlif tətbiq sahələri və üsulları bir neçə yerə təsnif edilə bilər", "birdən birə içinə doğulduğu kimi danışma və etmə", "informasiya cəmiyyəti və ya bilik cəmiyyəti", "hər ilin iyul ayı duz yığımı mövsümü imiş", "rəsulzadə fəxri sədr adını qəbul edərək ömrünün sonuna qədər daşımışdır", "əxlaq fəlsəfəsi ilk yaranan fəlsəfə qollarından biridir", "bu uğur onun gələcək fəaliyyəti üçün böyük stimul oldu", "təhlükəsizlik texnikası yanğın təhlükəsizliyi əməyin mühafizəsi və mülki müdafiə şöbəsi", "boya maddələrinin alınmasında aralıq məhsul kimi", "hazırda isə yaşayış binası kimi istifadə edilir", "amma təəssüf ki dünyaya gəlmiş xəstə uşağın tam müalicəsi yoxdur", "çünki bu siyasi mədəni və iqtisadi faktorların bir araya gəlməsi ilə yaranmışdır", "komanda vəzifələri boyunca daim fərqli və müxtəlif insan hekayələri ilə qarşılaşır", "adətən dördüncü hakim aşağıdakı işləri görməkdə kömək edir", "yağıntının əksər hissəsi yaz və payız aylarında düşür", "azərbaycanın ərazisindən axan digər əsas çaylar bunlardır", "bir nəfərlik otaqlarda adətən yuxarı kurs tələbələri qalmağa üstünlük verirlər", "mayor rütbəsində könüllülər üzərində komandir vəzifəsinə təyin olunmuşdur", "hazırlanır bəziləri isə dərman kimi istifadə edilir", "həmin zamanlarda şəhərdə yüzə qədər belə araba var idi", "kənd təsərrüfatı və sənaye sahəsində qazandıqları uğurlara görə", "onlar mağazanı qarət edəndə mağaza sahibi olan yaşlı adam onlara müqavimət göstərir", "birinci mərtəbə ilə ikinci mərtəbə arasında səliqə ilə düzəldilmiş daş pilləkən mövcuddur", "hər həftə bir ziyarət və bir bağlama hüququ", "sıldırım qaya və yarğan olan açıq sahələrdə yaşayır", "onun başqa əsərləri və fikirləri haqqında məlumatı müxtəlif mənbələrdən almaq mümkündür", "asiya nədən söhbət etdiklərini bilmək üçün onlara yaxınlaşdı", "tor ilanın başını kəsib onu əlinə götürür və doqquz addım geri çəkilir", "bu hərəkətlərə görə heyvanın əhvalı haqqında fikir söyləmək olar", "suyun çirklənməsi səbəbindən ənənəvi çimərliklər yavaş yavaş yox olur", "üçüncü istiqamət isə informasiya iqtisadiyyatının hərəkətverici qüvvəsi sayılır", "iki ay oxuduqdan sonra onu ordu sıralarına apardılar", "sahə su ehtiyatları ilə təmin edilmişdir", "qeyd etmək lazımdır ki qurğunun emal etdiyi su olduqca baha başa gəlirdi", "idarəetmə hüququ burada kral və şəhər sakinləri arasında bölünürdü", "yayı quraq keçən mülayim isti iqlimin olması ilə səciyyələnir", "məlumat kitabının əsas hissəsini predmet göstəricisi təşkil edir", "yalnız ucqar dağ rayonlarında hələ də icma münasibətləri saxlanılırdı", "daha sonra cəmiyyəti tənqid edən romanlar yazmışdır", "yay aylarında bir çox kiçik göllər tamamilə quruyur", "qahirə ziyarəti zamanı birləşmə prosesinin getdiyini bildirdi", "belə zədələnmiş bitki yenidən çoxlu cavan yarpaqlar əmələ gətirir", "bunun üçün də hisslərinə hakim olmağı bacarırlar", "sol üst küncdə üç cizgi uzunluğunda qırmızı fonda dördbucaq vardır", "ölkənin cənubunda daha çox müasir alətlərlə edilən əkinçilik", "sulfat turşusunun iştirakı ilə dərhal parçalanır", "hazırlıq komitəsi işçi orqan idi və eyni zamanda hakimiyyət səlahiyyətlərinə malik idi", "bazarda əmtəə əmtəə mübadiləsi hökm sürüb", "ancaq bu erkən axtarış heç bir nəticə vermir", "bunun cavabı insanların öz sərvətlərini harada saxlamaqla bağlı qərarları ilə bağlıdır", "dünya zaman və məkan cəhətdən yaxınlaşır", "bütün pəncərələr bir birindən fərqli möhtəşəm pərdələrlə örtülmüşdür", "bir çox filmlərdə aktyor kimi çəkilmişdir", "antik dövrdə dekorativ sənətdə geniş yayılmışdı", "yalnız onun qardaşı haqqında məlumat verilir", "həyatı boyunca da onu hər bir təhlükədən qorumağa çalışmışdır", "bundan sonra onun artıq təklif etdiyi yeni layihə təsdiq edilmişdir", "təbii düşmənləri və xəstəlikləri məlum deyil", "abş nin belə inkişafını həm daxili həm də xarici amillər müəyyən edirdi", "yüngül zərbələr tez olsalar da zərər dərəcələri az olur", "bununla da gələcəkdə insanın mövcudluğu və inkişafı mümükündür", "çünki ətrafa ayaq uydurmaq düşüncəsi içində olurlar", "dörd hekayə kolleksiyası və iki roman yazmışdır", "beləcə məkanın işıqlandırma sistemi təmin edilmişdir", "maksimum yağıntı may ayında minimum yağıntı isə yanvar ayında müşahidə olunur", "belə ki toxum atmaqdan öncə bitkilər gül açır", "çay boyunca qızıl toplama ümumi hallardan biri idi", "yağıntı olmadıqda çayların su sərfi fasiləsiz olaraq azalır", "bundan əlavə binada iki kiçik mühazirə zalları da var", "onun ürəyi istədiyi hər şeylə istədiyi qədər təmin olunur", "tünd şabalıdı və şabalıdı torpaqları ilə təmsil olunur", "nəticədə əhali qorxaraq şəhəri təslim etdi", "ona saysız hesabsız sui qəsd cəhdləri olub", "bu yerli əhali arasında bir adətə çevrilmişdir", "dövlət sosialist mülkiyyəti qoruyur və onun böyüməsi üçün şərait yaradır"], "layouts": {"QÜERTY-Az": {"KeyQ": "q", "KeyW": "ü", "KeyE": "e", "KeyR": "r", "KeyT": "t", "KeyY": "y", "KeyU": "u", "KeyI": "i", "KeyO": "o", "KeyP": "p", "BracketLeft": "ö", "BracketRight": "ğ", "KeyA": "a", "KeyS": "s", "KeyD": "d", "KeyF": "f", "KeyG": "g", "KeyH": "h", "KeyJ": "j", "KeyK": "k", "KeyL": "l", "Semicolon": "ı", "Quote": "ə", "KeyZ": "z", "KeyX": "x", "KeyC": "c", "KeyV": "v", "KeyB": "b", "KeyN": "n", "KeyM": "m", "Comma": "ç", "Period": "ş"}, "QÜERTY+6": {"KeyQ": "q", "KeyW": "m", "KeyE": "y", "KeyR": "r", "KeyT": "t", "KeyY": "e", "KeyU": "u", "KeyI": "h", "KeyO": "o", "KeyP": "p", "BracketLeft": "ö", "BracketRight": "ğ", "KeyA": "k", "KeyS": "s", "KeyD": "d", "KeyF": "n", "KeyG": "g", "KeyH": "i", "KeyJ": "ə", "KeyK": "a", "KeyL": "l", "Semicolon": "ı", "Quote": "j", "KeyZ": "z", "KeyX": "x", "KeyC": "c", "KeyV": "v", "KeyB": "b", "KeyN": "f", "KeyM": "ü", "Comma": "ç", "Period": "ş"}}, "sessions": {"0": {"layout": "QÜERTY-Az", "set": 0, "practiceMin": 0, "warmup": ["onun ürəyi istədiyi hər şeylə istədiyi qədər təmin olunur", "tünd şabalıdı və şabalıdı torpaqları ilə təmsil olunur", "nəticədə əhali qorxaraq şəhəri təslim etdi"], "baseline": [["uotson belə hesab edirdi ki insanın davranışı hər hansı bir təsir nəticəsində mümkündür", "qapının iki tayı da dəmirdən hazırlanmışdır", "bu sənətkarlar tarix və ədəbiyyata gözəl bələd idilər", "tomas axşam vaxtı kreslonun üzərində yatır", "bu zalda və mətbuatda böyük səs küy yaratdı", "iş dalınca hər biri durub bir şey edirlər", "məməlilərdə kök hüceyrələrinin iki növü mövcuddur", "şuşanın içməli su təchizatı sisteminin yenidən qurulmasına başlanılıb", "bu planet çoxlu elmi tədqiqatın diqqət mərkəzindədir", "üçüncü say maddi səbəblərə görə çıxa bilmədi", "bu tip süxurlar çox az qalınlığa malikdirlər", "dağın antik dövrdə hansı adı daşıdığı tam məlum deyil", "çərçivə gümüşdən hazırlanıb qızıl suyuna çəkilmişdir"], ["bu model baza sözlərinin əsasında cümlə qurmağa imkan verir", "çünki nəql infrastrukturu hərbi əməliyyatların getdiyi ərazilərdən keçirdi", "məmmədov bir çox ixtisas kurs proqramlarını çap etmişdir", "bu hadisələrin mühitində insanın faciəli taleyi durur", "tibbi informasiyanın daşınması və yayılması tarixində yeni mərhələdir", "sabun ali karbon turşularının natrium və kalium duzlarıdır", "təbəqənin tərkibində tək tək qaya qalıqları qeydə alınmışdır", "şüşə və metal üstündə oyma işini görürdü", "onlara yazıb bildirdi ki tezliklə hərəkət edərək fürsəti itirmədən buraya gəlsinlər", "bu kitab məxfi sənədlərə giriş olmadan yazılmışdır", "ölkə etnik və dil baxımından müxtəlifdir", "bundan əlavə kredit müqaviləsi kreditin məqsədli istifadəsini də nəzərdə tuta bilər"]], "breakSec": 60}, "1": {"layout": "QÜERTY+6", "set": 1, "practiceMin": 15, "warmup": [], "practiceOrder": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255, 256, 257, 258, 259, 260, 261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 275, 276, 277, 278, 279, 280, 281, 282, 283, 284, 285, 286, 287, 288, 289, 290, 291, 292, 293, 294, 295, 296, 297, 298, 299, 300, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325, 326, 327, 328, 329, 330, 331, 332, 333, 334, 335, 336, 337, 338, 339, 340, 341, 342, 343, 344, 345, 346, 347, 348, 349, 350, 351, 352, 353, 354, 355, 356, 357, 358, 359, 360, 361, 362, 363, 364, 365, 366, 367, 368, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 382, 383, 384, 385, 386, 387, 388, 389, 390, 391, 392, 393]}, "2": {"layout": "QÜERTY+6", "set": 2, "practiceMin": 15, "warmup": [], "practiceOrder": [70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255, 256, 257, 258, 259, 260, 261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 275, 276, 277, 278, 279, 280, 281, 282, 283, 284, 285, 286, 287, 288, 289, 290, 291, 292, 293, 294, 295, 296, 297, 298, 299, 300, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325, 326, 327, 328, 329, 330, 331, 332, 333, 334, 335, 336, 337, 338, 339, 340, 341, 342, 343, 344, 345, 346, 347, 348, 349, 350, 351, 352, 353, 354, 355, 356, 357, 358, 359, 360, 361, 362, 363, 364, 365, 366, 367, 368, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 382, 383, 384, 385, 386, 387, 388, 389, 390, 391, 392, 393, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69]}, "3": {"layout": "QÜERTY+6", "set": 3, "practiceMin": 15, "warmup": [], "practiceOrder": [140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255, 256, 257, 258, 259, 260, 261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 275, 276, 277, 278, 279, 280, 281, 282, 283, 284, 285, 286, 287, 288, 289, 290, 291, 292, 293, 294, 295, 296, 297, 298, 299, 300, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325, 326, 327, 328, 329, 330, 331, 332, 333, 334, 335, 336, 337, 338, 339, 340, 341, 342, 343, 344, 345, 346, 347, 348, 349, 350, 351, 352, 353, 354, 355, 356, 357, 358, 359, 360, 361, 362, 363, 364, 365, 366, 367, 368, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 382, 383, 384, 385, 386, 387, 388, 389, 390, 391, 392, 393, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139]}, "4": {"layout": "QÜERTY+6", "set": 4, "practiceMin": 15, "warmup": [], "practiceOrder": [210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255, 256, 257, 258, 259, 260, 261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 275, 276, 277, 278, 279, 280, 281, 282, 283, 284, 285, 286, 287, 288, 289, 290, 291, 292, 293, 294, 295, 296, 297, 298, 299, 300, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325, 326, 327, 328, 329, 330, 331, 332, 333, 334, 335, 336, 337, 338, 339, 340, 341, 342, 343, 344, 345, 346, 347, 348, 349, 350, 351, 352, 353, 354, 355, 356, 357, 358, 359, 360, 361, 362, 363, 364, 365, 366, 367, 368, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 382, 383, 384, 385, 386, 387, 388, 389, 390, 391, 392, 393, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209]}, "5": {"layout": "QÜERTY+6", "set": 5, "practiceMin": 15, "warmup": [], "practiceOrder": [280, 281, 282, 283, 284, 285, 286, 287, 288, 289, 290, 291, 292, 293, 294, 295, 296, 297, 298, 299, 300, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325, 326, 327, 328, 329, 330, 331, 332, 333, 334, 335, 336, 337, 338, 339, 340, 341, 342, 343, 344, 345, 346, 347, 348, 349, 350, 351, 352, 353, 354, 355, 356, 357, 358, 359, 360, 361, 362, 363, 364, 365, 366, 367, 368, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 382, 383, 384, 385, 386, 387, 388, 389, 390, 391, 392, 393, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255, 256, 257, 258, 259, 260, 261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 275, 276, 277, 278, 279]}, "6": {"layout": "QÜERTY-Az", "set": 6, "practiceMin": 0, "warmup": ["ona saysız hesabsız sui qəsd cəhdləri olub", "bu yerli əhali arasında bir adətə çevrilmişdir", "dövlət sosialist mülkiyyəti qoruyur və onun böyüməsi üçün şərait yaradır"]}}};
+
+const $ = (id) => document.getElementById(id);
+const show = (id) => {
+  for (const s of ["s-setup", "s-intro", "s-type", "s-done"]) $(s).classList.toggle("hidden", s !== id);
+};
+
+// Azərbaycan kiçiltməsi: İ→i, I→ı
+function azLower(s) { return s.replace(/İ/g, "i").replace(/I/g, "ı").toLowerCase(); }
+
+const state = {
+  pid: null, session: null, plan: null, trials: [], queue: [], phase: null, index: 0,
+  trialStart: 0, events: [], practiceEnd: null, timer: null, block: 0,
+  check: { checked: 0, mismatches: 0, window: [] }, trialMismatch: 0, payload: null, fileName: null,
+};
+
+// ---- Qurulum ----------------------------------------------------------------
+for (const [s, p] of Object.entries(CONFIG.sessions)) {
+  const o = document.createElement("option");
+  o.value = s; o.textContent = `Sessiya ${s} — ${p.layout}`;
+  $("session").appendChild(o);
+}
+function describeSession() {
+  const p = CONFIG.sessions[$("session").value];
+  $("session-info").textContent =
+    `Düzülüş: ${p.layout}. Klaviaturada bu düzülüşü seçin (Windows: Win+Space). ` +
+    (p.practiceMin ? `${p.practiceMin} dəqiqə məşq, sonra ` : `${p.warmup.length} isinmə cümləsi, sonra `) +
+    `${CONFIG.sets[p.set].length} test cümləsi (set ${p.set})` +
+    (p.baseline ? `, sonra fasilələrlə ${p.baseline.map((b) => b.length).join(" + ")} baza cümləsi.` : ".");
+}
+$("session").addEventListener("change", describeSession);
+describeSession();
+
+$("btn-start").addEventListener("click", () => {
+  const pid = $("pid").value.trim().toUpperCase();
+  if (!/^P\d{2,3}$/.test(pid)) {
+    $("setup-error").textContent = "İştirakçı kodu P01 formatında olmalıdır.";
+    $("setup-error").classList.remove("hidden");
+    return;
+  }
+  state.pid = pid;
+  state.session = Number($("session").value);
+  state.plan = CONFIG.sessions[state.session];
+  state.started = new Date().toISOString();
+  window.addEventListener("beforeunload", warnUnload);
+  startPhase(state.plan.practiceMin ? "practice" : "warmup");
+});
+
+function warnUnload(e) { e.preventDefault(); e.returnValue = ""; }
+
+// ---- Fazalar ----------------------------------------------------------------
+const INTRO = {
+  practice: (p) => ["Məşq",
+    `<p>İndi <b>${p.layout}</b> düzülüşündə ${p.practiceMin} dəqiqə məşq edəcəksiniz.</p>
+     <p>On barmaqla, klaviaturaya mümkün qədər az baxaraq yazın. Sürətdən çox dəqiqliyə fikir verin.</p>`],
+  warmup: (p) => ["İsinmə",
+    `<p>İndi <b>${p.layout}</b> düzülüşündə ${p.warmup.length} qısa isinmə cümləsi yazacaqsınız.</p>`],
+  test: (p) => ["Test",
+    `<p>İndi ${CONFIG.sets[p.set].length} cümlə yazacaqsınız. Bacardığınız qədər <b>sürətli və dəqiq</b> yazın.</p>
+     <p>Səhvi düzəltmək olar. Cümləni bitirəndə <kbd>Enter</kbd> basın.</p>`],
+  baseline: (p) => [`Fasilə, sonra baza hissəsi ${state.block + 1} / ${p.baseline.length}`,
+    `<p>${p.breakSec} saniyə dincəlin: əllərinizi klaviaturadan çəkin.</p>
+     <p>Sonra ${p.baseline[state.block].length} cümlə yazacaqsınız, testdəki kimi <b>sürətli və dəqiq</b>.</p>`],
+};
+
+function startPhase(phase) {
+  state.phase = phase;
+  const [title, html] = INTRO[phase](state.plan);
+  $("intro-title").textContent = title;
+  $("intro-text").innerHTML = html;
+  show("s-intro");
+  const go = $("btn-go");
+  if (phase === "baseline" && state.plan.breakSec > 0) {      // məcburi fasilə: düymə sayğac bitənə qədər bağlıdır
+    let left = state.plan.breakSec;
+    go.disabled = true; go.textContent = `Davam et (${left})`;
+    const t = setInterval(() => {
+      left -= 1;
+      if (left > 0) { go.textContent = `Davam et (${left})`; return; }
+      clearInterval(t); go.disabled = false; go.textContent = "Davam et"; go.focus();
+    }, 1000);
+  } else {
+    go.disabled = false; go.textContent = "Davam et"; go.focus();
+  }
+}
+
+$("btn-go").addEventListener("click", () => {
+  const p = state.plan;
+  if (state.phase === "practice") {
+    state.queue = p.practiceOrder.map((i) => CONFIG.practice[i]);
+    state.practiceEnd = performance.now() + p.practiceMin * 60000;
+    $("btn-skip").classList.remove("hidden");
+    state.timer = setInterval(updateProgress, 1000);
+  } else if (state.phase === "warmup") {
+    state.queue = p.warmup.slice();
+  } else if (state.phase === "baseline") {
+    state.queue = p.baseline[state.block].slice();
+  } else {
+    state.queue = CONFIG.sets[p.set].slice();
+    $("btn-skip").classList.add("hidden");
+  }
+  state.index = 0;
+  show("s-type");
+  nextTrial();
+});
+
+$("btn-skip").addEventListener("click", () => { state.practiceEnd = 0; endPhase(); });
+
+function updateProgress() {
+  if (state.phase === "practice") {
+    const left = Math.max(0, state.practiceEnd - performance.now());
+    const m = Math.floor(left / 60000), s = Math.floor((left % 60000) / 1000);
+    $("progress").textContent = `Qalan vaxt ${m}:${String(s).padStart(2, "0")}`;
+  } else {
+    $("progress").textContent = `${state.index + 1} / ${state.queue.length}`;
+  }
+}
+
+function nextTrial() {
+  const text = state.queue[state.index % state.queue.length];
+  $("phase-label").textContent = { practice: "Məşq", warmup: "İsinmə", test: "Test", baseline: "Baza" }[state.phase];
+  $("target").textContent = text;
+  $("typing").value = "";
+  state.events = [];
+  state.trialMismatch = 0;
+  updateProgress();
+  $("typing").focus();
+  state.trialStart = performance.now();
+}
+
+function endPhase() {
+  if (state.timer) { clearInterval(state.timer); state.timer = null; }
+  if (state.phase === "practice" || state.phase === "warmup") startPhase("test");
+  else if (state.phase === "test" && state.plan.baseline) { state.block = 0; startPhase("baseline"); }
+  else if (state.phase === "baseline" && state.block + 1 < state.plan.baseline.length) { state.block += 1; startPhase("baseline"); }
+  else finish();
+}
+
+// ---- Düymə qeydiyyatı -------------------------------------------------------
+const input = $("typing");
+for (const ev of ["paste", "drop", "contextmenu"]) input.addEventListener(ev, (e) => e.preventDefault());
+
+input.addEventListener("keydown", (e) => {
+  const t = Math.round((performance.now() - state.trialStart) * 10) / 10;
+  state.events.push([t, e.key, e.code]);
+  layoutCheck(e);
+  if (e.key === "Enter") {
+    e.preventDefault();
+    if (input.value.trim() === "") return;
+    finishTrial(t);
+  }
+});
+
+function layoutCheck(e) {
+  const expected = CONFIG.layouts[state.plan.layout][e.code];
+  if (!expected || e.key.length !== 1) return;
+  const bad = azLower(e.key) !== expected;
+  const c = state.check;
+  c.checked++; if (bad) { c.mismatches++; state.trialMismatch++; }
+  c.window.push(bad); if (c.window.length > 20) c.window.shift();
+  const rate = c.window.filter(Boolean).length / c.window.length;
+  const banner = $("layout-banner");
+  if (c.window.length >= 10 && rate > 0.2) {
+    banner.textContent = `Diqqət: klaviatura düzülüşü səhvdir! Gözlənilən: ${state.plan.layout}. Tədqiqatçını çağırın.`;
+    banner.classList.remove("hidden");
+  } else if (rate <= 0.1) {
+    banner.classList.add("hidden");
+  }
+}
+
+function finishTrial(tEnter) {
+  state.trials.push({
+    phase: state.phase, index: state.index + 1, ...(state.phase === "baseline" ? { block: state.block + 1 } : {}),
+    presented: $("target").textContent, transcribed: input.value,
+    layout_mismatches: state.trialMismatch, events: state.events,
+  });
+  state.index++;
+  const practiceOver = state.phase === "practice" && performance.now() >= state.practiceEnd;
+  const listOver = state.phase !== "practice" && state.index >= state.queue.length;
+  if (practiceOver || listOver) endPhase();
+  else nextTrial();
+}
+
+// ---- Nəticə -----------------------------------------------------------------
+function trialWpm(tr) {
+  const keys = tr.events.filter((e) => e[1] !== "Enter" && e[1].length === 1);
+  if (keys.length < 2 || tr.transcribed.length < 2) return null;
+  const sec = (keys[keys.length - 1][0] - keys[0][0]) / 1000;
+  return sec > 0 ? ((tr.transcribed.length - 1) / sec) * 60 / 5 : null;
+}
+
+function finish() {
+  window.removeEventListener("beforeunload", warnUnload);
+  const test = state.trials.filter((t) => t.phase === "test");
+  const wpms = test.map(trialWpm).filter((v) => v !== null);
+  const mean = wpms.length ? wpms.reduce((a, b) => a + b, 0) / wpms.length : 0;
+  state.payload = {
+    app: "az-typing-test", version: CONFIG.version, participant: state.pid, session: state.session,
+    layout: state.plan.layout, set: state.plan.set, started: state.started, finished: new Date().toISOString(),
+    user_agent: navigator.userAgent, layout_check: { checked: state.check.checked, mismatches: state.check.mismatches },
+    trials: state.trials,
+  };
+  const stamp = state.started.replace(/[:.]/g, "-");
+  state.fileName = `${state.pid}_S${state.session}_${stamp}.json`;
+  const json = JSON.stringify(state.payload);
+  try { localStorage.setItem(`typing-test/${state.fileName}`, json); } catch (err) { /* ehtiyat nüsxə alınmadı */ }
+  $("done-summary").textContent = `Orta sürət: ${mean.toFixed(1)} söz/dəq (${test.length} cümlə).`;
+  $("done-file").textContent = `Fayl: ${state.fileName}`;
+  show("s-done");
+  download();
+}
+
+function download() {
+  const blob = new Blob([JSON.stringify(state.payload)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = state.fileName;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+$("btn-download").addEventListener("click", download);
+</script>
+</body>
+</html>

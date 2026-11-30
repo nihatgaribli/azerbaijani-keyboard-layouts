@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yazı testi</title>
+<style>
+  :root {
+    --bg: #fcfcfb; --panel: #ffffff; --ink: #0b0b0b; --ink2: #52514e; --muted: #898781;
+    --line: #e1e0d9; --accent: #2a78d6; --accent-ink: #ffffff; --warn-bg: #fdecec; --warn: #b42318;
+    --ok: #006300;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 18px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 900px; margin: 0 auto; padding: 32px 16px; }
+  h1 { font-size: 24px; margin: 0 0 16px; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 24px; }
+  .hidden { display: none !important; }
+  label { display: block; margin: 12px 0 4px; color: var(--ink2); }
+  input[type=text], select { font: inherit; padding: 8px 12px; border: 1px solid var(--muted); border-radius: 6px; }
+  button { font: inherit; padding: 10px 20px; border: 0; border-radius: 6px; background: var(--accent);
+           color: var(--accent-ink); cursor: pointer; margin-top: 16px; }
+  button.secondary { background: transparent; color: var(--ink2); border: 1px solid var(--line); }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+  .target { font-size: 28px; line-height: 1.4; padding: 16px 0; min-height: 3em; letter-spacing: 0.01em; }
+  #typing { width: 100%; font-size: 26px; padding: 12px 14px; border: 2px solid var(--accent); border-radius: 6px; }
+  #typing:focus { outline: 3px solid color-mix(in srgb, var(--accent) 35%, transparent); outline-offset: 1px; }
+  .meta { display: flex; justify-content: space-between; color: var(--muted); font-size: 15px; }
+  .banner { background: var(--warn-bg); color: var(--warn); border-radius: 6px; padding: 12px 16px;
+            margin-bottom: 16px; font-weight: 600; }
+  .note { color: var(--ink2); font-size: 16px; }
+  .ok { color: var(--ok); font-weight: 600; }
+  kbd { border: 1px solid var(--muted); border-radius: 4px; padding: 0 6px; font-size: 15px; }
+</style>
+</head>
+<body>
+<main>
+  <!-- 1. Qurulum (tədqiqatçı doldurur) -->
+  <section id="s-setup" class="panel">
+    <h1>Yazı testi — qurulum</h1>
+    <p class="note">Bu ekranı tədqiqatçı doldurur.</p>
+    <label for="pid">İştirakçı kodu (məs. P01)</label>
+    <input id="pid" type="text" autocomplete="off" spellcheck="false" placeholder="P01">
+    <label for="session">Sessiya</label>
+    <select id="session"></select>
+    <p id="session-info" class="note"></p>
+    <p id="setup-error" class="banner hidden"></p>
+    <button id="btn-start">Başla</button>
+  </section>
+
+  <!-- 2. Təlimat -->
+  <section id="s-intro" class="panel hidden">
+    <h1 id="intro-title"></h1>
+    <div id="intro-text" class="note"></div>
+    <button id="btn-go">Davam et</button>
+  </section>
+
+  <!-- 3. Yazı -->
+  <section id="s-type" class="panel hidden">
+    <div id="layout-banner" class="banner hidden"></div>
+    <div class="meta"><span id="phase-label"></span><span id="progress"></span></div>
+    <div id="target" class="target" aria-live="polite"></div>
+    <input id="typing" type="text" autocomplete="off" autocorrect="off" autocapitalize="off"
+           spellcheck="false" aria-label="Cümləni buraya yazın">
+    <p class="note">Cümləni yazın və <kbd>Enter</kbd> basın. Səhvi <kbd>Backspace</kbd> ilə düzəltmək olar.</p>
+    <button id="btn-skip" class="secondary hidden">Məşqi bitir (tədqiqatçı üçün)</button>
+  </section>
+
+  <!-- 4. Son -->
+  <section id="s-done" class="panel hidden">
+    <h1>Sessiya bitdi. Təşəkkür edirik!</h1>
+    <p id="done-summary"></p>
+    <p class="note">Nəticə faylı avtomatik yüklənir. Yüklənməyibsə, düyməni basın.</p>
+    <p id="done-file" class="ok"></p>
+    <button id="btn-download">Nəticə faylını yüklə</button>
+  </section>
+</main>
+
+<script>
+"use strict";
+// make_typing_test.py bu yeri stimullar, düzülüş xəritələri və sessiya planı ilə doldurur
+const CONFIG = /*__CONFIG__*/null;
+
+const $ = (id) => document.getElementById(id);
+const show = (id) => {
+  for (const s of ["s-setup", "s-intro", "s-type", "s-done"]) $(s).classList.toggle("hidden", s !== id);
+};
+
+// Azərbaycan kiçiltməsi: İ→i, I→ı
+function azLower(s) { return s.replace(/İ/g, "i").replace(/I/g, "ı").toLowerCase(); }
+
+const state = {
+  pid: null, session: null, plan: null, trials: [], queue: [], phase: null, index: 0,
+  trialStart: 0, events: [], practiceEnd: null, timer: null, block: 0,
+  check: { checked: 0, mismatches: 0, window: [] }, trialMismatch: 0, payload: null, fileName: null,
+};
+
+// ---- Qurulum ----------------------------------------------------------------
+for (const [s, p] of Object.entries(CONFIG.sessions)) {
+  const o = document.createElement("option");
+  o.value = s; o.textContent = `Sessiya ${s} — ${p.layout}`;
+  $("session").appendChild(o);
+}
+function describeSession() {
+  const p = CONFIG.sessions[$("session").value];
+  $("session-info").textContent =
+    `Düzülüş: ${p.layout}. Klaviaturada bu düzülüşü seçin (Windows: Win+Space). ` +
+    (p.practiceMin ? `${p.practiceMin} dəqiqə məşq, sonra ` : `${p.warmup.length} isinmə cümləsi, sonra `) +
+    `${CONFIG.sets[p.set].length} test cümləsi (set ${p.set})` +
+    (p.baseline ? `, sonra fasilələrlə ${p.baseline.map((b) => b.length).join(" + ")} baza cümləsi.` : ".");
+}
+$("session").addEventListener("change", describeSession);
+describeSession();
+
+$("btn-start").addEventListener("click", () => {
+  const pid = $("pid").value.trim().toUpperCase();
+  if (!/^P\d{2,3}$/.test(pid)) {
+    $("setup-error").textContent = "İştirakçı kodu P01 formatında olmalıdır.";
+    $("setup-error").classList.remove("hidden");
+    return;
+  }
+  state.pid = pid;
+  state.session = Number($("session").value);
+  state.plan = CONFIG.sessions[state.session];
+  state.started = new Date().toISOString();
+  window.addEventListener("beforeunload", warnUnload);
+  startPhase(state.plan.practiceMin ? "practice" : "warmup");
+});
+
+function warnUnload(e) { e.preventDefault(); e.returnValue = ""; }
+
+// ---- Fazalar ----------------------------------------------------------------
+const INTRO = {
+  practice: (p) => ["Məşq",
+    `<p>İndi <b>${p.layout}</b> düzülüşündə ${p.practiceMin} dəqiqə məşq edəcəksiniz.</p>
+     <p>On barmaqla, klaviaturaya mümkün qədər az baxaraq yazın. Sürətdən çox dəqiqliyə fikir verin.</p>`],
+  warmup: (p) => ["İsinmə",
+    `<p>İndi <b>${p.layout}</b> düzülüşündə ${p.warmup.length} qısa isinmə cümləsi yazacaqsınız.</p>`],
+  test: (p) => ["Test",
+    `<p>İndi ${CONFIG.sets[p.set].length} cümlə yazacaqsınız. Bacardığınız qədər <b>sürətli və dəqiq</b> yazın.</p>
+     <p>Səhvi düzəltmək olar. Cümləni bitirəndə <kbd>Enter</kbd> basın.</p>`],
+  baseline: (p) => [`Fasilə, sonra baza hissəsi ${state.block + 1} / ${p.baseline.length}`,
+    `<p>${p.breakSec} saniyə dincəlin: əllərinizi klaviaturadan çəkin.</p>
+     <p>Sonra ${p.baseline[state.block].length} cümlə yazacaqsınız, testdəki kimi <b>sürətli və dəqiq</b>.</p>`],
+};
+
+function startPhase(phase) {
+  state.phase = phase;
+  const [title, html] = INTRO[phase](state.plan);
+  $("intro-title").textContent = title;
+  $("intro-text").innerHTML = html;
+  show("s-intro");
+  const go = $("btn-go");
+  if (phase === "baseline" && state.plan.breakSec > 0) {      // məcburi fasilə: düymə sayğac bitənə qədər bağlıdır
+    let left = state.plan.breakSec;
+    go.disabled = true; go.textContent = `Davam et (${left})`;
+    const t = setInterval(() => {
+      left -= 1;
+      if (left > 0) { go.textContent = `Davam et (${left})`; return; }
+      clearInterval(t); go.disabled = false; go.textContent = "Davam et"; go.focus();
+    }, 1000);
+  } else {
+    go.disabled = false; go.textContent = "Davam et"; go.focus();
+  }
+}
+
+$("btn-go").addEventListener("click", () => {
+  const p = state.plan;
+  if (state.phase === "practice") {
+    state.queue = p.practiceOrder.map((i) => CONFIG.practice[i]);
+    state.practiceEnd = performance.now() + p.practiceMin * 60000;
+    $("btn-skip").classList.remove("hidden");
+    state.timer = setInterval(updateProgress, 1000);
+  } else if (state.phase === "warmup") {
+    state.queue = p.warmup.slice();
+  } else if (state.phase === "baseline") {
+    state.queue = p.baseline[state.block].slice();
+  } else {
+    state.queue = CONFIG.sets[p.set].slice();
+    $("btn-skip").classList.add("hidden");
+  }
+  state.index = 0;
+  show("s-type");
+  nextTrial();
+});
+
+$("btn-skip").addEventListener("click", () => { state.practiceEnd = 0; endPhase(); });
+
+function updateProgress() {
+  if (state.phase === "practice") {
+    const left = Math.max(0, state.practiceEnd - performance.now());
+    const m = Math.floor(left / 60000), s = Math.floor((left % 60000) / 1000);
+    $("progress").textContent = `Qalan vaxt ${m}:${String(s).padStart(2, "0")}`;
+  } else {
+    $("progress").textContent = `${state.index + 1} / ${state.queue.length}`;
+  }
+}
+
+function nextTrial() {
+  const text = state.queue[state.index % state.queue.length];
+  $("phase-label").textContent = { practice: "Məşq", warmup: "İsinmə", test: "Test", baseline: "Baza" }[state.phase];
+  $("target").textContent = text;
+  $("typing").value = "";
+  state.events = [];
+  state.trialMismatch = 0;
+  updateProgress();
+  $("typing").focus();
+  state.trialStart = performance.now();
+}
+
+function endPhase() {
+  if (state.timer) { clearInterval(state.timer); state.timer = null; }
+  if (state.phase === "practice" || state.phase === "warmup") startPhase("test");
+  else if (state.phase === "test" && state.plan.baseline) { state.block = 0; startPhase("baseline"); }
+  else if (state.phase === "baseline" && state.block + 1 < state.plan.baseline.length) { state.block += 1; startPhase("baseline"); }
+  else finish();
+}
+
+// ---- Düymə qeydiyyatı -------------------------------------------------------
+const input = $("typing");
+for (const ev of ["paste", "drop", "contextmenu"]) input.addEventListener(ev, (e) => e.preventDefault());
+
+input.addEventListener("keydown", (e) => {
+  const t = Math.round((performance.now() - state.trialStart) * 10) / 10;
+  state.events.push([t, e.key, e.code]);
+  layoutCheck(e);
+  if (e.key === "Enter") {
+    e.preventDefault();
+    if (input.value.trim() === "") return;
+    finishTrial(t);
+  }
+});
+
+function layoutCheck(e) {
+  const expected = CONFIG.layouts[state.plan.layout][e.code];
+  if (!expected || e.key.length !== 1) return;
+  const bad = azLower(e.key) !== expected;
+  const c = state.check;
+  c.checked++; if (bad) { c.mismatches++; state.trialMismatch++; }
+  c.window.push(bad); if (c.window.length > 20) c.window.shift();
+  const rate = c.window.filter(Boolean).length / c.window.length;
+  const banner = $("layout-banner");
+  if (c.window.length >= 10 && rate > 0.2) {
+    banner.textContent = `Diqqət: klaviatura düzülüşü səhvdir! Gözlənilən: ${state.plan.layout}. Tədqiqatçını çağırın.`;
+    banner.classList.remove("hidden");
+  } else if (rate <= 0.1) {
+    banner.classList.add("hidden");
+  }
+}
+
+function finishTrial(tEnter) {
+  state.trials.push({
+    phase: state.phase, index: state.index + 1, ...(state.phase === "baseline" ? { block: state.block + 1 } : {}),
+    presented: $("target").textContent, transcribed: input.value,
+    layout_mismatches: state.trialMismatch, events: state.events,
+  });
+  state.index++;
+  const practiceOver = state.phase === "practice" && performance.now() >= state.practiceEnd;
+  const listOver = state.phase !== "practice" && state.index >= state.queue.length;
+  if (practiceOver || listOver) endPhase();
+  else nextTrial();
+}
+
+// ---- Nəticə -----------------------------------------------------------------
+function trialWpm(tr) {
+  const keys = tr.events.filter((e) => e[1] !== "Enter" && e[1].length === 1);
+  if (keys.length < 2 || tr.transcribed.length < 2) return null;
+  const sec = (keys[keys.length - 1][0] - keys[0][0]) / 1000;
+  return sec > 0 ? ((tr.transcribed.length - 1) / sec) * 60 / 5 : null;
+}
+
+function finish() {
+  window.removeEventListener("beforeunload", warnUnload);
+  const test = state.trials.filter((t) => t.phase === "test");
+  const wpms = test.map(trialWpm).filter((v) => v !== null);
+  const mean = wpms.length ? wpms.reduce((a, b) => a + b, 0) / wpms.length : 0;
+  state.payload = {
+    app: "az-typing-test", version: CONFIG.version, participant: state.pid, session: state.session,
+    layout: state.plan.layout, set: state.plan.set, started: state.started, finished: new Date().toISOString(),
+    user_agent: navigator.userAgent, layout_check: { checked: state.check.checked, mismatches: state.check.mismatches },
+    trials: state.trials,
+  };
+  const stamp = state.started.replace(/[:.]/g, "-");
+  state.fileName = `${state.pid}_S${state.session}_${stamp}.json`;
+  const json = JSON.stringify(state.payload);
+  try { localStorage.setItem(`typing-test/${state.fileName}`, json); } catch (err) { /* ehtiyat nüsxə alınmadı */ }
+  $("done-summary").textContent = `Orta sürət: ${mean.toFixed(1)} söz/dəq (${test.length} cümlə).`;
+  $("done-file").textContent = `Fayl: ${state.fileName}`;
+  show("s-done");
+  download();
+}
+
+function download() {
+  const blob = new Blob([JSON.stringify(state.payload)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = state.fileName;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+$("btn-download").addEventListener("click", download);
+</script>
+</body>
+</html>

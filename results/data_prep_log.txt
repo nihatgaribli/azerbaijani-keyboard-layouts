@@ -1,0 +1,6 @@
+book_sentences_200k.txt: SHA-256 OK
+book.txt: 194,368 sətir
+SentimentLabeledCommentsTwoDomainsMerged.csv: SHA-256 OK
+comments.txt: 55,673 şərh
+azwiki_20231101.parquet: SHA-256 OK
+wiki.txt: 3,344 məqalə (namizəd 80,103), ~10,003,632 hərf

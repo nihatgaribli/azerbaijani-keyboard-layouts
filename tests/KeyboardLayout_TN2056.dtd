@@ -1,0 +1,41 @@
+<!-- Apple Technical Note TN2056 (Installing and Using Keyboard Layouts), KeyboardLayout DTD.
+     Copied from https://developer.apple.com/library/archive/technotes/tn2056/_index.html
+     for offline validation of keyboards/macos/*.keylayout (tests/validate_keylayout.py). -->
+<!ELEMENT keyboard (layouts+, modifierMap+, keyMapSet+, actions*, terminators*)>
+<!ATTLIST keyboard group NMTOKEN #REQUIRED >
+<!ATTLIST keyboard id NMTOKEN #REQUIRED >
+<!ATTLIST keyboard name CDATA #REQUIRED >
+<!ATTLIST keyboard maxout NMTOKEN #IMPLIED >
+<!ELEMENT layouts (layout+) >
+<!ELEMENT layout EMPTY >
+<!ATTLIST layout first NMTOKEN #REQUIRED >
+<!ATTLIST layout last NMTOKEN #REQUIRED >
+<!ATTLIST layout modifiers IDREF #REQUIRED >
+<!ATTLIST layout mapSet IDREF #REQUIRED >
+<!ELEMENT modifierMap (keyMapSelect+) >
+<!ATTLIST modifierMap id ID #REQUIRED >
+<!ATTLIST modifierMap defaultIndex NMTOKEN #REQUIRED >
+<!ELEMENT keyMapSelect (modifier+) >
+<!ATTLIST keyMapSelect mapIndex NMTOKEN #REQUIRED >
+<!ELEMENT modifier EMPTY >
+<!ATTLIST modifier keys CDATA #REQUIRED >
+<!ELEMENT keyMapSet (keyMap+) >
+<!ATTLIST keyMapSet id ID #REQUIRED >
+<!ELEMENT keyMap (key+) >
+<!ATTLIST keyMap index NMTOKEN #REQUIRED >
+<!ATTLIST keyMap baseMapSet IDREF #IMPLIED >
+<!ATTLIST keyMap baseIndex NMTOKEN #IMPLIED >
+<!ELEMENT key (action*) >
+<!ATTLIST key code NMTOKEN #REQUIRED >
+<!ATTLIST key output CDATA #IMPLIED >
+<!ATTLIST key action IDREF #IMPLIED >
+<!ELEMENT actions (action+) >
+<!ELEMENT action (when+) >
+<!ATTLIST action id ID #IMPLIED >
+<!ELEMENT when EMPTY >
+<!ATTLIST when state NMTOKEN #REQUIRED >
+<!ATTLIST when through NMTOKEN #IMPLIED >
+<!ATTLIST when output CDATA #IMPLIED >
+<!ATTLIST when multiplier NMTOKEN #IMPLIED >
+<!ATTLIST when next NMTOKEN #IMPLIED >
+<!ELEMENT terminators (when+) >

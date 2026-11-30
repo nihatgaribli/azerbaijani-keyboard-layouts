@@ -1,0 +1,41 @@
+// Azerbaijani QWERTY+6 (experimental)
+// xkeyboard-config symbols/az(latin) əsasında; 6 cüt dəyişmə: f↔n, a↔k, j↔ə, m↔ü, e↔y, h↔i.
+// make_keyboards.py ilə yaradılıb.
+default partial alphanumeric_keys
+xkb_symbols "qwerty6" {
+  include "az(latin)"
+  name[Group1]= "Azerbaijani QWERTY+6 (experimental)";
+
+  key <AD01> {[ q          , Q           ]};
+  key <AD02> {[ m          , M           ]};
+  key <AD03> {[ y          , Y           ]};
+  key <AD04> {[ r          , R           ]};
+  key <AD05> {[ t          , T           ]};
+  key <AD06> {[ e          , E           ]};
+  key <AD07> {[ u          , U           ]};
+  key <AD08> {[ h          , H           ]};
+  key <AD09> {[ o          , O           ]};
+  key <AD10> {[ p          , P           ]};
+  key <AD11> {[ odiaeresis , Odiaeresis  ]};
+  key <AD12> {[ gbreve     , Gbreve      ]};
+  key <AC01> {[ k          , K           ]};
+  key <AC02> {[ s          , S           ]};
+  key <AC03> {[ d          , D           ]};
+  key <AC04> {[ n          , N           ]};
+  key <AC05> {[ g          , G           ]};
+  key <AC06> {[ i          , Iabovedot   ]};
+  key <AC07> {[ schwa      , SCHWA       ]};
+  key <AC08> {[ a          , A           ]};
+  key <AC09> {[ l          , L           ]};
+  key <AC10> {[ idotless   , I           ]};
+  key <AC11> {[ j          , J           ]};
+  key <AB01> {[ z          , Z           ]};
+  key <AB02> {[ x          , X           ]};
+  key <AB03> {[ c          , C           ]};
+  key <AB04> {[ v          , V           ]};
+  key <AB05> {[ b          , B           ]};
+  key <AB06> {[ f          , F           ]};
+  key <AB07> {[ udiaeresis , Udiaeresis  ]};
+  key <AB08> {[ ccedilla   , Ccedilla    ]};
+  key <AB09> {[ scedilla   , Scedilla    ]};
+};

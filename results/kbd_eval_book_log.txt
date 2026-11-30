@@ -1,0 +1,40 @@
+Hərf: 8,917,495  Bigram: 7,480,832  (top-600 örtüyü 99.6%)
+
+Metrika                          QÜERTY-Az             PÜŞUD  QÜERTY+6 dəyişmə      Optimal (SA)
+Orta sıra %                          43.72             59.59             58.76             67.29
+Yuxarı sıra %                        35.32             25.65             29.10             16.70
+Aşağı sıra %                         20.96             14.76             12.14             16.01
+Sol əl %                             43.79             45.37             45.37             49.32
+Çeçələ barmaqlar %                   28.93              5.75             11.25             15.19
+Eyni barmaq bigram %                  7.76             14.48              4.17              1.38
+Əl alternasiyası %                   50.31             52.22             72.81             79.85
+Sıra sıçrayışı %                      9.31              3.38              1.69              0.58
+Xərc (aşağı=yaxşı)                    2.29              1.80              1.45              1.18
+
+QÜERTY-dən ən faydalı dəyişmələr:
+  f <-> n   xərc -> 2.029
+  a <-> k   xərc -> 1.828
+  j <-> ə   xərc -> 1.694
+  m <-> ü   xərc -> 1.598
+  e <-> y   xərc -> 1.518
+  h <-> i   xərc -> 1.443
+
+QÜERTY-Az:
+q ü e r t y u i o p ö ğ
+ a s d f g h j k l ı ə
+  z x c v b n m ç ş
+
+PÜŞUD:
+p ü ş u d b m y o h x j
+ g ı s a r n ə l i c ğ
+  ç f v t k e q z ö
+
+QÜERTY+6 dəyişmə:
+q m y r t e u h o p ö ğ
+ k s d n g i ə a l ı j
+  z x c v b f ü ç ş
+
+Optimal (SA):
+f g ü o ö ç z s ş v x p
+ t i a ə e m n r l d k
+  c ğ u ı j q b y h
