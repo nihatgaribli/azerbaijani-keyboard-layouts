@@ -5,6 +5,8 @@ authors:
   - family-names: Garibli
     given-names: Nihat
     affiliation: "Baku State University"
-date-released: 2026-11-03
-version: "0.1"
+    orcid: "https://orcid.org/0009-0003-4755-6356"
+date-released: 2026-12-06
+version: "0.6"
 license: MIT
+repository-code: "https://github.com/nihatgaribli/azerbaijani-keyboard-layouts"

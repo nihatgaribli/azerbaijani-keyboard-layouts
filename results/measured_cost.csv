@@ -1,49 +1,49 @@
 ﻿korpus,variant,müqayisə,ms,CI 2.5%,CI 97.5%
-kitab,A (Table 6),QÜERTY-Az,170.468,170.442,170.494
-kitab,A (Table 6),PÜŞUD,161.667,161.639,161.694
-kitab,A (Table 6),QÜERTY+6,153.82,153.797,153.845
-kitab,A (Table 6),Optimal,147.169,147.147,147.19
-kitab,A (Table 6),QÜERTY+6 − PÜŞUD,-7.846,-7.882,-7.813
-kitab,A (Table 6),QÜERTY+6 − QÜERTY-Az,-16.647,-16.678,-16.616
-kitab,A (Table 6),PÜŞUD − QÜERTY-Az,-8.801,-8.838,-8.762
-kitab,A (Table 6),Optimal − QÜERTY+6,-6.651,-6.679,-6.625
-kitab,B (Table 3 → tənlik 2),QÜERTY-Az,170.672,170.645,170.699
-kitab,B (Table 3 → tənlik 2),PÜŞUD,161.841,161.813,161.868
-kitab,B (Table 3 → tənlik 2),QÜERTY+6,153.913,153.89,153.938
-kitab,B (Table 3 → tənlik 2),Optimal,147.271,147.249,147.292
-kitab,B (Table 3 → tənlik 2),QÜERTY+6 − PÜŞUD,-7.928,-7.963,-7.894
-kitab,B (Table 3 → tənlik 2),QÜERTY+6 − QÜERTY-Az,-16.759,-16.789,-16.727
-kitab,B (Table 3 → tənlik 2),PÜŞUD − QÜERTY-Az,-8.831,-8.868,-8.792
-kitab,B (Table 3 → tənlik 2),Optimal − QÜERTY+6,-6.643,-6.671,-6.616
-şərh,A (Table 6),QÜERTY-Az,169.992,169.949,170.038
-şərh,A (Table 6),PÜŞUD,162.472,162.428,162.517
-şərh,A (Table 6),QÜERTY+6,155.403,155.365,155.441
-şərh,A (Table 6),Optimal,148.374,148.338,148.414
-şərh,A (Table 6),QÜERTY+6 − PÜŞUD,-7.069,-7.123,-7.014
-şərh,A (Table 6),QÜERTY+6 − QÜERTY-Az,-14.589,-14.642,-14.537
-şərh,A (Table 6),PÜŞUD − QÜERTY-Az,-7.52,-7.583,-7.456
-şərh,A (Table 6),Optimal − QÜERTY+6,-7.029,-7.07,-6.986
-şərh,B (Table 3 → tənlik 2),QÜERTY-Az,170.173,170.13,170.219
+kitab,A (Table 6),QÜERTY-Az,170.442,170.413,170.469
+kitab,A (Table 6),PÜŞUD,161.561,161.533,161.588
+kitab,A (Table 6),QÜERTY+6,153.815,153.79,153.843
+kitab,A (Table 6),Optimal,146.8,146.776,146.823
+kitab,A (Table 6),QÜERTY+6 − PÜŞUD,-7.746,-7.78,-7.709
+kitab,A (Table 6),QÜERTY+6 − QÜERTY-Az,-16.627,-16.656,-16.595
+kitab,A (Table 6),PÜŞUD − QÜERTY-Az,-8.881,-8.92,-8.841
+kitab,A (Table 6),Optimal − QÜERTY+6,-7.016,-7.043,-6.989
+kitab,B (Table 3 → tənlik 2),QÜERTY-Az,170.644,170.616,170.672
+kitab,B (Table 3 → tənlik 2),PÜŞUD,161.73,161.702,161.758
+kitab,B (Table 3 → tənlik 2),QÜERTY+6,153.907,153.882,153.935
+kitab,B (Table 3 → tənlik 2),Optimal,146.911,146.887,146.934
+kitab,B (Table 3 → tənlik 2),QÜERTY+6 − PÜŞUD,-7.823,-7.858,-7.787
+kitab,B (Table 3 → tənlik 2),QÜERTY+6 − QÜERTY-Az,-16.738,-16.768,-16.706
+kitab,B (Table 3 → tənlik 2),PÜŞUD − QÜERTY-Az,-8.914,-8.954,-8.875
+kitab,B (Table 3 → tənlik 2),Optimal − QÜERTY+6,-6.996,-7.024,-6.969
+şərh,A (Table 6),QÜERTY-Az,169.991,169.948,170.036
+şərh,A (Table 6),PÜŞUD,162.471,162.428,162.517
+şərh,A (Table 6),QÜERTY+6,155.402,155.364,155.442
+şərh,A (Table 6),Optimal,147.989,147.951,148.025
+şərh,A (Table 6),QÜERTY+6 − PÜŞUD,-7.069,-7.125,-7.015
+şərh,A (Table 6),QÜERTY+6 − QÜERTY-Az,-14.589,-14.64,-14.54
+şərh,A (Table 6),PÜŞUD − QÜERTY-Az,-7.52,-7.584,-7.458
+şərh,A (Table 6),Optimal − QÜERTY+6,-7.413,-7.455,-7.374
+şərh,B (Table 3 → tənlik 2),QÜERTY-Az,170.173,170.129,170.217
 şərh,B (Table 3 → tənlik 2),PÜŞUD,162.635,162.591,162.681
-şərh,B (Table 3 → tənlik 2),QÜERTY+6,155.475,155.438,155.513
-şərh,B (Table 3 → tənlik 2),Optimal,148.467,148.43,148.507
-şərh,B (Table 3 → tənlik 2),QÜERTY+6 − PÜŞUD,-7.161,-7.215,-7.105
-şərh,B (Table 3 → tənlik 2),QÜERTY+6 − QÜERTY-Az,-14.699,-14.752,-14.646
-şərh,B (Table 3 → tənlik 2),PÜŞUD − QÜERTY-Az,-7.538,-7.601,-7.472
-şərh,B (Table 3 → tənlik 2),Optimal − QÜERTY+6,-7.008,-7.049,-6.965
-vikipediya,A (Table 6),QÜERTY-Az,169.644,169.567,169.724
-vikipediya,A (Table 6),PÜŞUD,162.085,162.009,162.167
-vikipediya,A (Table 6),QÜERTY+6,154.006,153.925,154.09
-vikipediya,A (Table 6),Optimal,147.98,147.886,148.075
-vikipediya,A (Table 6),QÜERTY+6 − PÜŞUD,-8.079,-8.162,-7.995
-vikipediya,A (Table 6),QÜERTY+6 − QÜERTY-Az,-15.637,-15.733,-15.534
-vikipediya,A (Table 6),PÜŞUD − QÜERTY-Az,-7.558,-7.679,-7.44
-vikipediya,A (Table 6),Optimal − QÜERTY+6,-6.027,-6.099,-5.953
-vikipediya,B (Table 3 → tənlik 2),QÜERTY-Az,169.831,169.754,169.911
-vikipediya,B (Table 3 → tənlik 2),PÜŞUD,162.247,162.171,162.328
-vikipediya,B (Table 3 → tənlik 2),QÜERTY+6,154.127,154.045,154.212
-vikipediya,B (Table 3 → tənlik 2),Optimal,148.095,148.0,148.191
-vikipediya,B (Table 3 → tənlik 2),QÜERTY+6 − PÜŞUD,-8.121,-8.203,-8.038
-vikipediya,B (Table 3 → tənlik 2),QÜERTY+6 − QÜERTY-Az,-15.704,-15.8,-15.601
-vikipediya,B (Table 3 → tənlik 2),PÜŞUD − QÜERTY-Az,-7.584,-7.706,-7.464
-vikipediya,B (Table 3 → tənlik 2),Optimal − QÜERTY+6,-6.032,-6.105,-5.957
+şərh,B (Table 3 → tənlik 2),QÜERTY+6,155.474,155.436,155.514
+şərh,B (Table 3 → tənlik 2),Optimal,148.08,148.042,148.116
+şərh,B (Table 3 → tənlik 2),QÜERTY+6 − PÜŞUD,-7.161,-7.216,-7.107
+şərh,B (Table 3 → tənlik 2),QÜERTY+6 − QÜERTY-Az,-14.698,-14.749,-14.649
+şərh,B (Table 3 → tənlik 2),PÜŞUD − QÜERTY-Az,-7.538,-7.603,-7.476
+şərh,B (Table 3 → tənlik 2),Optimal − QÜERTY+6,-7.394,-7.436,-7.355
+vikipediya,A (Table 6),QÜERTY-Az,169.643,169.567,169.724
+vikipediya,A (Table 6),PÜŞUD,162.081,162.001,162.158
+vikipediya,A (Table 6),QÜERTY+6,154.005,153.922,154.087
+vikipediya,A (Table 6),Optimal,147.601,147.509,147.69
+vikipediya,A (Table 6),QÜERTY+6 − PÜŞUD,-8.076,-8.156,-7.989
+vikipediya,A (Table 6),QÜERTY+6 − QÜERTY-Az,-15.637,-15.731,-15.539
+vikipediya,A (Table 6),PÜŞUD − QÜERTY-Az,-7.562,-7.682,-7.445
+vikipediya,A (Table 6),Optimal − QÜERTY+6,-6.404,-6.477,-6.333
+vikipediya,B (Table 3 → tənlik 2),QÜERTY-Az,169.83,169.754,169.911
+vikipediya,B (Table 3 → tənlik 2),PÜŞUD,162.243,162.163,162.321
+vikipediya,B (Table 3 → tənlik 2),QÜERTY+6,154.126,154.041,154.208
+vikipediya,B (Table 3 → tənlik 2),Optimal,147.725,147.632,147.814
+vikipediya,B (Table 3 → tənlik 2),QÜERTY+6 − PÜŞUD,-8.117,-8.198,-8.031
+vikipediya,B (Table 3 → tənlik 2),QÜERTY+6 − QÜERTY-Az,-15.704,-15.798,-15.604
+vikipediya,B (Table 3 → tənlik 2),PÜŞUD − QÜERTY-Az,-7.587,-7.707,-7.471
+vikipediya,B (Table 3 → tənlik 2),Optimal − QÜERTY+6,-6.401,-6.474,-6.328

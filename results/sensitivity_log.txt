@@ -1,8 +1,8 @@
 kitab: QÜERTY+6 < PÜŞUD 27/27 (9-luq alt çoxluq: 9/9);  PÜŞUD < QÜERTY-Az 27/27;  tam sıralama 27/27
-   PÜŞUD − QÜERTY+6 xərc fərqi: min 0.065, max 0.652
+   PÜŞUD − QÜERTY+6 xərc fərqi: min 0.065, max 0.648
 şərh: QÜERTY+6 < PÜŞUD 27/27 (9-luq alt çoxluq: 9/9);  PÜŞUD < QÜERTY-Az 27/27;  tam sıralama 27/27
    PÜŞUD − QÜERTY+6 xərc fərqi: min 0.065, max 0.666
 vikipediya: QÜERTY+6 < PÜŞUD 27/27 (9-luq alt çoxluq: 9/9);  PÜŞUD < QÜERTY-Az 27/27;  tam sıralama 27/27
-   PÜŞUD − QÜERTY+6 xərc fərqi: min 0.050, max 0.578
+   PÜŞUD − QÜERTY+6 xərc fərqi: min 0.050, max 0.577
 
 Yazıldı: C:\Users\Nihat\Desktop\Articles\QWERTY\results\sensitivity.csv

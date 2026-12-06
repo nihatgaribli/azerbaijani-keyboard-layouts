@@ -1,77 +1,77 @@
 SA (ölçülmüş xərc, kitab): 8 seed × 1,000,000 iterasiya, T0 = 0.5 ms
-  seed 0 (QÜERTY başlanğıc): 142.804 ms
-  seed 1 (QÜERTY başlanğıc): 142.804 ms
-  seed 2 (QÜERTY başlanğıc): 142.804 ms
-  seed 3 (QÜERTY başlanğıc): 142.804 ms
-  seed 4 (təsadüfi başlanğıc): 143.109 ms
-  seed 5 (təsadüfi başlanğıc): 142.804 ms
-  seed 6 (təsadüfi başlanğıc): 142.804 ms
-  seed 7 (təsadüfi başlanğıc): 142.874 ms
-  ən yaxşı nəticəyə çatan seed-lər: 6/8
-  ən yaxşı: seed 0, 142.804 ms; seed-lər arası yayılma 0.305 ms; fərqli düzülüş sayı 3/8
+  seed 0 (QÜERTY başlanğıc): 142.773 ms
+  seed 1 (QÜERTY başlanğıc): 142.841 ms
+  seed 2 (QÜERTY başlanğıc): 144.157 ms
+  seed 3 (QÜERTY başlanğıc): 142.773 ms
+  seed 4 (təsadüfi başlanğıc): 142.773 ms
+  seed 5 (təsadüfi başlanğıc): 143.023 ms
+  seed 6 (təsadüfi başlanğıc): 143.023 ms
+  seed 7 (təsadüfi başlanğıc): 144.168 ms
+  ən yaxşı nəticəyə çatan seed-lər: 3/8
+  ən yaxşı: seed 0, 142.773 ms; seed-lər arası yayılma 1.396 ms; fərqli düzülüş sayı 5/8
 
 ILS yoxlaması: 16 təsadüfi başlanğıc × 3000 iterasiya
-  ILS seed  0: 142.80411 ms
-  ILS seed  1: 142.80411 ms
-  ILS seed  2: 142.80411 ms
-  ILS seed  3: 142.80411 ms
-  ILS seed  4: 142.80411 ms
-  ILS seed  5: 142.80411 ms
-  ILS seed  6: 142.80411 ms
-  ILS seed  7: 142.80411 ms
-  ILS seed  8: 142.80411 ms
-  ILS seed  9: 142.80411 ms
-  ILS seed 10: 142.80411 ms
-  ILS seed 11: 142.80411 ms
-  ILS seed 12: 142.80411 ms
-  ILS seed 13: 142.80411 ms
-  ILS seed 14: 142.80411 ms
-  ILS seed 15: 142.80411 ms
-  ILS ən yaxşı: 142.80411 ms; SA ən yaxşı: 142.80411 ms; ən yaxşıya çatan ILS seed-ləri: 16/16; ILS və SA eyni düzülüş: True
+  ILS seed  0: 142.77257 ms
+  ILS seed  1: 142.77257 ms
+  ILS seed  2: 142.77257 ms
+  ILS seed  3: 142.77257 ms
+  ILS seed  4: 142.77257 ms
+  ILS seed  5: 142.77257 ms
+  ILS seed  6: 142.77257 ms
+  ILS seed  7: 142.77257 ms
+  ILS seed  8: 142.77257 ms
+  ILS seed  9: 142.77257 ms
+  ILS seed 10: 142.77257 ms
+  ILS seed 11: 142.77257 ms
+  ILS seed 12: 142.77257 ms
+  ILS seed 13: 142.77257 ms
+  ILS seed 14: 142.77257 ms
+  ILS seed 15: 142.77257 ms
+  ILS ən yaxşı: 142.77257 ms; SA ən yaxşı: 142.77257 ms; ən yaxşıya çatan ILS seed-ləri: 16/16; ILS və SA eyni düzülüş: True
 
 Optimal (ölçülmüş xərc):
-j x ü u o c s t q h v f
+j x ü u o c s t z h v f
  e ə i a k b l r n y ç
-  p ğ ö ı g d m z ş
+  p ğ ö ı g d m ş q
 
 Acgöz dəyişmələr (ölçülmüş xərc, kitab):
-  a ↔ l   → 162.802 ms
-  k ↔ ə   → 158.268 ms
-  f ↔ r   → 155.856 ms
-  ü ↔ ş   → 153.680 ms
+  a ↔ l   → 162.822 ms
+  k ↔ ə   → 158.286 ms
+  f ↔ r   → 155.896 ms
+  ü ↔ ş   → 153.672 ms
   j ↔ k   → 151.471 ms
-  e ↔ ğ   → 150.268 ms
-  u ↔ ç   → 149.172 ms
-  k ↔ l   → 148.455 ms
-  d ↔ n   → 147.997 ms
-  e ↔ ö   → 147.636 ms
-  m ↔ s   → 147.267 ms
-  f ↔ z   → 146.893 ms
+  e ↔ ğ   → 150.256 ms
+  u ↔ ç   → 149.110 ms
+  k ↔ l   → 148.379 ms
+  d ↔ n   → 147.930 ms
+  e ↔ ö   → 147.570 ms
+  m ↔ s   → 147.183 ms
+  f ↔ z   → 146.845 ms
   ilk 6 dəyişmə: a↔l, k↔ə, f↔r, ü↔ş, j↔k, e↔ğ
   bizim 6 dəyişmə ilə ortaq: 0/6
 
 == kitab: ölçülmüş xərc (ms)
-  QÜERTY-Az                      170.47   bağlanmış fərq    0.0%   SFB  7.76  orta sıra 43.72  model xərci 2.292
-  PÜŞUD                          161.67   bağlanmış fərq   31.8%   SFB 14.48  orta sıra 59.59  model xərci 1.804
-  QÜERTY+6                       153.82   bağlanmış fərq   60.2%   SFB  4.17  orta sıra 58.76  model xərci 1.446
-  Optimal                        147.17   bağlanmış fərq   84.2%   SFB  1.17  orta sıra 68.04  model xərci 1.157
-  Optimal (ölçülmüş)             142.80   bağlanmış fərq  100.0%   SFB  2.93  orta sıra 60.73  model xərci 1.295
-  QÜERTY+6 (ölçülmüş acgöz)      150.27   bağlanmış fərq   73.0%   SFB  3.56  orta sıra 50.03  model xərci 1.779
+  QÜERTY-Az                      170.44   bağlanmış fərq    0.0%   SFB  7.68  orta sıra 43.80  model xərci 2.293
+  PÜŞUD                          161.56   bağlanmış fərq   32.1%   SFB 14.42  orta sıra 59.68  model xərci 1.801
+  QÜERTY+6                       153.82   bağlanmış fərq   60.1%   SFB  4.17  orta sıra 58.88  model xərci 1.445
+  Optimal                        146.80   bağlanmış fərq   85.4%   SFB  1.11  orta sıra 68.02  model xərci 1.155
+  Optimal (ölçülmüş)             142.77   bağlanmış fərq  100.0%   SFB  2.90  orta sıra 60.72  model xərci 1.296
+  QÜERTY+6 (ölçülmüş acgöz)      150.26   bağlanmış fərq   73.0%   SFB  3.50  orta sıra 50.07  model xərci 1.779
 
 == şərh: ölçülmüş xərc (ms)
   QÜERTY-Az                      169.99   bağlanmış fərq    0.0%   SFB  8.24  orta sıra 40.85  model xərci 2.290
   PÜŞUD                          162.47   bağlanmış fərq   28.8%   SFB 14.52  orta sıra 55.21  model xərci 1.914
   QÜERTY+6                       155.40   bağlanmış fərq   55.9%   SFB  4.31  orta sıra 54.32  model xərci 1.548
-  Optimal                        148.37   bağlanmış fərq   82.8%   SFB  1.30  orta sıra 64.36  model xərci 1.233
-  Optimal (ölçülmüş)             143.89   bağlanmış fərq  100.0%   SFB  3.77  orta sıra 60.23  model xərci 1.370
-  QÜERTY+6 (ölçülmüş acgöz)      152.68   bağlanmış fərq   66.3%   SFB  3.82  orta sıra 47.45  model xərci 1.887
+  Optimal                        147.99   bağlanmış fərq   84.3%   SFB  1.25  orta sıra 64.36  model xərci 1.243
+  Optimal (ölçülmüş)             143.88   bağlanmış fərq  100.0%   SFB  3.76  orta sıra 60.23  model xərci 1.371
+  QÜERTY+6 (ölçülmüş acgöz)      152.67   bağlanmış fərq   66.3%   SFB  3.82  orta sıra 47.45  model xərci 1.887
 
 == vikipediya: ölçülmüş xərc (ms)
-  QÜERTY-Az                      169.64   bağlanmış fərq    0.0%   SFB  7.73  orta sıra 43.29  model xərci 2.272
-  PÜŞUD                          162.09   bağlanmış fərq   29.1%   SFB 14.13  orta sıra 60.07  model xərci 1.779
-  QÜERTY+6                       154.01   bağlanmış fərq   60.2%   SFB  4.69  orta sıra 58.86  model xərci 1.465
-  Optimal                        147.98   bağlanmış fərq   83.4%   SFB  1.38  orta sıra 67.54  model xərci 1.166
-  Optimal (ölçülmüş)             143.66   bağlanmış fərq  100.0%   SFB  3.71  orta sıra 61.34  model xərci 1.316
-  QÜERTY+6 (ölçülmüş acgöz)      150.87   bağlanmış fərq   72.3%   SFB  3.94  orta sıra 49.57  model xərci 1.805
+  QÜERTY-Az                      169.64   bağlanmış fərq    0.0%   SFB  7.72  orta sıra 43.29  model xərci 2.272
+  PÜŞUD                          162.08   bağlanmış fərq   29.1%   SFB 14.12  orta sıra 60.07  model xərci 1.779
+  QÜERTY+6                       154.01   bağlanmış fərq   60.2%   SFB  4.68  orta sıra 58.85  model xərci 1.465
+  Optimal                        147.60   bağlanmış fərq   84.9%   SFB  1.32  orta sıra 67.54  model xərci 1.169
+  Optimal (ölçülmüş)             143.67   bağlanmış fərq  100.0%   SFB  3.74  orta sıra 61.35  model xərci 1.317
+  QÜERTY+6 (ölçülmüş acgöz)      150.88   bağlanmış fərq   72.2%   SFB  3.94  orta sıra 49.57  model xərci 1.804
 
 Yazıldı: results/sa_measured.csv, results/sa_measured_layouts.txt

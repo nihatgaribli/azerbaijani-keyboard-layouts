@@ -1,13 +1,13 @@
 ﻿korpus,düzülüş,yerini dəyişən hərf,hərflər,basmaların %-i
 kitab,QÜERTY-Az,0,,0.0
-kitab,PÜŞUD,30,abcdefghijklmnpqrstuvxyzçöğışə,95.87
-kitab,QÜERTY+6,12,aefhijkmnyüə,52.1
-kitab,Optimal,30,abcdfghijkmnopqrstuvxyzçöüğışə,91.48
+kitab,PÜŞUD,30,abcdefghijklmnpqrstuvxyzçöğışə,95.88
+kitab,QÜERTY+6,12,aefhijkmnyüə,52.16
+kitab,Optimal,31,abcdefghijkmnopqrstuvxyzçöüğışə,93.82
 şərh,QÜERTY-Az,0,,0.0
 şərh,PÜŞUD,30,abcdefghijklmnpqrstuvxyzçöğışə,95.7
 şərh,QÜERTY+6,12,aefhijkmnyüə,51.34
-şərh,Optimal,30,abcdfghijkmnopqrstuvxyzçöüğışə,89.39
+şərh,Optimal,31,abcdefghijkmnopqrstuvxyzçöüğışə,93.85
 vikipediya,QÜERTY-Az,0,,0.0
 vikipediya,PÜŞUD,30,abcdefghijklmnpqrstuvxyzçöğışə,95.95
 vikipediya,QÜERTY+6,12,aefhijkmnyüə,52.15
-vikipediya,Optimal,30,abcdfghijkmnopqrstuvxyzçöüğışə,90.91
+vikipediya,Optimal,31,abcdefghijkmnopqrstuvxyzçöüğışə,93.52

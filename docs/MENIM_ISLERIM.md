@@ -155,19 +155,24 @@ Hədəf: aralıq analiz üçün 25, lazım olsa 40 etibarlı iştirakçı (sessi
 
 ## Mərhələ 4. Nəşr
 
-### 13. Hədəfi seçin
+### 13. Hədəf: International Journal of Industrial Ergonomics (ödənişsiz, 06.12.2026)
 
-- **Ən uyğun namizədlər** (dördüncü rəy, 06.11.2026): *International Journal of Industrial Ergonomics* (İşeri və Ekşioğlu orada çıxıb) və *International Journal of Human–Computer Interaction*. Jurnalı tez seçmək yaxşıdır: struktur, uzunluq, istinad üslubu və supplementary bölmələri ondan asılıdır.
+PLOS ONE-da nəşr haqqı (APC) var, siz isə ödənişsiz jurnal istədiniz. Ona görə hədəf IJIE-dir (Elsevier). Abunə yolu ilə nəşr ödənişsizdir; open access seçməyin, yoxsa APC tələb olunur. Cost B-nin mənbəyi (İşeri & Ekşioğlu 2015) də bu jurnaldadır. Ehtiyat variantlar, hamısı ödənişsiz: IJHCI, Behaviour & Information Technology, IJAIT, Hittite Journal of Science and Engineering (diamond OA). Jurnal versiyası hazırdır: `paper/ijie/` (`python paper/ijie/build_ijie.py` draft.md-dən yenidən yığır). Göndərişdən əvvəl sizə qalanlar:
 
-- **İndi, yalnız simulyasiya ilə:** IEEE AICT (Bakı). Çağırışı və son tarixi konfransın saytında yoxlayın, adətən 5–6 səhifə tələb olunur. LaTeX versiyası hazırdır: `paper/overleaf_ieee.zip` faylını Overleaf-də **New Project → Upload Project** ilə açın.
-- **Test nəticələri ilə:** PLOS ONE və ya IJAIT. Bu halda Claude məqaləni jurnalın formatına keçirəcək.
+1. **Ödənişsiz yolu təsdiqləyin.** Brauzerdə jurnalın "Open access options" və "Guide for authors" səhifələrini açın: abunə yolunun ödənişsiz olduğunu və "Your Paper Your Way" (sərbəst format) qaydasını yoxlayın. Bu səhifələr avtomatik açılmadı.
+2. **Repozitoriyanı açın.** GitHub-da public edin, Zenodo ilə DOI alın. URL və DOI-ni Claude-a deyin, draft-a yazacaq.
+3. **Bəyanatları yoxlayın.** Draft-dakı "Declarations" (maraq toqquşması, maliyyə, data, generativ süni intellekt) və "Use of AI tools" bölmələrindəki TODO-ları təsdiqləyin.
+4. **Cover letter.** `paper/ijie/cover_letter.md`: tarixi yazın, oxuyun, PDF-ə çevirin.
+5. **Aykac-a yazın** (15-ci addım).
+6. **Göndərin.** Elsevier Editorial Manager: `manuscript.pdf`, `highlights.txt`, cover letter; ORCID. Ətraflısı: `paper/ijie/submission_notes.md`.
+7. **İstəyə görə:** preprint-i arXiv-ə qoyun (pulsuzdur, görünürlüyü artırır). Elsevier buna icazə verir, amma jurnalın paylaşma qaydasını yoxlayın.
 
 ### 14. Süni intellekt istifadəsini açıqlayın
 
-Əksər jurnal və konfranslar analizdə və mətnin yazılmasında süni intellekt alətlərinin istifadəsinin açıqlanmasını tələb edir. Hədəf jurnalın qaydasını oxuyun. Claude qısa açıqlama mətni hazırlaya bilər.
+Elsevier generativ süni intellekt istifadəsinin ayrıca bəyanatını istəyir. Mətn draft-dadır: "Declarations" və "Use of AI tools" bölmələri; 13-cü addımın 3-cü bəndinə baxın.
 
 ### 15. Son yoxlama
 
 - **Göndərməzdən əvvəl mütləq: Aykac-a yazın.** Şərh korpusunun müəllifi Yusuf Evren Aykac-dır (github.com/evrenaykac/SentimentLabeledComments). README-sində istinad üçün e-poçtla müraciət etməyi xahiş edir (`evrenaykac@gmail.com`). Ondan hansı istinadı istədiyini (məqalə, tezis və ya repozitoriya) soruşun. Claude e-poçtun mətnini hazırlayacaq və istinadı uyğun dəyişəcək.
-- Göndərməzdən əvvəl `python -X utf8 run_all.py` əmrini işə salın (~2 saat 36 dəq, əsasən `power_sim.py`). Son addım (`tests/check_paper_numbers.py`) məqalədəki rəqəmləri `results/` qovluğundakı fayllarla avtomatik tutuşdurur. Hamısı "OK" olmalıdır.
+- Göndərməzdən əvvəl `python -X utf8 run_all.py` əmrini işə salın (~5 saat, əsasən `power_sim.py` və `study_design_checks.py`). Son addım (`tests/check_paper_numbers.py`) məqalədəki rəqəmləri `results/` qovluğundakı fayllarla avtomatik tutuşdurur. Hamısı "OK" olmalıdır.
 - Mətni əl ilə dəyişmisinizsə və yeni rəqəm əlavə etmisinizsə, Claude-dan həmin rəqəmi yoxlayıcıya da əlavə etməsini istəyin.

@@ -1,76 +1,79 @@
 QAP forması kbd_eval.score() ilə eynidir (4 düzülüş)  OK
 
-Optimal v1: 1.18198;  2-opt-dan sonra: 1.15896  (YAXŞILAŞDI)
+Optimal v1: 1.18117;  2-opt-dan sonra: 1.15872  (YAXŞILAŞDI)
 
 SA (model xərci, kitab): 16 seed × 5,000,000 iterasiya, T0 = 0.02, paralel
-  seed  0 (QÜERTY başlanğıc): 1.15786
-  seed  1 (QÜERTY başlanğıc): 1.15725
-  seed  2 (QÜERTY başlanğıc): 1.15725
-  seed  3 (QÜERTY başlanğıc): 1.15725
-  seed  4 (QÜERTY başlanğıc): 1.16024
-  seed  5 (QÜERTY başlanğıc): 1.15725
-  seed  6 (QÜERTY başlanğıc): 1.16024
-  seed  7 (QÜERTY başlanğıc): 1.16413
-  seed  8 (təsadüfi başlanğıc): 1.16514
-  seed  9 (təsadüfi başlanğıc): 1.16055
-  seed 10 (təsadüfi başlanğıc): 1.16514
-  seed 11 (təsadüfi başlanğıc): 1.16024
-  seed 12 (təsadüfi başlanğıc): 1.16024
-  seed 13 (təsadüfi başlanğıc): 1.16024
-  seed 14 (təsadüfi başlanğıc): 1.16024
-  seed 15 (təsadüfi başlanğıc): 1.16024
-  ən yaxşı nəticəyə çatan seed-lər: 4/16; yayılma 0.00788; fərqli düzülüş sayı 6/16
+  seed  0 (QÜERTY başlanğıc): 1.15908
+  seed  1 (QÜERTY başlanğıc): 1.16407
+  seed  2 (QÜERTY başlanğıc): 1.16223
+  seed  3 (QÜERTY başlanğıc): 1.16207
+  seed  4 (QÜERTY başlanğıc): 1.16407
+  seed  5 (QÜERTY başlanğıc): 1.15511
+  seed  6 (QÜERTY başlanğıc): 1.15908
+  seed  7 (QÜERTY başlanğıc): 1.15511
+  seed  8 (təsadüfi başlanğıc): 1.15908
+  seed  9 (təsadüfi başlanğıc): 1.16421
+  seed 10 (təsadüfi başlanğıc): 1.15908
+  seed 11 (təsadüfi başlanğıc): 1.16421
+  seed 12 (təsadüfi başlanğıc): 1.16407
+  seed 13 (təsadüfi başlanğıc): 1.16407
+  seed 14 (təsadüfi başlanğıc): 1.16407
+  seed 15 (təsadüfi başlanğıc): 1.16407
+  ən yaxşı nəticəyə çatan seed-lər: 2/16; yayılma 0.00910; fərqli düzülüş sayı 6/16
 
 ILS yoxlaması: 16 təsadüfi başlanğıc × 3000 iterasiya
-  ILS seed  0: 1.15725
-  ILS seed  1: 1.15725
-  ILS seed  2: 1.15725
-  ILS seed  3: 1.15725
-  ILS seed  4: 1.15725
-  ILS seed  5: 1.16368
-  ILS seed  6: 1.15725
-  ILS seed  7: 1.15725
-  ILS seed  8: 1.15725
-  ILS seed  9: 1.16368
-  ILS seed 10: 1.15725
-  ILS seed 11: 1.15725
-  ILS seed 12: 1.15725
-  ILS seed 13: 1.15725
-  ILS seed 14: 1.15725
-  ILS seed 15: 1.15725
-  ILS ən yaxşı: 1.15725; SA ən yaxşı: 1.15725; ən yaxşıya çatan ILS seed-ləri: 14/16; ILS və SA eyni düzülüş: True
-analysis.OPTIMAL (v2) = tapılmış ən yaxşı düzülüş  OK
+  ILS seed  0: 1.15511
+  ILS seed  1: 1.15511
+  ILS seed  2: 1.15511
+  ILS seed  3: 1.15511
+  ILS seed  4: 1.15511
+  ILS seed  5: 1.16207
+  ILS seed  6: 1.16207
+  ILS seed  7: 1.15511
+  ILS seed  8: 1.15511
+  ILS seed  9: 1.15511
+  ILS seed 10: 1.15511
+  ILS seed 11: 1.15511
+  ILS seed 12: 1.15511
+  ILS seed 13: 1.15511
+  ILS seed 14: 1.15511
+  ILS seed 15: 1.15511
+  ILS ən yaxşı: 1.15511; SA ən yaxşı: 1.15511; ən yaxşıya çatan ILS seed-ləri: 14/16; ILS və SA eyni düzülüş: True
+analysis.OPTIMAL (v3) = tapılmış ən yaxşı düzülüş  OK
 
-Ən yaxşı (seed 1) = 1.15725; Optimal v1 = 1.18198; fərq -0.02472;  eyni düzülüşdür: False
+Ən yaxşı (seed 5) = 1.15511; Optimal v1 = 1.18117; fərq -0.02606;  eyni düzülüşdür: False
 Yeni:
-g v e ü ö x k s y c ç f
- t i ə a ı m n r l d z
+g v ü e ö x k s y c ç f
+ t i a ə ı m n r l d z
   p ğ o u j q b ş h
 Optimal v1:
 f g ü o ö ç z s ş v x p
  t i a ə e m n r l d k
   c ğ u ı j q b y h
-Yeri dəyişən hərflər (18): a c e f g k o p u v x y z ç ü ı ş ə
+Yeri dəyişən hərflər (15): c e f g k o p u v x y z ç ı ş
 
 == kitab
-  QÜERTY-Az                xərc 2.2918  SFB  7.76  orta sıra 43.72  çeçələ 28.93
-  PÜŞUD                    xərc 1.8043  SFB 14.48  orta sıra 59.59  çeçələ  5.75
-  QÜERTY+6                 xərc 1.4461  SFB  4.17  orta sıra 58.76  çeçələ 11.25
-  Optimal v1 (köhnə)       xərc 1.1820  SFB  1.38  orta sıra 67.29  çeçələ 15.19
-  Optimal (model, SA v2)   xərc 1.1573  SFB  1.17  orta sıra 68.04  çeçələ 14.01
+  QÜERTY-Az                xərc 2.2930  SFB  7.68  orta sıra 43.80  çeçələ 29.14
+  PÜŞUD                    xərc 1.8009  SFB 14.42  orta sıra 59.68  çeçələ  5.81
+  QÜERTY+6                 xərc 1.4446  SFB  4.17  orta sıra 58.88  çeçələ 11.37
+  Optimal v1 (köhnə)       xərc 1.1812  SFB  1.37  orta sıra 67.17  çeçələ 15.06
+  Optimal v2 (təkrarlı korpusda) xərc 1.1559  SFB  1.18  orta sıra 68.02  çeçələ 13.92
+  Optimal (model, SA v3)   xərc 1.1551  SFB  1.11  orta sıra 68.02  çeçələ 13.92
 
 == şərh
   QÜERTY-Az                xərc 2.2900  SFB  8.24  orta sıra 40.85  çeçələ 25.94
   PÜŞUD                    xərc 1.9138  SFB 14.52  orta sıra 55.21  çeçələ  6.98
   QÜERTY+6                 xərc 1.5479  SFB  4.31  orta sıra 54.32  çeçələ 10.34
   Optimal v1 (köhnə)       xərc 1.2372  SFB  1.42  orta sıra 66.32  çeçələ 15.22
-  Optimal (model, SA v2)   xərc 1.2332  SFB  1.30  orta sıra 64.36  çeçələ 14.64
+  Optimal v2 (təkrarlı korpusda) xərc 1.2332  SFB  1.30  orta sıra 64.36  çeçələ 14.64
+  Optimal (model, SA v3)   xərc 1.2430  SFB  1.25  orta sıra 64.36  çeçələ 14.64
 
 == vikipediya
-  QÜERTY-Az                xərc 2.2716  SFB  7.73  orta sıra 43.29  çeçələ 27.56
-  PÜŞUD                    xərc 1.7793  SFB 14.13  orta sıra 60.07  çeçələ  5.59
-  QÜERTY+6                 xərc 1.4653  SFB  4.69  orta sıra 58.86  çeçələ 10.61
-  Optimal v1 (köhnə)       xərc 1.1921  SFB  1.42  orta sıra 67.66  çeçələ 15.88
-  Optimal (model, SA v2)   xərc 1.1661  SFB  1.38  orta sıra 67.54  çeçələ 13.73
+  QÜERTY-Az                xərc 2.2716  SFB  7.72  orta sıra 43.29  çeçələ 27.56
+  PÜŞUD                    xərc 1.7791  SFB 14.12  orta sıra 60.07  çeçələ  5.59
+  QÜERTY+6                 xərc 1.4654  SFB  4.68  orta sıra 58.85  çeçələ 10.61
+  Optimal v1 (köhnə)       xərc 1.1922  SFB  1.42  orta sıra 67.66  çeçələ 15.88
+  Optimal v2 (təkrarlı korpusda) xərc 1.1662  SFB  1.38  orta sıra 67.54  çeçələ 13.73
+  Optimal (model, SA v3)   xərc 1.1690  SFB  1.32  orta sıra 67.54  çeçələ 13.73
 
 Yazıldı: results/sa_model.csv, results/sa_model_layouts.txt

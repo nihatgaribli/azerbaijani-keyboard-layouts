@@ -1,0 +1,15 @@
+{
+  "title": "Azerbaijani keyboard layouts: QWERTY-Az, PÜŞUD and QWERTY+6 (code, results and materials)",
+  "description": "Code, results and materials for a corpus-based simulation study of Azerbaijani keyboard layouts: the common QWERTY-Az layout, the national standard PÜŞUD (AZS 495-2010), and QWERTY+6, a revision of QWERTY-Az with six letter-pair swaps. Includes the analysis pipeline (run_all.py), all result tables and figures, keyboard files for Windows, Linux and macOS, and the materials of a planned user study. The text corpora are rebuilt from pinned public sources by data_prep.py.",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Garibli, Nihat",
+      "affiliation": "Baku State University",
+      "orcid": "0009-0003-4755-6356"
+    }
+  ],
+  "license": "MIT",
+  "keywords": ["keyboard layout", "Azerbaijani", "same-finger bigrams", "digraph cost", "simulation", "typing"],
+  "language": "eng"
+}

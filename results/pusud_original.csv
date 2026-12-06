@@ -1,25 +1,25 @@
 ﻿korpus,variant,düzülüş,SFB %,xərc A,xərc B (ms),lər/lar ilə yığılan hərf %
-kitab,adi,QÜERTY-Az,7.76,2.292,170.5,0.0
-kitab,adi,PÜŞUD,14.48,1.804,161.7,0.0
-kitab,adi,QÜERTY+6,4.17,1.446,153.8,0.0
-kitab,adi,Optimal,1.17,1.157,147.2,0.0
-kitab,lər/lar düyməli,QÜERTY-Az,8.17,2.328,170.5,4.44
-kitab,lər/lar düyməli,PÜŞUD,14.28,1.837,162.1,4.44
-kitab,lər/lar düyməli,QÜERTY+6,4.33,1.467,154.0,4.44
-kitab,lər/lar düyməli,Optimal,1.22,1.195,148.2,4.44
+kitab,adi,QÜERTY-Az,7.68,2.293,170.4,0.0
+kitab,adi,PÜŞUD,14.42,1.801,161.6,0.0
+kitab,adi,QÜERTY+6,4.17,1.445,153.8,0.0
+kitab,adi,Optimal,1.11,1.155,146.8,0.0
+kitab,lər/lar düyməli,QÜERTY-Az,8.08,2.329,170.5,4.4
+kitab,lər/lar düyməli,PÜŞUD,14.2,1.832,162.0,4.4
+kitab,lər/lar düyməli,QÜERTY+6,4.32,1.465,154.0,4.4
+kitab,lər/lar düyməli,Optimal,1.16,1.192,147.8,4.4
 şərh,adi,QÜERTY-Az,8.24,2.29,170.0,0.0
 şərh,adi,PÜŞUD,14.52,1.914,162.5,0.0
 şərh,adi,QÜERTY+6,4.31,1.548,155.4,0.0
-şərh,adi,Optimal,1.3,1.233,148.4,0.0
+şərh,adi,Optimal,1.25,1.243,148.0,0.0
 şərh,lər/lar düyməli,QÜERTY-Az,8.45,2.313,170.2,3.15
 şərh,lər/lar düyməli,PÜŞUD,14.19,1.935,162.6,3.15
 şərh,lər/lar düyməli,QÜERTY+6,4.33,1.563,155.5,3.15
-şərh,lər/lar düyməli,Optimal,1.33,1.261,149.1,3.15
-vikipediya,adi,QÜERTY-Az,7.73,2.272,169.6,0.0
-vikipediya,adi,PÜŞUD,14.13,1.779,162.1,0.0
-vikipediya,adi,QÜERTY+6,4.69,1.465,154.0,0.0
-vikipediya,adi,Optimal,1.38,1.166,148.0,0.0
-vikipediya,lər/lar düyməli,QÜERTY-Az,8.09,2.304,169.6,4.08
-vikipediya,lər/lar düyməli,PÜŞUD,13.93,1.808,162.5,4.08
-vikipediya,lər/lar düyməli,QÜERTY+6,4.86,1.486,154.2,4.08
-vikipediya,lər/lar düyməli,Optimal,1.45,1.201,149.0,4.08
+şərh,lər/lar düyməli,Optimal,1.27,1.271,148.7,3.15
+vikipediya,adi,QÜERTY-Az,7.72,2.272,169.6,0.0
+vikipediya,adi,PÜŞUD,14.12,1.779,162.1,0.0
+vikipediya,adi,QÜERTY+6,4.68,1.465,154.0,0.0
+vikipediya,adi,Optimal,1.32,1.169,147.6,0.0
+vikipediya,lər/lar düyməli,QÜERTY-Az,8.09,2.304,169.6,4.09
+vikipediya,lər/lar düyməli,PÜŞUD,13.92,1.808,162.5,4.09
+vikipediya,lər/lar düyməli,QÜERTY+6,4.86,1.486,154.2,4.09
+vikipediya,lər/lar düyməli,Optimal,1.38,1.204,148.6,4.09

@@ -1,33 +1,33 @@
 
-kitab: 6,044,197 trigram
-  QÜERTY-Az       SFS  8.68  SFS, SFB-siz  8.26  2-roll, içəri 21.07  2-roll, çölə 19.63  alternasiya 25.76  bir əl rollu  3.18  redirect 14.75  2-roll 40.70  SFS-lərin orta hərfi o biri əldə (SFS-in %-i) 52.70  2.3537  2.4157  2.5396
-  PÜŞUD           SFS 12.11  SFS, SFB-siz  9.60  2-roll, içəri 17.93  2-roll, çölə 12.32  alternasiya 28.68  bir əl rollu  3.43  redirect 10.25  2-roll 30.25  SFS-lərin orta hərfi o biri əldə (SFS-in %-i) 56.00  1.8763  1.9484  2.0924
-  QÜERTY+6        SFS 15.24  SFS, SFB-siz 15.07  2-roll, içəri 15.22  2-roll, çölə 16.99  alternasiya 51.30  bir əl rollu  0.93  redirect  5.31  2-roll 32.21  SFS-lərin orta hərfi o biri əldə (SFS-in %-i) 86.33  1.5592  1.6722  1.8983
-  Optimal         SFS 10.48  SFS, SFB-siz 10.46  2-roll, içəri 13.14  2-roll, çölə 17.97  alternasiya 60.87  bir əl rollu  0.08  redirect  2.88  2-roll 31.11  SFS-lərin orta hərfi o biri əldə (SFS-in %-i) 92.18  1.2357  1.3142  1.4712
-  Eyni əl +6      SFS 12.74  SFS, SFB-siz 12.63  2-roll, içəri 23.99  2-roll, çölə 19.78  alternasiya 25.76  bir əl rollu  4.72  redirect 16.46  2-roll 43.77  SFS-lərin orta hərfi o biri əldə (SFS-in %-i) 54.94  1.6217  1.7165  1.9059
-  Ən yaxşı 6 (A)  SFS 15.02  SFS, SFB-siz 14.86  2-roll, içəri 15.79  2-roll, çölə 17.14  alternasiya 51.30  bir əl rollu  0.96  redirect  5.70  2-roll 32.94  SFS-lərin orta hərfi o biri əldə (SFS-in %-i) 86.61  1.5423  1.6538  1.8767
+kitab: 5,565,339 trigram
+  QÜERTY-Az       SFS  8.70  SFS, SFB-siz  8.29  2-roll, içəri 21.05  2-roll, çölə 19.65  alternasiya 25.76  bir əl rollu  3.20  redirect 14.90  2-roll 40.70  SFS-lərin orta hərfi o biri əldə (SFS-in %-i) 52.68  2.3551  2.4173  2.5416
+  PÜŞUD           SFS 12.07  SFS, SFB-siz  9.64  2-roll, içəri 17.81  2-roll, çölə 12.30  alternasiya 28.83  bir əl rollu  3.41  redirect 10.35  2-roll 30.11  SFS-lərin orta hərfi o biri əldə (SFS-in %-i) 56.36  1.8732  1.9455  2.09
+  QÜERTY+6        SFS 15.29  SFS, SFB-siz 15.13  2-roll, içəri 15.15  2-roll, çölə 17.01  alternasiya 51.30  bir əl rollu  0.94  redirect  5.36  2-roll 32.16  SFS-lərin orta hərfi o biri əldə (SFS-in %-i) 86.08  1.558  1.6715  1.8984
+  Optimal         SFS  6.90  SFS, SFB-siz  6.89  2-roll, içəri 12.98  2-roll, çölə 18.01  alternasiya 61.09  bir əl rollu  0.09  redirect  2.91  2-roll 30.99  SFS-lərin orta hərfi o biri əldə (SFS-in %-i) 94.10  1.2068  1.2584  1.3618
+  Eyni əl +6      SFS 12.68  SFS, SFB-siz 12.57  2-roll, içəri 23.96  2-roll, çölə 19.74  alternasiya 25.76  bir əl rollu  4.75  redirect 16.55  2-roll 43.70  SFS-lərin orta hərfi o biri əldə (SFS-in %-i) 54.65  1.6217  1.716  1.9046
+  Ən yaxşı 6 (A)  SFS 15.07  SFS, SFB-siz 14.90  2-roll, içəri 15.72  2-roll, çölə 17.17  alternasiya 51.30  bir əl rollu  0.97  redirect  5.75  2-roll 32.89  SFS-lərin orta hərfi o biri əldə (SFS-in %-i) 86.37  1.5423  1.6541  1.8777
   w=0.25: Optimal < Ən yaxşı 6 (A) < QÜERTY+6 < Eyni əl +6 < PÜŞUD < QÜERTY-Az
   w=0.5: Optimal < Ən yaxşı 6 (A) < QÜERTY+6 < Eyni əl +6 < PÜŞUD < QÜERTY-Az
   w=1.0: Optimal < Ən yaxşı 6 (A) < QÜERTY+6 < Eyni əl +6 < PÜŞUD < QÜERTY-Az
 
-şərh: 2,575,519 trigram
-  QÜERTY-Az       SFS  9.19  SFS, SFB-siz  8.75  2-roll, içəri 20.28  2-roll, çölə 20.55  alternasiya 25.34  bir əl rollu  2.94  redirect 14.06  2-roll 40.83  SFS-lərin orta hərfi o biri əldə (SFS-in %-i) 50.89  2.3556  2.4213  2.5525
+şərh: 2,575,420 trigram
+  QÜERTY-Az       SFS  9.19  SFS, SFB-siz  8.75  2-roll, içəri 20.28  2-roll, çölə 20.55  alternasiya 25.34  bir əl rollu  2.94  redirect 14.06  2-roll 40.83  SFS-lərin orta hərfi o biri əldə (SFS-in %-i) 50.90  2.3556  2.4212  2.5525
   PÜŞUD           SFS 12.93  SFS, SFB-siz 10.15  2-roll, içəri 18.46  2-roll, çölə 12.95  alternasiya 27.55  bir əl rollu  3.38  redirect 10.51  2-roll 31.41  SFS-lərin orta hərfi o biri əldə (SFS-in %-i) 53.31  1.9899  2.0661  2.2184
-  QÜERTY+6        SFS 14.03  SFS, SFB-siz 13.92  2-roll, içəri 14.56  2-roll, çölə 17.26  alternasiya 51.71  bir əl rollu  0.66  redirect  4.92  2-roll 31.82  SFS-lərin orta hərfi o biri əldə (SFS-in %-i) 86.81  1.6523  1.7567  1.9656
-  Optimal         SFS  9.30  SFS, SFB-siz  9.28  2-roll, içəri 13.05  2-roll, çölə 17.50  alternasiya 61.16  bir əl rollu  0.10  redirect  2.40  2-roll 30.55  SFS-lərin orta hərfi o biri əldə (SFS-in %-i) 94.16  1.3029  1.3725  1.5118
-  Eyni əl +6      SFS 11.54  SFS, SFB-siz 11.47  2-roll, içəri 22.79  2-roll, çölə 21.74  alternasiya 25.34  bir əl rollu  4.46  redirect 15.45  2-roll 44.53  SFS-lərin orta hərfi o biri əldə (SFS-in %-i) 51.50  1.6963  1.7824  1.9545
+  QÜERTY+6        SFS 14.03  SFS, SFB-siz 13.92  2-roll, içəri 14.55  2-roll, çölə 17.26  alternasiya 51.71  bir əl rollu  0.66  redirect  4.92  2-roll 31.82  SFS-lərin orta hərfi o biri əldə (SFS-in %-i) 86.81  1.6523  1.7567  1.9656
+  Optimal         SFS  7.42  SFS, SFB-siz  7.41  2-roll, içəri 13.07  2-roll, çölə 17.59  alternasiya 61.16  bir əl rollu  0.10  redirect  2.41  2-roll 30.66  SFS-lərin orta hərfi o biri əldə (SFS-in %-i) 94.10  1.2986  1.3542  1.4653
+  Eyni əl +6      SFS 11.54  SFS, SFB-siz 11.47  2-roll, içəri 22.79  2-roll, çölə 21.74  alternasiya 25.34  bir əl rollu  4.46  redirect 15.44  2-roll 44.53  SFS-lərin orta hərfi o biri əldə (SFS-in %-i) 51.51  1.6963  1.7823  1.9545
   Ən yaxşı 6 (A)  SFS 14.21  SFS, SFB-siz 14.11  2-roll, içəri 15.14  2-roll, çölə 17.28  alternasiya 51.71  bir əl rollu  0.69  redirect  5.37  2-roll 32.41  SFS-lərin orta hərfi o biri əldə (SFS-in %-i) 87.88  1.5777  1.6835  1.8951
   w=0.25: Optimal < Ən yaxşı 6 (A) < QÜERTY+6 < Eyni əl +6 < PÜŞUD < QÜERTY-Az
   w=0.5: Optimal < Ən yaxşı 6 (A) < QÜERTY+6 < Eyni əl +6 < PÜŞUD < QÜERTY-Az
   w=1.0: Optimal < Ən yaxşı 6 (A) < Eyni əl +6 < QÜERTY+6 < PÜŞUD < QÜERTY-Az
 
-vikipediya: 6,983,906 trigram
-  QÜERTY-Az       SFS  8.16  SFS, SFB-siz  7.67  2-roll, içəri 21.59  2-roll, çölə 19.14  alternasiya 25.75  bir əl rollu  3.24  redirect 14.05  2-roll 40.72  SFS-lərin orta hərfi o biri əldə (SFS-in %-i) 53.52  2.3291  2.3866  2.5017
-  PÜŞUD           SFS 12.08  SFS, SFB-siz  9.71  2-roll, içəri 18.92  2-roll, çölə 12.23  alternasiya 28.94  bir əl rollu  3.22  redirect  9.34  2-roll 31.15  SFS-lərin orta hərfi o biri əldə (SFS-in %-i) 58.48  1.852  1.9248  2.0704
-  QÜERTY+6        SFS 14.01  SFS, SFB-siz 13.77  2-roll, içəri 14.85  2-roll, çölə 17.13  alternasiya 50.20  bir əl rollu  0.96  redirect  5.21  2-roll 31.98  SFS-lərin orta hərfi o biri əldə (SFS-in %-i) 85.95  1.5685  1.6718  1.8783
-  Optimal         SFS  9.93  SFS, SFB-siz  9.90  2-roll, içəri 13.49  2-roll, çölə 18.25  alternasiya 59.49  bir əl rollu  0.16  redirect  2.91  2-roll 31.74  SFS-lərin orta hərfi o biri əldə (SFS-in %-i) 93.25  1.2404  1.3146  1.4631
-  Eyni əl +6      SFS 12.16  SFS, SFB-siz 12.06  2-roll, içəri 24.19  2-roll, çölə 19.42  alternasiya 25.75  bir əl rollu  5.02  redirect 15.72  2-roll 43.61  SFS-lərin orta hərfi o biri əldə (SFS-in %-i) 56.82  1.5967  1.6871  1.8679
-  Ən yaxşı 6 (A)  SFS 14.00  SFS, SFB-siz 13.75  2-roll, içəri 15.65  2-roll, çölə 17.18  alternasiya 50.20  bir əl rollu  1.00  redirect  5.60  2-roll 32.83  SFS-lərin orta hərfi o biri əldə (SFS-in %-i) 86.06  1.533  1.6362  1.8425
+vikipediya: 6,981,593 trigram
+  QÜERTY-Az       SFS  8.16  SFS, SFB-siz  7.67  2-roll, içəri 21.59  2-roll, çölə 19.14  alternasiya 25.74  bir əl rollu  3.25  redirect 14.06  2-roll 40.72  SFS-lərin orta hərfi o biri əldə (SFS-in %-i) 53.47  2.3291  2.3866  2.5016
+  PÜŞUD           SFS 12.08  SFS, SFB-siz  9.70  2-roll, içəri 18.92  2-roll, çölə 12.24  alternasiya 28.93  bir əl rollu  3.22  redirect  9.34  2-roll 31.16  SFS-lərin orta hərfi o biri əldə (SFS-in %-i) 58.45  1.8518  1.9246  2.0702
+  QÜERTY+6        SFS 14.02  SFS, SFB-siz 13.77  2-roll, içəri 14.86  2-roll, çölə 17.12  alternasiya 50.20  bir əl rollu  0.95  redirect  5.22  2-roll 31.99  SFS-lərin orta hərfi o biri əldə (SFS-in %-i) 85.94  1.5687  1.672  1.8785
+  Optimal         SFS  6.76  SFS, SFB-siz  6.73  2-roll, içəri 13.51  2-roll, çölə 18.36  alternasiya 59.48  bir əl rollu  0.17  redirect  2.92  2-roll 31.87  SFS-lərin orta hərfi o biri əldə (SFS-in %-i) 94.14  1.2194  1.2699  1.3708
+  Eyni əl +6      SFS 12.16  SFS, SFB-siz 12.05  2-roll, içəri 24.18  2-roll, çölə 19.42  alternasiya 25.74  bir əl rollu  5.03  redirect 15.72  2-roll 43.61  SFS-lərin orta hərfi o biri əldə (SFS-in %-i) 56.82  1.5968  1.6872  1.868
+  Ən yaxşı 6 (A)  SFS 14.00  SFS, SFB-siz 13.76  2-roll, içəri 15.66  2-roll, çölə 17.18  alternasiya 50.20  bir əl rollu  0.99  redirect  5.61  2-roll 32.83  SFS-lərin orta hərfi o biri əldə (SFS-in %-i) 86.05  1.5331  1.6363  1.8426
   w=0.25: Optimal < Ən yaxşı 6 (A) < QÜERTY+6 < Eyni əl +6 < PÜŞUD < QÜERTY-Az
   w=0.5: Optimal < Ən yaxşı 6 (A) < QÜERTY+6 < Eyni əl +6 < PÜŞUD < QÜERTY-Az
   w=1.0: Optimal < Ən yaxşı 6 (A) < Eyni əl +6 < QÜERTY+6 < PÜŞUD < QÜERTY-Az

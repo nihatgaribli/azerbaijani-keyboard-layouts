@@ -4,6 +4,7 @@
 1) SFB effekti var (0.35): H1 (A/M) və H1b (B/M) gözlənilən istiqamətdə və p < 0.05;
    H2 WPM meyli > 0 və p < 0.05; səhv düzülüşlü sessiya xaric edilir.
 2) SFB effekti yoxdur (0): H1 və H1b p > 0.05 (A/M müqayisəsi tanışsızlıqdan təsirlənməməlidir).
+   Ssenari 1-də həmçinin: gatekeeping (H1 → H1b), kovariatlı H1, müdaxilə səhvlərinin sayılması.
 3) Ölçü funksiyaları: Levenshtein, WPM, səhvsiz söz IKI-ləri (əl ilə hesablanmış nümunə).
 İstifadə: python tests/test_analyze_study.py
 """
@@ -24,9 +25,12 @@ def run(tmp, sfb, seed):
     sys.argv = ["analyze_study.py", "--stage", "yekun", "--data", data, "--out", out]
     hyp = A.main()
     excl = open(os.path.join(out, "excluded.csv"), encoding="utf-8-sig").read()
+    import csv
+    intr = list(csv.DictReader(open(os.path.join(out, "intrusions.csv"), encoding="utf-8-sig")))
     # əsas testlər: "H1: …A/IKI_M…", "H1b: …B/IKI_M…", "H2: WPM meyli…"
-    pick = {"H1": "Δlog(IKI_A/IKI_M)", "H1lmm": "H1 (əsas)", "H1blmm": "H1b (əsas)", "H1b": "Δlog(IKI_B/IKI_M)", "H2": "WPM meyli"}
-    return {k: next(h for h in hyp if s in h["test"]) for k, s in pick.items()}, excl
+    pick = {"H1": "Δlog(IKI_A/IKI_M)", "H1lmm": "H1 (əsas)", "H1blmm": "H1b (əsas)", "H1b": "Δlog(IKI_B/IKI_M)", "H2": "WPM meyli",
+            "H1cov": "kovariatlar"}
+    return {k: next(h for h in hyp if s in h["test"]) for k, s in pick.items()}, excl, intr
 
 
 def unit_tests():
@@ -63,8 +67,19 @@ def main():
     unit_tests()
     with tempfile.TemporaryDirectory() as tmp:
         print("\n=== Ssenari 1: SFB effekti 0.35 ===")
-        h, excl = run(tmp, 0.35, 1)
+        h, excl, intr = run(tmp, 0.35, 1)
         assert "P99" in excl, "səhv düzülüşlü sessiya xaric edilməli idi"
+        # gatekeeping: H1 dəstəklənib → H1b təsdiqedici qiymətləndirilir
+        assert h["H1lmm"]["qərar"] == "dəstəklənir" and h["H1blmm"]["qərar"] == "dəstəklənir", (h["H1lmm"], h["H1blmm"])
+        # kovariatlı model mövcuddur və SFB effekti (alternasiya effekti yoxdur) qalır
+        assert h["H1cov"]["istiqamət uyğundur"] and h["H1cov"]["p (iki tərəfli)"] < 0.05, h["H1cov"]
+        # müdaxilə səhvləri: S0-da 0, S1-də simulyasiya ehtimalına yaxın (6%, səhv hərfi olan sözlər də daxil)
+        from simulate_study import INTR_P, INTR_P6
+        rate = {s: [float(r["müdaxilə / 1000 hədəf"]) for r in intr if r["sessiya"] == str(s)] for s in range(7)}
+        m = {s: sum(v) / len(v) for s, v in rate.items()}
+        print("  müdaxilə / 1000 hədəf: " + ", ".join(f"S{s} {m[s]:.1f}" for s in range(7)))
+        assert m[0] == 0, m
+        assert abs(m[1] - 1000 * INTR_P) < 15 and m[5] < m[1] and abs(m[6] - 1000 * INTR_P6) < 10, m
         assert h["H1"]["istiqamət uyğundur"] and h["H1"]["p (iki tərəfli)"] < 0.05, h["H1"]
         assert h["H1b"]["istiqamət uyğundur"] and h["H1b"]["p (iki tərəfli)"] < 0.05, h["H1b"]
         assert h["H1lmm"]["istiqamət uyğundur"] and h["H1lmm"]["p (iki tərəfli)"] < 0.05, h["H1lmm"]
@@ -82,7 +97,7 @@ def main():
         eff = {"H1": [], "H1lmm": [], "H1b": [], "H1blmm": []}
         for seed in range(2, 12):
             with contextlib.redirect_stdout(Sink()):
-                h0, _ = run(os.path.join(tmp, f"n{seed}"), 0.0, seed)
+                h0, _, _ = run(os.path.join(tmp, f"n{seed}"), 0.0, seed)
             for k in eff:
                 eff[k].append(h0[k]["orta"])
         for k, v in eff.items():

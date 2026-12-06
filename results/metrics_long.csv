@@ -1,109 +1,109 @@
 ﻿korpus,düzülüş,metrika,dəyər
-kitab,QÜERTY-Az,Orta sıra %,43.7206
-kitab,PÜŞUD,Orta sıra %,59.5943
-kitab,QÜERTY+6,Orta sıra %,58.7644
-kitab,Optimal,Orta sıra %,68.0353
-kitab,QÜERTY-Az,Yuxarı sıra %,35.3177
-kitab,PÜŞUD,Yuxarı sıra %,25.6455
-kitab,QÜERTY+6,Yuxarı sıra %,29.0982
-kitab,Optimal,Yuxarı sıra %,18.9982
-kitab,QÜERTY-Az,Aşağı sıra %,20.9617
-kitab,PÜŞUD,Aşağı sıra %,14.7602
-kitab,QÜERTY+6,Aşağı sıra %,12.1375
-kitab,Optimal,Aşağı sıra %,12.9665
-kitab,QÜERTY-Az,Sol əl %,43.7929
-kitab,PÜŞUD,Sol əl %,45.3724
-kitab,QÜERTY+6,Sol əl %,45.3743
-kitab,Optimal,Sol əl %,49.5993
-kitab,QÜERTY-Az,Çeçələ barmaqlar %,28.9261
-kitab,PÜŞUD,Çeçələ barmaqlar %,5.7486
-kitab,QÜERTY+6,Çeçələ barmaqlar %,11.2518
-kitab,Optimal,Çeçələ barmaqlar %,14.0071
-kitab,QÜERTY-Az,Eyni barmaq bigram %,7.7612
-kitab,PÜŞUD,Eyni barmaq bigram %,14.4821
-kitab,QÜERTY+6,Eyni barmaq bigram %,4.1681
-kitab,Optimal,Eyni barmaq bigram %,1.1697
-kitab,QÜERTY-Az,Əl alternasiyası %,50.3078
-kitab,PÜŞUD,Əl alternasiyası %,52.2245
-kitab,QÜERTY+6,Əl alternasiyası %,72.8093
-kitab,Optimal,Əl alternasiyası %,79.9982
-kitab,QÜERTY-Az,Sıra sıçrayışı %,9.3073
-kitab,PÜŞUD,Sıra sıçrayışı %,3.3761
-kitab,QÜERTY+6,Sıra sıçrayışı %,1.6865
-kitab,Optimal,Sıra sıçrayışı %,0.5784
-kitab,QÜERTY-Az,Xərc (aşağı=yaxşı),2.2918
-kitab,PÜŞUD,Xərc (aşağı=yaxşı),1.8043
-kitab,QÜERTY+6,Xərc (aşağı=yaxşı),1.4461
-kitab,Optimal,Xərc (aşağı=yaxşı),1.1573
-şərh,QÜERTY-Az,Orta sıra %,40.8506
-şərh,PÜŞUD,Orta sıra %,55.2106
-şərh,QÜERTY+6,Orta sıra %,54.3216
-şərh,Optimal,Orta sıra %,64.3634
-şərh,QÜERTY-Az,Yuxarı sıra %,37.5532
-şərh,PÜŞUD,Yuxarı sıra %,28.3442
-şərh,QÜERTY+6,Yuxarı sıra %,33.2021
-şərh,Optimal,Yuxarı sıra %,21.7856
-şərh,QÜERTY-Az,Aşağı sıra %,21.5962
-şərh,PÜŞUD,Aşağı sıra %,16.4452
-şərh,QÜERTY+6,Aşağı sıra %,12.4763
-şərh,Optimal,Aşağı sıra %,13.851
-şərh,QÜERTY-Az,Sol əl %,46.3286
-şərh,PÜŞUD,Sol əl %,44.4393
-şərh,QÜERTY+6,Sol əl %,46.2132
-şərh,Optimal,Sol əl %,48.5678
-şərh,QÜERTY-Az,Çeçələ barmaqlar %,25.938
-şərh,PÜŞUD,Çeçələ barmaqlar %,6.9768
-şərh,QÜERTY+6,Çeçələ barmaqlar %,10.3418
-şərh,Optimal,Çeçələ barmaqlar %,14.6418
-şərh,QÜERTY-Az,Eyni barmaq bigram %,8.2384
-şərh,PÜŞUD,Eyni barmaq bigram %,14.5161
-şərh,QÜERTY+6,Eyni barmaq bigram %,4.3085
-şərh,Optimal,Eyni barmaq bigram %,1.3026
-şərh,QÜERTY-Az,Əl alternasiyası %,50.3815
-şərh,PÜŞUD,Əl alternasiyası %,51.3485
-şərh,QÜERTY+6,Əl alternasiyası %,73.2568
-şərh,Optimal,Əl alternasiyası %,80.7238
-şərh,QÜERTY-Az,Sıra sıçrayışı %,9.5529
+kitab,QÜERTY-Az,Orta sıra %,43.7969
+kitab,PÜŞUD,Orta sıra %,59.6809
+kitab,QÜERTY+6,Orta sıra %,58.8761
+kitab,Optimal,Orta sıra %,68.0201
+kitab,QÜERTY-Az,Yuxarı sıra %,35.0992
+kitab,PÜŞUD,Yuxarı sıra %,25.6377
+kitab,QÜERTY+6,Yuxarı sıra %,28.9147
+kitab,Optimal,Yuxarı sıra %,18.9898
+kitab,QÜERTY-Az,Aşağı sıra %,21.1039
+kitab,PÜŞUD,Aşağı sıra %,14.6814
+kitab,QÜERTY+6,Aşağı sıra %,12.2092
+kitab,Optimal,Aşağı sıra %,12.9901
+kitab,QÜERTY-Az,Sol əl %,43.7019
+kitab,PÜŞUD,Sol əl %,45.3394
+kitab,QÜERTY+6,Sol əl %,45.2868
+kitab,Optimal,Sol əl %,49.6137
+kitab,QÜERTY-Az,Çeçələ barmaqlar %,29.1354
+kitab,PÜŞUD,Çeçələ barmaqlar %,5.8124
+kitab,QÜERTY+6,Çeçələ barmaqlar %,11.3749
+kitab,Optimal,Çeçələ barmaqlar %,13.9193
+kitab,QÜERTY-Az,Eyni barmaq bigram %,7.6831
+kitab,PÜŞUD,Eyni barmaq bigram %,14.4245
+kitab,QÜERTY+6,Eyni barmaq bigram %,4.169
+kitab,Optimal,Eyni barmaq bigram %,1.1144
+kitab,QÜERTY-Az,Əl alternasiyası %,50.2572
+kitab,PÜŞUD,Əl alternasiyası %,52.3038
+kitab,QÜERTY+6,Əl alternasiyası %,72.7862
+kitab,Optimal,Əl alternasiyası %,80.1539
+kitab,QÜERTY-Az,Sıra sıçrayışı %,9.3892
+kitab,PÜŞUD,Sıra sıçrayışı %,3.322
+kitab,QÜERTY+6,Sıra sıçrayışı %,1.6552
+kitab,Optimal,Sıra sıçrayışı %,0.5456
+kitab,QÜERTY-Az,Xərc (aşağı=yaxşı),2.293
+kitab,PÜŞUD,Xərc (aşağı=yaxşı),1.8009
+kitab,QÜERTY+6,Xərc (aşağı=yaxşı),1.4446
+kitab,Optimal,Xərc (aşağı=yaxşı),1.1551
+şərh,QÜERTY-Az,Orta sıra %,40.8511
+şərh,PÜŞUD,Orta sıra %,55.2112
+şərh,QÜERTY+6,Orta sıra %,54.3222
+şərh,Optimal,Orta sıra %,64.3643
+şərh,QÜERTY-Az,Yuxarı sıra %,37.5531
+şərh,PÜŞUD,Yuxarı sıra %,28.3433
+şərh,QÜERTY+6,Yuxarı sıra %,33.2018
+şərh,Optimal,Yuxarı sıra %,21.7855
+şərh,QÜERTY-Az,Aşağı sıra %,21.5958
+şərh,PÜŞUD,Aşağı sıra %,16.4455
+şərh,QÜERTY+6,Aşağı sıra %,12.476
+şərh,Optimal,Aşağı sıra %,13.8502
+şərh,QÜERTY-Az,Sol əl %,46.3291
+şərh,PÜŞUD,Sol əl %,44.4392
+şərh,QÜERTY+6,Sol əl %,46.2131
+şərh,Optimal,Sol əl %,48.568
+şərh,QÜERTY-Az,Çeçələ barmaqlar %,25.9379
+şərh,PÜŞUD,Çeçələ barmaqlar %,6.9763
+şərh,QÜERTY+6,Çeçələ barmaqlar %,10.3417
+şərh,Optimal,Çeçələ barmaqlar %,14.6417
+şərh,QÜERTY-Az,Eyni barmaq bigram %,8.2383
+şərh,PÜŞUD,Eyni barmaq bigram %,14.5159
+şərh,QÜERTY+6,Eyni barmaq bigram %,4.3084
+şərh,Optimal,Eyni barmaq bigram %,1.2457
+şərh,QÜERTY-Az,Əl alternasiyası %,50.3816
+şərh,PÜŞUD,Əl alternasiyası %,51.3482
+şərh,QÜERTY+6,Əl alternasiyası %,73.257
+şərh,Optimal,Əl alternasiyası %,80.7234
+şərh,QÜERTY-Az,Sıra sıçrayışı %,9.5528
 şərh,PÜŞUD,Sıra sıçrayışı %,4.1413
-şərh,QÜERTY+6,Sıra sıçrayışı %,2.1001
-şərh,Optimal,Sıra sıçrayışı %,0.927
+şərh,QÜERTY+6,Sıra sıçrayışı %,2.0999
+şərh,Optimal,Sıra sıçrayışı %,0.9269
 şərh,QÜERTY-Az,Xərc (aşağı=yaxşı),2.29
 şərh,PÜŞUD,Xərc (aşağı=yaxşı),1.9138
 şərh,QÜERTY+6,Xərc (aşağı=yaxşı),1.5479
-şərh,Optimal,Xərc (aşağı=yaxşı),1.2332
-vikipediya,QÜERTY-Az,Orta sıra %,43.2901
-vikipediya,PÜŞUD,Orta sıra %,60.0723
-vikipediya,QÜERTY+6,Orta sıra %,58.8568
-vikipediya,Optimal,Orta sıra %,67.5442
-vikipediya,QÜERTY-Az,Yuxarı sıra %,36.2457
-vikipediya,PÜŞUD,Yuxarı sıra %,24.7654
-vikipediya,QÜERTY+6,Yuxarı sıra %,29.3259
-vikipediya,Optimal,Yuxarı sıra %,19.5339
-vikipediya,QÜERTY-Az,Aşağı sıra %,20.4642
-vikipediya,PÜŞUD,Aşağı sıra %,15.1622
-vikipediya,QÜERTY+6,Aşağı sıra %,11.8173
-vikipediya,Optimal,Aşağı sıra %,12.9219
-vikipediya,QÜERTY-Az,Sol əl %,44.1807
-vikipediya,PÜŞUD,Sol əl %,46.1456
-vikipediya,QÜERTY+6,Sol əl %,45.0233
-vikipediya,Optimal,Sol əl %,49.9057
-vikipediya,QÜERTY-Az,Çeçələ barmaqlar %,27.5599
-vikipediya,PÜŞUD,Çeçələ barmaqlar %,5.5906
-vikipediya,QÜERTY+6,Çeçələ barmaqlar %,10.6106
-vikipediya,Optimal,Çeçələ barmaqlar %,13.7298
-vikipediya,QÜERTY-Az,Eyni barmaq bigram %,7.7259
-vikipediya,PÜŞUD,Eyni barmaq bigram %,14.1287
-vikipediya,QÜERTY+6,Eyni barmaq bigram %,4.6859
-vikipediya,Optimal,Eyni barmaq bigram %,1.3827
-vikipediya,QÜERTY-Az,Əl alternasiyası %,50.5107
-vikipediya,PÜŞUD,Əl alternasiyası %,53.0929
-vikipediya,QÜERTY+6,Əl alternasiyası %,71.7856
-vikipediya,Optimal,Əl alternasiyası %,78.8923
-vikipediya,QÜERTY-Az,Sıra sıçrayışı %,9.6038
-vikipediya,PÜŞUD,Sıra sıçrayışı %,3.1946
-vikipediya,QÜERTY+6,Sıra sıçrayışı %,1.9544
-vikipediya,Optimal,Sıra sıçrayışı %,0.7838
+şərh,Optimal,Xərc (aşağı=yaxşı),1.243
+vikipediya,QÜERTY-Az,Orta sıra %,43.2896
+vikipediya,PÜŞUD,Orta sıra %,60.0718
+vikipediya,QÜERTY+6,Orta sıra %,58.8538
+vikipediya,Optimal,Orta sıra %,67.5422
+vikipediya,QÜERTY-Az,Yuxarı sıra %,36.2507
+vikipediya,PÜŞUD,Yuxarı sıra %,24.7617
+vikipediya,QÜERTY+6,Yuxarı sıra %,29.3271
+vikipediya,Optimal,Yuxarı sıra %,19.5301
+vikipediya,QÜERTY-Az,Aşağı sıra %,20.4596
+vikipediya,PÜŞUD,Aşağı sıra %,15.1666
+vikipediya,QÜERTY+6,Aşağı sıra %,11.8191
+vikipediya,Optimal,Aşağı sıra %,12.9277
+vikipediya,QÜERTY-Az,Sol əl %,44.1813
+vikipediya,PÜŞUD,Sol əl %,46.1463
+vikipediya,QÜERTY+6,Sol əl %,45.0224
+vikipediya,Optimal,Sol əl %,49.9066
+vikipediya,QÜERTY-Az,Çeçələ barmaqlar %,27.5619
+vikipediya,PÜŞUD,Çeçələ barmaqlar %,5.5935
+vikipediya,QÜERTY+6,Çeçələ barmaqlar %,10.6122
+vikipediya,Optimal,Çeçələ barmaqlar %,13.7308
+vikipediya,QÜERTY-Az,Eyni barmaq bigram %,7.7236
+vikipediya,PÜŞUD,Eyni barmaq bigram %,14.123
+vikipediya,QÜERTY+6,Eyni barmaq bigram %,4.685
+vikipediya,Optimal,Eyni barmaq bigram %,1.3172
+vikipediya,QÜERTY-Az,Əl alternasiyası %,50.5078
+vikipediya,PÜŞUD,Əl alternasiyası %,53.0861
+vikipediya,QÜERTY+6,Əl alternasiyası %,71.7865
+vikipediya,Optimal,Əl alternasiyası %,78.8866
+vikipediya,QÜERTY-Az,Sıra sıçrayışı %,9.6018
+vikipediya,PÜŞUD,Sıra sıçrayışı %,3.1925
+vikipediya,QÜERTY+6,Sıra sıçrayışı %,1.9564
+vikipediya,Optimal,Sıra sıçrayışı %,0.7842
 vikipediya,QÜERTY-Az,Xərc (aşağı=yaxşı),2.2716
-vikipediya,PÜŞUD,Xərc (aşağı=yaxşı),1.7793
-vikipediya,QÜERTY+6,Xərc (aşağı=yaxşı),1.4653
-vikipediya,Optimal,Xərc (aşağı=yaxşı),1.1661
+vikipediya,PÜŞUD,Xərc (aşağı=yaxşı),1.7791
+vikipediya,QÜERTY+6,Xərc (aşağı=yaxşı),1.4654
+vikipediya,Optimal,Xərc (aşağı=yaxşı),1.169

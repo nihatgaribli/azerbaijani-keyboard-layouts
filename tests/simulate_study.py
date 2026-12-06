@@ -7,6 +7,8 @@ Yazı modeli (məlum effekt):
   tanışsızlıq: QÜERTY+6 sessiyalarında yerini dəyişən hərfli bigramlar üçün 1 + 1.2·e^(−0.35(s−1)),
                qalanları 1.05; sessiya 6-da (QÜERTY) 1.02.
   Hər sözdə 4% ehtimalla səhv hərf + Backspace + düzgün hərf.
+  Müdaxilə səhvi: yerini dəyişən hərfdə o biri düzülüşdəki yerin basılması + Backspace; ehtimal QÜERTY+6 sessiyalarında
+  INTR_P · e^(−0.3(s−1)), sessiya 6-da (QÜERTY) INTR_P6, sessiya 0-da yoxdur.
 İstifadə: python tests/simulate_study.py OUT_DIR [--n 25] [--sfb 0.35] [--seed 1] [--bad P99]
 """
 import argparse
@@ -26,11 +28,18 @@ from make_typing_test import CODE_POS, build_config  # noqa: E402
 MOVED = {c for c in LAYOUTS["QÜERTY-Az"] if LAYOUTS["QÜERTY-Az"][c] != LAYOUTS["QÜERTY+6"][c]}
 
 
+INTR_P, INTR_P6 = 0.06, 0.02
+
+
 def is_sfb(a, b, lay):
     return a != b and hand(lay[a]) == hand(lay[b]) and finger(lay[a]) == finger(lay[b])
 
 
 def simulate_trial(text, lay, s, base, sfb_eff, rnd, code_of, noise=0.25):
+    q6 = lay is LAYOUTS["QÜERTY+6"]
+    other = LAYOUTS["QÜERTY-Az" if q6 else "QÜERTY+6"]
+    inv = {p: c for c, p in lay.items()}
+    p_intr = INTR_P * math.exp(-0.3 * (s - 1)) if q6 else (INTR_P6 if s == 6 else 0.0)
     t, ev = rnd.uniform(400, 900), []
     prev = None
     for w_i, word in enumerate(text.split(" ")):
@@ -51,6 +60,12 @@ def simulate_trial(text, lay, s, base, sfb_eff, rnd, code_of, noise=0.25):
                 t += base * rnd.lognormvariate(0, 0.2)
             if i == 1 and rnd.random() < 0.04:          # səhv + düzəliş
                 ev.append([round(t, 1), "x", code_of["x"]])
+                t += 250
+                ev.append([round(t, 1), "Backspace", "Backspace"])
+                t += 150
+            if ch in MOVED and rnd.random() < p_intr:     # müdaxilə: o biri düzülüşdəki yer
+                pos = other[ch]
+                ev.append([round(t, 1), inv[pos], next(c for c, p in CODE_POS.items() if p == pos)])
                 t += 250
                 ev.append([round(t, 1), "Backspace", "Backspace"])
                 t += 150

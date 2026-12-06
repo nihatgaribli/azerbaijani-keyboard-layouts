@@ -1,0 +1,21 @@
+C:\Users\Nihat\AppData\Roaming\Python\Python314\site-packages\scipy\optimize\_numdiff.py:686: RuntimeWarning: invalid value encountered in subtract
+  df = [f_eval - f0 for f_eval in f_evals]
+Təmizlənmiş C-də 'eyni barmaq' əmsalı: × 1.0568; real sıfırda × 1. SESOI k = 0.3252
+Real sıfır matrisi: iki əl xanalarının ortası / eyni əl xanalarının ortası (i ≠ j) = 0.8351
+ssenari: real sıfır  tanışsızlıq: say  n: 25  model: əsas model  təkrar: 1000  orta əmsal: -0.1144  əmsalın SD-si: 0.0216  rədd (p < 0,05, əmsal < 0): 0.802  MC xətası (±1,96·SE): 0.0247
+ssenari: real sıfır  tanışsızlıq: say  n: 25  model: kovariatlı model  təkrar: 1000  orta əmsal: -0.0036  əmsalın SD-si: 0.0204  rədd (p < 0,05, əmsal < 0): 0.0  MC xətası (±1,96·SE): 0.0
+ssenari: real sıfır  tanışsızlıq: say  n: 40  model: əsas model  təkrar: 1000  orta əmsal: -0.1153  əmsalın SD-si: 0.0173  rədd (p < 0,05, əmsal < 0): 0.923  MC xətası (±1,96·SE): 0.0165
+ssenari: real sıfır  tanışsızlıq: say  n: 40  model: kovariatlı model  təkrar: 1000  orta əmsal: -0.0053  əmsalın SD-si: 0.0168  rədd (p < 0,05, əmsal < 0): 0.0  MC xətası (±1,96·SE): 0.0
+ssenari: real sıfır (ikili tanışsızlıq)  tanışsızlıq: ikili  n: 25  model: əsas model  təkrar: 1000  orta əmsal: -0.1066  əmsalın SD-si: 0.0201  rədd (p < 0,05, əmsal < 0): 0.777  MC xətası (±1,96·SE): 0.0258
+ssenari: real sıfır (ikili tanışsızlıq)  tanışsızlıq: ikili  n: 25  model: kovariatlı model  təkrar: 1000  orta əmsal: -0.0041  əmsalın SD-si: 0.0198  rədd (p < 0,05, əmsal < 0): 0.0  MC xətası (±1,96·SE): 0.0
+ssenari: real sıfır (ikili tanışsızlıq)  tanışsızlıq: ikili  n: 40  model: əsas model  təkrar: 1000  orta əmsal: -0.107  əmsalın SD-si: 0.0165  rədd (p < 0,05, əmsal < 0): 0.914  MC xətası (±1,96·SE): 0.0174
+ssenari: real sıfır (ikili tanışsızlıq)  tanışsızlıq: ikili  n: 40  model: kovariatlı model  təkrar: 1000  orta əmsal: -0.0052  əmsalın SD-si: 0.0163  rədd (p < 0,05, əmsal < 0): 0.0  MC xətası (±1,96·SE): 0.0
+ssenari: SESOI  tanışsızlıq: ikili  n: 25  model: əsas model  təkrar: 1000  orta əmsal: -0.0492  əmsalın SD-si: 0.0172  rədd (p < 0,05, əmsal < 0): 0.602  MC xətası (±1,96·SE): 0.0303
+ssenari: SESOI  tanışsızlıq: ikili  n: 25  model: kovariatlı model  təkrar: 1000  orta əmsal: -0.016  əmsalın SD-si: 0.0174  rədd (p < 0,05, əmsal < 0): 0.083  MC xətası (±1,96·SE): 0.0171
+ssenari: SESOI  tanışsızlıq: ikili  n: 40  model: əsas model  təkrar: 1000  orta əmsal: -0.0497  əmsalın SD-si: 0.014  rədd (p < 0,05, əmsal < 0): 0.81  MC xətası (±1,96·SE): 0.0243
+ssenari: SESOI  tanışsızlıq: ikili  n: 40  model: kovariatlı model  təkrar: 1000  orta əmsal: -0.0145  əmsalın SD-si: 0.0142  rədd (p < 0,05, əmsal < 0): 0.101  MC xətası (±1,96·SE): 0.0187
+ssenari: proqnoz (k = 1)  tanışsızlıq: ikili  n: 25  model: əsas model  təkrar: 1000  orta əmsal: -0.1607  əmsalın SD-si: 0.02  rədd (p < 0,05, əmsal < 0): 0.999  MC xətası (±1,96·SE): 0.002
+ssenari: proqnoz (k = 1)  tanışsızlıq: ikili  n: 25  model: kovariatlı model  təkrar: 1000  orta əmsal: -0.0584  əmsalın SD-si: 0.0199  rədd (p < 0,05, əmsal < 0): 0.184  MC xətası (±1,96·SE): 0.024
+ssenari: proqnoz (k = 1)  tanışsızlıq: ikili  n: 40  model: əsas model  təkrar: 1000  orta əmsal: -0.1623  əmsalın SD-si: 0.0173  rədd (p < 0,05, əmsal < 0): 1.0  MC xətası (±1,96·SE): 0.0
+ssenari: proqnoz (k = 1)  tanışsızlıq: ikili  n: 40  model: kovariatlı model  təkrar: 1000  orta əmsal: -0.0603  əmsalın SD-si: 0.0172  rədd (p < 0,05, əmsal < 0): 0.301  MC xətası (±1,96·SE): 0.0284
+Yazıldı: results/study_design_checks.csv

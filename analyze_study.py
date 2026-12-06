@@ -23,7 +23,13 @@ Fərziyyələr:
       SESOI = −0,05); aralıqda dəstəklənmirsə qərar "davam et"-dir.
       Həssaslıq: baza blokunun 2-ci hissəsi xaric; yalnız test cümlələri. Yorğunluq: S0-da sinif × hissə (qarışıq model).
   H1m (əlavə, əvvəlki əsas test) log(median IKI_A / median IKI_M): sessiya 5 − sessiya 0 < 0  (bir nümunəli t-testi)
-  H1b eyni qarışıq model B və M tokenləri ilə, > 0 (H1bm: median versiyası);  əlavə: S ilə müqayisə (tanışsızlıqla qarışıq)
+  H1b eyni qarışıq model B və M tokenləri ilə, > 0 (H1bm: median versiyası);  əlavə: S ilə müqayisə (tanışsızlıqla qarışıq).
+      Ardıcıl yoxlama (gatekeeping, beşli rəy 06.12.2026): H1b yalnız H1 dəstəklənəndə təsdiqedici test kimi qiymətləndirilir.
+  H1 həssaslıq (kovariatlar): eyni model + əl alternasiyası (bigram həmin sessiyanın düzülüşündə iki əllə yazılırmı) və
+      yerini dəyişən hərf sayı × sessiya; A sinfində alternasiya S0 → S5 0% → 90% artır, ona görə əsas test SFB-ni
+      alternasiyadan ayırmır (beşli rəy).
+  Müdaxilə səhvləri (kəşfiyyat): yerini dəyişən hərfin hədəf olduğu basmalarda o biri düzülüşdəki yerinin basılma payı
+      (sessiya 0 — şans səviyyəsi, çünki QÜERTY+6 hələ öyrənilməyib); intrusions.csv.
   H2  sessiya 1–5 WPM meyli > 0, TER meyli < 0 (iştirakçı meylləri üzrə t-testi)
   H3  WPM sessiya 6 − sessiya 0 (kəşfiyyat: cütləşmiş fərq və 95% CI; istiqamətli proqnoz yoxdur)
   Əlavə: sessiya 5-də bigram median IKI ilə İşeri–Ekşioğlu Table 6 xərci arasında Spearman ρ.
@@ -47,6 +53,8 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ROOT)
 import lmm  # noqa: E402
 from analysis import LAYOUTS  # noqa: E402
+from kbd_eval import hand  # noqa: E402
+from make_typing_test import CODE_POS  # noqa: E402
 from measured_cost import KEYNUM, load_table6  # noqa: E402
 
 MAX_IKI = 2000.0
@@ -142,6 +150,35 @@ def bigram_classes():
             return ab[b]
         return "M" if b[0] in MOVED or b[1] in MOVED else "S"
     return cls
+
+
+def intrusions(d):
+    """Müdaxilə səhvləri (bir sessiya, test cümlələri): hədəf hərf yerini dəyişən hərfdir, ona qədər yazılan mətn
+    təqdim olunanla eynidir və basılan fiziki düymə hədəf hərfin o biri düzülüşdəki yeridir. Qaytarır: hədəf sayı,
+    hədəfdə səhv, müdaxilə."""
+    cur = d["layout"]
+    other = LAYOUTS["QÜERTY+6" if cur == "QÜERTY-Az" else "QÜERTY-Az"]
+    targets = errors = intr = 0
+    for tr in d["trials"]:
+        if tr["phase"] != "test":
+            continue
+        P = az_lower(tr["presented"])
+        typed = []
+        for _, k, code in tr["events"]:
+            if k == "Backspace":
+                if typed:
+                    typed.pop()
+                continue
+            if not (len(k) == 1):
+                continue
+            i = len(typed)
+            if i < len(P) and P[i] in MOVED and "".join(typed) == P[:i]:
+                targets += 1
+                if az_lower(k) != P[i]:
+                    errors += 1
+                    intr += CODE_POS.get(code) == other[P[i]]
+            typed.append(az_lower(k))
+    return targets, errors, intr
 
 
 def ttest_summary(name, x, expect):
@@ -247,7 +284,7 @@ def main():
     cls = bigram_classes()
     T6 = load_table6()
 
-    trial_rows, ps_rows, iki_by, lmm_tok = [], {}, {}, []
+    trial_rows, ps_rows, iki_by, lmm_tok, intr_rows = [], {}, {}, [], []
     excluded = []
     for (pid, s), d in sorted(sessions.items()):
         lc = d["layout_check"]
@@ -268,11 +305,18 @@ def main():
                 for t in trs:
                     for b, i in clean_word_ikis(t):
                         if cls(b) in ("A", "B", "M"):
-                            lmm_tok.append((pid, b, cls(b), 0.5 if s == POST else -0.5, np.log(i), part))
+                            L = LAYOUTS[d["layout"]]
+                            alt = float(hand(L[b[0]]) != hand(L[b[1]])) if b[0] in L and b[1] in L else 0.0
+                            nm = (b[0] in MOVED) + (b[1] in MOVED)
+                            lmm_tok.append((pid, b, cls(b), 0.5 if s == POST else -0.5, np.log(i), part, alt, nm))
         wpms = [m["wpm"] for m in ms if m["wpm"] is not None and WPM_RANGE[0] <= m["wpm"] <= WPM_RANGE[1]]
         n_bad = sum(m["wpm"] is None or not WPM_RANGE[0] <= m["wpm"] <= WPM_RANGE[1] for m in ms)
         if n_bad:
             print(f"  DİQQƏT: {pid} sessiya {s} — {n_bad} cümlədə WPM {WPM_RANGE} aralığından kənardır, ortaya daxil edilmir")
+        tg, er, it = intrusions(d)
+        intr_rows.append({"iştirakçı": pid, "sessiya": s, "düzülüş": d["layout"], "hədəf (yerini dəyişən hərf)": tg,
+                          "hədəfdə səhv": er, "müdaxilə": it, "müdaxilə / 1000 hədəf": round(1000 * it / tg, 3) if tg else np.nan,
+                          "müdaxilə / səhv": round(it / er, 4) if er else np.nan})
         med = {c: np.median([i for b, i in pairs if cls(b) == c] or [np.nan]) for c in CLASSES}
         cnt = {c: sum(cls(b) == c for b, _ in pairs) for c in CLASSES}
         ps_rows[(pid, s)] = {"iştirakçı": pid, "sessiya": s, "düzülüş": d["layout"],
@@ -295,15 +339,18 @@ def main():
 
     hyp = []
     both = [p for p in pids if (p, 0) in ps_rows and (p, POST) in ps_rows]
-    variants = [("A", "H1 (əsas)", "<0", None), ("B", "H1b (əsas)", ">0", None),
-                ("A", "H1 həssaslıq: baza blokunun 2-ci hissəsi xaric", "<0", {"blok2"}),
-                ("A", "H1 həssaslıq: yalnız test cümlələri", "<0", {"məşq", "blok1", "blok2"})]
-    for c, name, expect, drop in variants:
+    variants = [("A", "H1 (əsas)", "<0", None, False), ("B", "H1b (əsas)", ">0", None, False),
+                ("A", "H1 həssaslıq: baza blokunun 2-ci hissəsi xaric", "<0", {"blok2"}, False),
+                ("A", "H1 həssaslıq: yalnız test cümlələri", "<0", {"məşq", "blok1", "blok2"}, False),
+                ("A", "H1 həssaslıq: kovariatlar (əl alternasiyası; yerini dəyişən hərf sayı × sessiya)", "<0", set(), True)]
+    h1_decision = None
+    for c, name, expect, drop, cov in variants:
         tok = [t for t in lmm_tok if t[0] in both and t[2] in (c, "M") and not (drop and t[5] in drop)]
         if len(both) < 3:
             break
         f = lmm.fit([t[4] for t in tok], [t[0] for t in tok], [t[1] for t in tok],
-                    [0.5 if t[2] == c else -0.5 for t in tok], [t[3] for t in tok], starts=2)
+                    [0.5 if t[2] == c else -0.5 for t in tok], [t[3] for t in tok], starts=2,
+                    covars=np.column_stack([[t[6] for t in tok], [t[7] * t[3] for t in tok]]) if cov else None)
         b, se = f["beta"][3], f["se"][3]
         tq = stats.t.ppf(0.975, len(both) - 1)      # Wald statistikası t(n − 1) ilə (H0-da kalibrlənib; power_sim.h1_models)
         pt = float(2 * stats.t.sf(abs(f["z"][3]), len(both) - 1))
@@ -314,12 +361,13 @@ def main():
             pb = seq_p_bound(args.stage, len(both))
             if c == "A":
                 q = classify(b, se, pt, len(both), pb)
+                h1_decision = q
                 if args.stage == "aralıq" and q != "dəstəklənir":
                     q = f"davam et (yekun analiz, n = {SEQ_N[1]})"
+            elif h1_decision != "dəstəklənir":     # gatekeeping: H1 → H1b (ailə üzrə α = 0,05)
+                q = "təsdiqedici test aparılmır (H1 dəstəklənmədi; nəticə yalnız təsviridir)"
             else:
                 q = "dəstəklənir" if pt < pb and b > 0 else "dəstəklənmir"
-                if args.stage == "aralıq":
-                    q += " (aralıqda qəti yalnız H1 dəstəklənib tədqiqat dayananda)"
             seq = {"mərhələ": args.stage, "p həddi (O'Brien–Fleming)": round(pb, 5),
                    "90% CI aşağı": round(float(b - stats.t.ppf(0.95, len(both) - 1) * se), 5), "qərar": q}
         hyp.append({"test": f"{name}: qarışıq model, sinif × sessiya ({c} − M, S{POST} − S0)", "n": len(both), **seq,
@@ -384,6 +432,15 @@ def main():
                     "CI 97.5%": round(float(np.percentile(rhos, 97.5)), 4),
                     "qeyd": "iştirakçılar üzrə ρ paylanması (CI sütunları — 2.5/97.5 faizlər)"})
 
+    # Müdaxilə səhvləri (kəşfiyyat): sessiya 0 (QÜERTY-Az, QÜERTY+6 hələ öyrənilməyib) şans səviyyəsidir
+    for s in sorted({r["sessiya"] for r in intr_rows}):
+        v = [r["müdaxilə / 1000 hədəf"] for r in intr_rows if r["sessiya"] == s and np.isfinite(r["müdaxilə / 1000 hədəf"])]
+        if v:
+            hyp.append({"test": f"Kəşfiyyat: müdaxilə səhvləri / 1000 hədəf, S{s}", "n": len(v),
+                        "orta": round(float(np.mean(v)), 3), "CI 2.5%": round(float(np.percentile(v, 2.5)), 3),
+                        "CI 97.5%": round(float(np.percentile(v, 97.5)), 3),
+                        "qeyd": "o biri düzülüşdəki yerin basılması; S0 şans səviyyəsidir; CI sütunları iştirakçılar üzrə 2.5/97.5 faizlər"})
+
     print("\nFərziyyələr:")
     for h in hyp:
         print("  " + "; ".join(f"{k} = {v}" for k, v in h.items()))
@@ -399,8 +456,9 @@ def main():
     write("trials.csv", trial_rows)
     write("participant_session.csv", list(ps_rows.values()))
     write("hypotheses.csv", hyp)
+    write("intrusions.csv", intr_rows)
     write("excluded.csv", [{"iştirakçı": p, "sessiya": s, "uyğunsuzluq %": round(100 * r, 2)} for p, s, r in excluded])
-    print(f"\nYazıldı: {os.path.relpath(args.out, ROOT)}/ (trials, participant_session, hypotheses, excluded)")
+    print(f"\nYazıldı: {os.path.relpath(args.out, ROOT)}/ (trials, participant_session, hypotheses, intrusions, excluded)")
     return hyp
 
 

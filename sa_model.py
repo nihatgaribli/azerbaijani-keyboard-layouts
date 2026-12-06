@@ -27,7 +27,7 @@ import numpy as np
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ROOT)
 import kbd_eval  # noqa: E402
-from analysis import CORPORA, DATA, LAYOUTS, OPTIMAL_V1, RESULTS  # noqa: E402
+from analysis import CORPORA, DATA, LAYOUTS, OPTIMAL_V1, OPTIMAL_V2, RESULTS  # noqa: E402
 from kbd_eval import POS, QUERTY_AZ, base_effort, finger, hand, load_stats, metrics, render  # noqa: E402
 from sa_measured import (LETTERS, NL, anneal, bigram_matrix, ils, polish, to_layout,  # noqa: E402
                          to_perm, verify_ils)
@@ -112,8 +112,8 @@ def main():
           f"fərqli düzülüş sayı {len({tuple(p) for _, _, p in results})}/{N_SEEDS}")
     best_s, best_perm = verify_ils(_ils_model, best_s, best_perm)
     NEW = to_layout(best_perm)
-    assert NEW == LAYOUTS["Optimal"], "analysis.OPTIMAL (v2) bu skriptin tapdığı düzülüşlə eyni deyil"
-    print("analysis.OPTIMAL (v2) = tapılmış ən yaxşı düzülüş  OK")
+    assert NEW == LAYOUTS["Optimal"], "analysis.OPTIMAL (v3) bu skriptin tapdığı düzülüşlə eyni deyil"
+    print("analysis.OPTIMAL (v3) = tapılmış ən yaxşı düzülüş  OK")
     same = NEW == OPTIMAL_V1
     print(f"\nƏn yaxşı (seed {best_seed}) = {best_s:.5f}; Optimal v1 = {old_s:.5f}; "
           f"fərq {best_s - old_s:+.5f};  eyni düzülüşdür: {same}")
@@ -122,7 +122,8 @@ def main():
     print(f"Yeri dəyişən hərflər ({len(moved)}): {' '.join(moved)}")
 
     lays = {"QÜERTY-Az": LAYOUTS["QÜERTY-Az"], "PÜŞUD": LAYOUTS["PÜŞUD"], "QÜERTY+6": LAYOUTS["QÜERTY+6"],
-            "Optimal v1 (köhnə)": OPTIMAL_V1, "Optimal (model, SA v2)": NEW}
+            "Optimal v1 (köhnə)": OPTIMAL_V1,
+            "Optimal v2 (təkrarlı korpusda)": OPTIMAL_V2, "Optimal (model, SA v3)": NEW}
     rows = []
     for c in CORPORA:
         uni, bi = stats[c]
@@ -138,7 +139,7 @@ def main():
         w.writeheader()
         w.writerows(rows)
     with open(os.path.join(RESULTS, "sa_model_layouts.txt"), "w", encoding="utf-8") as f:
-        f.write(f"Optimal (model, SA v2), kitab xərci {best_s:.5f}:\n{render(NEW)}\n")
+        f.write(f"Optimal (model, SA v3), kitab xərci {best_s:.5f}:\n{render(NEW)}\n")
     print("\nYazıldı: results/sa_model.csv, results/sa_model_layouts.txt")
 
 

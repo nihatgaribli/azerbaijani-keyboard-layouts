@@ -49,6 +49,8 @@ def az_lower(s):
 
 
 # ---- Məzmun süzgəci (insan yoxlamasından əvvəl avtomatik ilkin süzgəc) -------------
+STIM_BOOK = "stimuli_source_book.txt"   # data_prep.py: köhnə book.txt ilə bayt-bayt eyni (təkrarlar silinməmiş)
+STIM_WIKI = "stimuli_source_wiki.txt"   # köhnə wiki.txt ilə bayt-bayt eyni
 VOCAB_MIN = 3        # hər söz kitab korpusunda ən azı bu qədər rast gəlməlidir
 # Həssas mövzular (söz başlanğıcları; "öl" kimi qısa köklər "ölkə"-ni tutmasın deyə dəqiq köklər)
 SENSITIVE_STEMS = ("öldür", "ölüm", "ölmüş", "öldü", "ölən", "qətl", "qırğın", "müharib", "döyüş", "terror",
@@ -62,7 +64,7 @@ TURKISH_WORDS = {"ve", "ile", "için", "değil", "gibi", "çok"}
 def book_vocab():
     from collections import Counter
     c = Counter()
-    for line in open(os.path.join(DATA, "book.txt"), encoding="utf-8"):
+    for line in open(os.path.join(DATA, STIM_BOOK), encoding="utf-8"):
         c.update(w for w in line.split() if all(ch in ALPHABET for ch in w))
     return {w for w, n in c.items() if n >= VOCAB_MIN}
 
@@ -85,7 +87,7 @@ def screen(sent_orig, s, vocab):
 def candidates(report=None):
     vocab = book_vocab()
     seen, out = set(), []
-    for line in open(os.path.join(DATA, "wiki.txt"), encoding="utf-8"):
+    for line in open(os.path.join(DATA, STIM_WIKI), encoding="utf-8"):
         for sent in re.split(r"(?<=[.!?])\s+", line.strip()):
             if not sent or any(ch not in ALLOWED for ch in sent):
                 continue
@@ -165,14 +167,16 @@ def count_class(sentences, cls):
 
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
-    _, bi = load_stats(os.path.join(DATA, "book.txt"))
+    _, bi = load_stats(os.path.join(DATA, STIM_BOOK))       # seçim: təkrarlar silinməmiş mənbə (stimullar sabit qalır)
+    _, bi_dedup = load_stats(os.path.join(DATA, "book.txt"))  # sinif payları: analiz korpusu (təkrarsız)
     ref = np.zeros(len(LETTERS) ** 2)
     for (a, b), n in bi.items():
         ref[IDX[a] * len(LETTERS) + IDX[b]] += n
 
     target = {n: sfb_share_counts(bi, LAYOUTS[n]) for n in ("QÜERTY-Az", "QÜERTY+6")}
     print("Hədəf SFB (kitab): " + ", ".join(f"{n} {v:.2f}%" for n, v in target.items()))
-    cls = bigram_classes(bi)
+    cls = bigram_classes(bi_dedup)
+    assert {r["bigram"] for r in cls} == {r["bigram"] for r in bigram_classes(bi)}, "sinif üzvlüyü dəyişməməlidir"
     A = [r for r in cls if r["sinif"].startswith("A")]
     B = [r for r in cls if r["sinif"].startswith("B")]
     print(f"Bigram sinifləri (kitab): A (düzəlir) {len(A)} bigram, cəmi {sum(r['kitab payı %'] for r in A):.2f}%; "

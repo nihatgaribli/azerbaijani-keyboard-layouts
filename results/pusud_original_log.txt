@@ -1,36 +1,36 @@
 Abbasov et al. (2009) Fig. 1 == kbd_eval.PUSUD (KBDAZST): OK
 
-kitab: PÜŞUD SFB 14.48%, sait–samit payı 85.7%; lər/lar düyməsi ilə yığılan hərflər 4.44% (132,106 basma)
-  adi              QÜERTY-Az  SFB  7.76  xərc A 2.292  xərc B  170.5 ms
-  adi              PÜŞUD      SFB 14.48  xərc A 1.804  xərc B  161.7 ms
-  adi              QÜERTY+6   SFB  4.17  xərc A 1.446  xərc B  153.8 ms
-  adi              Optimal    SFB  1.17  xərc A 1.157  xərc B  147.2 ms
-  lər/lar düyməli  QÜERTY-Az  SFB  8.17  xərc A 2.328  xərc B  170.5 ms
-  lər/lar düyməli  PÜŞUD      SFB 14.28  xərc A 1.837  xərc B  162.1 ms
-  lər/lar düyməli  QÜERTY+6   SFB  4.33  xərc A 1.467  xərc B  154.0 ms
-  lər/lar düyməli  Optimal    SFB  1.22  xərc A 1.195  xərc B  148.2 ms
-  lər/lar düyməli PÜŞUD vs adi QÜERTY+6: SFB 14.28 vs 4.17, A 1.837 vs 1.446, B 162.1 vs 153.8
+kitab: PÜŞUD SFB 14.42%, sait–samit payı 85.6%; lər/lar düyməsi ilə yığılan hərflər 4.40% (120,642 basma)
+  adi              QÜERTY-Az  SFB  7.68  xərc A 2.293  xərc B  170.4 ms
+  adi              PÜŞUD      SFB 14.42  xərc A 1.801  xərc B  161.6 ms
+  adi              QÜERTY+6   SFB  4.17  xərc A 1.445  xərc B  153.8 ms
+  adi              Optimal    SFB  1.11  xərc A 1.155  xərc B  146.8 ms
+  lər/lar düyməli  QÜERTY-Az  SFB  8.08  xərc A 2.329  xərc B  170.5 ms
+  lər/lar düyməli  PÜŞUD      SFB 14.20  xərc A 1.832  xərc B  162.0 ms
+  lər/lar düyməli  QÜERTY+6   SFB  4.32  xərc A 1.465  xərc B  154.0 ms
+  lər/lar düyməli  Optimal    SFB  1.16  xərc A 1.192  xərc B  147.8 ms
+  lər/lar düyməli PÜŞUD vs adi QÜERTY+6: SFB 14.2 vs 4.17, A 1.832 vs 1.445, B 162.0 vs 153.8
 
 şərh: PÜŞUD SFB 14.52%, sait–samit payı 87.4%; lər/lar düyməsi ilə yığılan hərflər 3.15% (40,912 basma)
   adi              QÜERTY-Az  SFB  8.24  xərc A 2.290  xərc B  170.0 ms
   adi              PÜŞUD      SFB 14.52  xərc A 1.914  xərc B  162.5 ms
   adi              QÜERTY+6   SFB  4.31  xərc A 1.548  xərc B  155.4 ms
-  adi              Optimal    SFB  1.30  xərc A 1.233  xərc B  148.4 ms
+  adi              Optimal    SFB  1.25  xərc A 1.243  xərc B  148.0 ms
   lər/lar düyməli  QÜERTY-Az  SFB  8.45  xərc A 2.313  xərc B  170.2 ms
   lər/lar düyməli  PÜŞUD      SFB 14.19  xərc A 1.935  xərc B  162.6 ms
   lər/lar düyməli  QÜERTY+6   SFB  4.33  xərc A 1.563  xərc B  155.5 ms
-  lər/lar düyməli  Optimal    SFB  1.33  xərc A 1.261  xərc B  149.1 ms
+  lər/lar düyməli  Optimal    SFB  1.27  xərc A 1.271  xərc B  148.7 ms
   lər/lar düyməli PÜŞUD vs adi QÜERTY+6: SFB 14.19 vs 4.31, A 1.935 vs 1.548, B 162.6 vs 155.4
 
-vikipediya: PÜŞUD SFB 14.13%, sait–samit payı 85.2%; lər/lar düyməsi ilə yığılan hərflər 4.08% (136,193 basma)
-  adi              QÜERTY-Az  SFB  7.73  xərc A 2.272  xərc B  169.6 ms
-  adi              PÜŞUD      SFB 14.13  xərc A 1.779  xərc B  162.1 ms
-  adi              QÜERTY+6   SFB  4.69  xərc A 1.465  xərc B  154.0 ms
-  adi              Optimal    SFB  1.38  xərc A 1.166  xərc B  148.0 ms
+vikipediya: PÜŞUD SFB 14.12%, sait–samit payı 85.2%; lər/lar düyməsi ilə yığılan hərflər 4.09% (136,249 basma)
+  adi              QÜERTY-Az  SFB  7.72  xərc A 2.272  xərc B  169.6 ms
+  adi              PÜŞUD      SFB 14.12  xərc A 1.779  xərc B  162.1 ms
+  adi              QÜERTY+6   SFB  4.68  xərc A 1.465  xərc B  154.0 ms
+  adi              Optimal    SFB  1.32  xərc A 1.169  xərc B  147.6 ms
   lər/lar düyməli  QÜERTY-Az  SFB  8.09  xərc A 2.304  xərc B  169.6 ms
-  lər/lar düyməli  PÜŞUD      SFB 13.93  xərc A 1.808  xərc B  162.5 ms
+  lər/lar düyməli  PÜŞUD      SFB 13.92  xərc A 1.808  xərc B  162.5 ms
   lər/lar düyməli  QÜERTY+6   SFB  4.86  xərc A 1.486  xərc B  154.2 ms
-  lər/lar düyməli  Optimal    SFB  1.45  xərc A 1.201  xərc B  149.0 ms
-  lər/lar düyməli PÜŞUD vs adi QÜERTY+6: SFB 13.93 vs 4.69, A 1.808 vs 1.465, B 162.5 vs 154.0
+  lər/lar düyməli  Optimal    SFB  1.38  xərc A 1.204  xərc B  148.6 ms
+  lər/lar düyməli PÜŞUD vs adi QÜERTY+6: SFB 13.92 vs 4.68, A 1.808 vs 1.465, B 162.5 vs 154.0
 
 Yazıldı: results/pusud_original.csv, results/pusud_cv_sfb.csv

@@ -16,14 +16,17 @@ from scipy import linalg, optimize, sparse, stats
 FIXED = ["kəsişmə", "sinif (A−M)", "sessiya (5−0)", "sinif × sessiya"]
 
 
-def design(part, item, c, s):
-    """X (N×4) və Z (N×q, seyrək), hər təsadüfi komponent üçün sütun blokları."""
+def design(part, item, c, s, covars=None):
+    """X (N×(4 + k)) və Z (N×q, seyrək), hər təsadüfi komponent üçün sütun blokları. covars: əlavə sabit effektlər
+    (N×k; beşli rəy, 06.12.2026 — məs. əl alternasiyası); ilk 4 sütun və onların indeksləri dəyişmir."""
     part = np.asarray(part)
     item = np.asarray(item)
     c = np.asarray(c, float)
     s = np.asarray(s, float)
     N = len(c)
     X = np.column_stack([np.ones(N), c, s, c * s])
+    if covars is not None:
+        X = np.column_stack([X, np.asarray(covars, float).reshape(N, -1)])
     _, pi = np.unique(part, return_inverse=True)
     _, ii = np.unique(item, return_inverse=True)
     npart, nitem = pi.max() + 1, ii.max() + 1
@@ -42,10 +45,11 @@ COMPONENTS = ["iştirakçı: kəsişmə", "iştirakçı: sinif", "iştirakçı: 
               "bigram: kəsişmə", "bigram: sessiya"]
 
 
-def fit(y, part, item, c, s, starts=2):
-    """REML (starts: neçə başlanğıc nöqtədən optimallaşdırma). Qaytarır: β, se, z, p (hər biri 4), σ (qalıq), komponent SD-ləri (6), uğur bayrağı."""
+def fit(y, part, item, c, s, starts=2, covars=None):
+    """REML (starts: neçə başlanğıc nöqtədən optimallaşdırma). Qaytarır: β, se, z, p (hər biri 4 + kovariat sayı),
+    σ (qalıq), komponent SD-ləri (6), uğur bayrağı."""
     y = np.asarray(y, float)
-    X, Z, comp = design(part, item, c, s)
+    X, Z, comp = design(part, item, c, s, covars)
     N, p = X.shape
     ZtZ = (Z.T @ Z).toarray()
     ZtX = np.asarray(Z.T @ X)
@@ -67,7 +71,12 @@ def fit(y, part, item, c, s, starts=2):
         return L, RX, cb, r2, M
 
     def dev(theta):
-        L, RX, _, r2, _ = solve(theta)
+        try:
+            L, RX, _, r2, _ = solve(theta)
+        except linalg.LinAlgError:
+            # böyük θ-da M ədədi olaraq müsbət müəyyən olmaya bilər (study_design_checks, kovariatlı model);
+            # əvvəllər bu halda proqram dayanırdı, uğurlu hallarda nəticə dəyişmir
+            return np.inf
         if r2 <= 0:
             return np.inf
         return (2 * np.log(np.diag(L)).sum() + 2 * np.log(np.diag(RX)).sum()

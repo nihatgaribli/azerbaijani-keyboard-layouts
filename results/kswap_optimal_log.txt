@@ -4,45 +4,45 @@ Dəqiq tam sayma (k ≤ 3)…
 ILS: 2 model × 12 k × 16 iş × 150 iterasiya…
 
 == Xərc modeli A
-  k= 1: acgöz 2.02950  ən yaxşı 2.02950  fərq +0.00000  (acgöz = qazancın 100.0%)  ILS 16/16  dəqiq: ILS tapdı  → (f n)
-  k= 2: acgöz 1.82895  ən yaxşı 1.82895  fərq +0.00000  (acgöz = qazancın 100.0%)  ILS 16/16  dəqiq: ILS tapdı  → (a k) (f n)
-  k= 3: acgöz 1.69526  ən yaxşı 1.69526  fərq +0.00000  (acgöz = qazancın 100.0%)  ILS 16/16  dəqiq: ILS tapdı  → (a k) (f n) (j ə)
-  k= 4: acgöz 1.59996  ən yaxşı 1.59996  fərq +0.00000  (acgöz = qazancın 100.0%)  ILS 16/16  → (a k) (f n) (j ə) (m ü)
-  k= 5: acgöz 1.52027  ən yaxşı 1.50961  fərq +0.01066  (acgöz = qazancın 98.6%)  ILS 16/16  → (a k) (e m) (f n) (j ə) (y ü)
-  k= 6: acgöz 1.44609  ən yaxşı 1.43086  fərq +0.01523  (acgöz = qazancın 98.2%)  ILS 13/16  → (a k) (e m) (f n) (h ə) (i j) (y ü)
-  k= 7: acgöz 1.39274  ən yaxşı 1.37751  fərq +0.01523  (acgöz = qazancın 98.3%)  ILS 14/16  → (a k) (e m) (f n) (g r) (h ə) (i j) (y ü)
-  k= 8: acgöz 1.35171  ən yaxşı 1.34150  fərq +0.01021  (acgöz = qazancın 98.9%)  ILS 11/16  → (a k) (e m) (f o n) (g r) (h ə) (i j) (y ü)
-  k= 9: acgöz 1.32751  ən yaxşı 1.31448  fərq +0.01302  (acgöz = qazancın 98.7%)  ILS 2/16  → (a k) (e m) (f o n) (g t) (h ə) (i j) (r s) (y ü)
-  k=10: acgöz 1.30860  ən yaxşı 1.28524  fərq +0.02337  (acgöz = qazancın 97.7%)  ILS 2/16  → (a d) (b u) (f ə) (g t ı) (h y) (i s) (j r) (k n) (o v)
-  k=11: acgöz 1.29478  ən yaxşı 1.25327  fərq +0.04151  (acgöz = qazancın 96.0%)  ILS 1/16  → (a d) (b n j) (f ə) (g t ı) (h y) (i s) (k u r) (o v)
-  k=12: acgöz 1.28115  ən yaxşı 1.23231  fərq +0.04884  (acgöz = qazancın 95.4%)  ILS 4/16  → (a d) (b n j) (c ö) (f ə) (g t ı) (h y) (i s) (k u r) (o v)
+  k= 1: acgöz 2.02838  ən yaxşı 2.02838  fərq +0.00000  (acgöz = qazancın 100.0%)  ILS 16/16  dəqiq: ILS tapdı  → (f n)
+  k= 2: acgöz 1.82749  ən yaxşı 1.82749  fərq +0.00000  (acgöz = qazancın 100.0%)  ILS 16/16  dəqiq: ILS tapdı  → (a k) (f n)
+  k= 3: acgöz 1.69328  ən yaxşı 1.69328  fərq +0.00000  (acgöz = qazancın 100.0%)  ILS 16/16  dəqiq: ILS tapdı  → (a k) (f n) (j ə)
+  k= 4: acgöz 1.59634  ən yaxşı 1.59634  fərq +0.00000  (acgöz = qazancın 100.0%)  ILS 16/16  → (a k) (f n) (j ə) (m ü)
+  k= 5: acgöz 1.51840  ən yaxşı 1.50795  fərq +0.01045  (acgöz = qazancın 98.7%)  ILS 16/16  → (a k) (e m) (f n) (j ə) (y ü)
+  k= 6: acgöz 1.44456  ən yaxşı 1.43058  fərq +0.01398  (acgöz = qazancın 98.4%)  ILS 15/16  → (a k) (e m) (f n) (h ə) (i j) (y ü)
+  k= 7: acgöz 1.39182  ən yaxşı 1.37784  fərq +0.01398  (acgöz = qazancın 98.5%)  ILS 13/16  → (a k) (e m) (f n) (g r) (h ə) (i j) (y ü)
+  k= 8: acgöz 1.35065  ən yaxşı 1.34082  fərq +0.00983  (acgöz = qazancın 99.0%)  ILS 10/16  → (a k) (e m) (f n) (g r) (h o i) (j ə) (y ü)
+  k= 9: acgöz 1.32611  ən yaxşı 1.31512  fərq +0.01099  (acgöz = qazancın 98.9%)  ILS 10/16  → (a j y) (e m) (f ü n) (g r) (h o i) (k ə)
+  k=10: acgöz 1.30785  ən yaxşı 1.28381  fərq +0.02404  (acgöz = qazancın 97.6%)  ILS 3/16  → (a l s) (e m) (f n) (g r) (h ı) (i j ş) (k ə) (y ü)
+  k=11: acgöz 1.29400  ən yaxşı 1.25316  fərq +0.04084  (acgöz = qazancın 96.1%)  ILS 1/16  → (a d) (b n j) (f ə) (g t ı) (h y) (i s) (k u r) (o v)
+  k=12: acgöz 1.28018  ən yaxşı 1.23179  fərq +0.04839  (acgöz = qazancın 95.4%)  ILS 4/16  → (a d) (b n j) (c ö) (f ə) (g t ı) (h y) (i s) (k u r) (o v)
 
 == Xərc modeli B
-  k= 1: acgöz 162.80196  ən yaxşı 162.80196  fərq +0.00000  (acgöz = qazancın 100.0%)  ILS 16/16  dəqiq: ILS tapdı  → (a l)
-  k= 2: acgöz 158.26839  ən yaxşı 158.26839  fərq +0.00000  (acgöz = qazancın 100.0%)  ILS 16/16  dəqiq: ILS tapdı  → (a l) (k ə)
-  k= 3: acgöz 155.85640  ən yaxşı 155.36108  fərq +0.49532  (acgöz = qazancın 96.7%)  ILS 16/16  dəqiq: ILS tapdı  → (a k) (j ə l)
-  k= 4: acgöz 153.67961  ən yaxşı 152.89429  fərq +0.78533  (acgöz = qazancın 95.5%)  ILS 16/16  → (a k) (f r) (j ə l)
-  k= 5: acgöz 151.47135  ən yaxşı 150.65948  fərq +0.81187  (acgöz = qazancın 95.9%)  ILS 16/16  → (a k) (f r) (j ə l) (ü ş)
-  k= 6: acgöz 150.26799  ən yaxşı 149.49597  fərq +0.77202  (acgöz = qazancın 96.3%)  ILS 12/16  → (a k) (f r) (j ə l) (u ş) (ü ğ)
-  k= 7: acgöz 149.17226  ən yaxşı 148.33002  fərq +0.84225  (acgöz = qazancın 96.2%)  ILS 13/16  → (a k) (e ğ) (f r) (j ə l) (u ş) (ç ü)
-  k= 8: acgöz 148.45513  ən yaxşı 147.63888  fərq +0.81625  (acgöz = qazancın 96.4%)  ILS 6/16  → (a k) (d n) (e ş) (f r) (i ı) (j ə l) (ç ü)
-  k= 9: acgöz 147.99715  ən yaxşı 147.01546  fərq +0.98169  (acgöz = qazancın 95.8%)  ILS 4/16  → (a k) (d j ə l) (e ş) (f r) (i ı) (n s) (ç ü)
-  k=10: acgöz 147.63584  ən yaxşı 146.63012  fərq +1.00572  (acgöz = qazancın 95.8%)  ILS 6/16  → (a k) (d j ə l) (e ş) (f r) (i ı) (n s) (v y) (ç ü)
-  k=11: acgöz 147.26658  ən yaxşı 146.02840  fərq +1.23819  (acgöz = qazancın 94.9%)  ILS 1/16  → (a f ə s ı) (b o) (d k i) (j r) (p z) (q ö) (t u)
-  k=12: acgöz 146.89322  ən yaxşı 145.30826  fərq +1.58497  (acgöz = qazancın 93.7%)  ILS 1/16  → (a f ğ ü) (b o) (c ö) (d j ə) (i s) (k n) (p z) (r ı) (t u)
+  k= 1: acgöz 162.82221  ən yaxşı 162.82221  fərq +0.00000  (acgöz = qazancın 100.0%)  ILS 16/16  dəqiq: ILS tapdı  → (a l)
+  k= 2: acgöz 158.28584  ən yaxşı 158.28584  fərq +0.00000  (acgöz = qazancın 100.0%)  ILS 16/16  dəqiq: ILS tapdı  → (a l) (k ə)
+  k= 3: acgöz 155.89621  ən yaxşı 155.35746  fərq +0.53875  (acgöz = qazancın 96.4%)  ILS 16/16  dəqiq: ILS tapdı  → (a k) (j ə l)
+  k= 4: acgöz 153.67175  ən yaxşı 152.91616  fərq +0.75559  (acgöz = qazancın 95.7%)  ILS 16/16  → (a k) (f r) (j ə l)
+  k= 5: acgöz 151.47085  ən yaxşı 150.63396  fərq +0.83689  (acgöz = qazancın 95.8%)  ILS 15/16  → (a k) (f r) (j ə l) (ü ş)
+  k= 6: acgöz 150.25590  ən yaxşı 149.41307  fərq +0.84283  (acgöz = qazancın 96.0%)  ILS 14/16  → (a k) (f r) (j ə l) (u ş) (ü ğ)
+  k= 7: acgöz 149.10950  ən yaxşı 148.26506  fərq +0.84444  (acgöz = qazancın 96.2%)  ILS 11/16  → (a k) (e ğ) (f r) (j ə l) (u ş) (ç ü)
+  k= 8: acgöz 148.37915  ən yaxşı 147.63392  fərq +0.74523  (acgöz = qazancın 96.7%)  ILS 6/16  → (a k) (d n) (e ş) (f r) (i ı) (j ə l) (ç ü)
+  k= 9: acgöz 147.93006  ən yaxşı 146.97434  fərq +0.95572  (acgöz = qazancın 95.9%)  ILS 3/16  → (a k) (d j ə l) (e ş) (f r) (i ı) (n s) (ç ü)
+  k=10: acgöz 147.57042  ən yaxşı 146.58441  fərq +0.98601  (acgöz = qazancın 95.9%)  ILS 4/16  → (a k) (d j ə l) (e p) (f r) (i ı) (n s) (u ç) (ü ş)
+  k=11: acgöz 147.18264  ən yaxşı 146.01980  fərq +1.16284  (acgöz = qazancın 95.2%)  ILS 1/16  → (a f b ı) (c o) (d k ə) (i s) (j r) (p q) (t u) (z ö)
+  k=12: acgöz 146.84507  ən yaxşı 145.23375  fərq +1.61132  (acgöz = qazancın 93.6%)  ILS 1/16  → (a f ğ ü) (b o) (c ö) (d j ə) (i s) (k n) (p z) (r ı) (t u)
 
 == k = 6 düzülüşləri, 3 korpus
-  kitab      QÜERTY+6 (acgöz A)   A 1.4461  B  153.82 ms  SFB  4.17  orta 58.76  sıçrayış  1.69
-  kitab      ən yaxşı 6 (A)       A 1.4309  B  153.82 ms  SFB  3.52  orta 59.91  sıçrayış  1.82
-  kitab      ən yaxşı 6 (B)       A 1.7385  B  149.50 ms  SFB  3.67  orta 50.03  sıçrayış  8.16
-  kitab      PÜŞUD                A 1.8043  B  161.67 ms  SFB 14.48  orta 59.59  sıçrayış  3.38
+  kitab      QÜERTY+6 (acgöz A)   A 1.4446  B  153.82 ms  SFB  4.17  orta 58.88  sıçrayış  1.66
+  kitab      ən yaxşı 6 (A)       A 1.4306  B  153.86 ms  SFB  3.52  orta 60.02  sıçrayış  1.79
+  kitab      ən yaxşı 6 (B)       A 1.7372  B  149.41 ms  SFB  3.55  orta 50.07  sıçrayış  8.18
+  kitab      PÜŞUD                A 1.8009  B  161.56 ms  SFB 14.42  orta 59.68  sıçrayış  3.32
   şərh       QÜERTY+6 (acgöz A)   A 1.5479  B  155.40 ms  SFB  4.31  orta 54.32  sıçrayış  2.10
-  şərh       ən yaxşı 6 (A)       A 1.4719  B  154.22 ms  SFB  3.64  orta 55.55  sıçrayış  2.11
+  şərh       ən yaxşı 6 (A)       A 1.4719  B  154.22 ms  SFB  3.64  orta 55.55  sıçrayış  2.10
   şərh       ən yaxşı 6 (B)       A 1.7811  B  152.04 ms  SFB  4.37  orta 47.45  sıçrayış  8.52
   şərh       PÜŞUD                A 1.9138  B  162.47 ms  SFB 14.52  orta 55.21  sıçrayış  4.14
-  vikipediya QÜERTY+6 (acgöz A)   A 1.4653  B  154.01 ms  SFB  4.69  orta 58.86  sıçrayış  1.95
-  vikipediya ən yaxşı 6 (A)       A 1.4299  B  153.52 ms  SFB  4.04  orta 60.01  sıçrayış  2.08
-  vikipediya ən yaxşı 6 (B)       A 1.7381  B  149.73 ms  SFB  3.93  orta 49.57  sıçrayış  8.21
-  vikipediya PÜŞUD                A 1.7793  B  162.09 ms  SFB 14.13  orta 60.07  sıçrayış  3.19
+  vikipediya QÜERTY+6 (acgöz A)   A 1.4654  B  154.01 ms  SFB  4.68  orta 58.85  sıçrayış  1.96
+  vikipediya ən yaxşı 6 (A)       A 1.4299  B  153.52 ms  SFB  4.03  orta 60.00  sıçrayış  2.09
+  vikipediya ən yaxşı 6 (B)       A 1.7378  B  149.74 ms  SFB  3.93  orta 49.57  sıçrayış  8.20
+  vikipediya PÜŞUD                A 1.7791  B  162.08 ms  SFB 14.12  orta 60.07  sıçrayış  3.19
 
 Yazıldı: results/kswap_optimal.csv, kswap_best6.csv, kswap_optimal_layouts.txt

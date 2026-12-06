@@ -45,7 +45,8 @@ GRID, AXIS, SURFACE = "#e1e0d9", "#c3c2b7", "#ffffff"
 SEQ = ["#cde2fb", "#9ec5f4", "#6da7ec", "#3987e5", "#256abf", "#184f95", "#0d366b"]
 
 plt.rcParams.update({
-    "font.family": "DejaVu Sans", "font.size": 8, "axes.titlesize": 9, "axes.labelsize": 8,
+    "font.family": "Arial", "font.size": 8,  # PLOS ONE: Arial/Times, 8–12 pt
+    "axes.titlesize": 9, "axes.labelsize": 8,
     "axes.edgecolor": AXIS, "axes.labelcolor": INK2, "axes.linewidth": 0.6,
     "xtick.color": MUTED, "ytick.color": MUTED, "xtick.labelcolor": INK2, "ytick.labelcolor": INK2,
     "xtick.major.width": 0.6, "ytick.major.width": 0.6, "text.color": INK,
@@ -66,6 +67,11 @@ def save(fig, name):
     for ext in ("pdf", "png"):
         fig.savefig(os.path.join(FIG, f"{name}.{ext}"), dpi=300, bbox_inches="tight")
     plt.close(fig)
+    # PLOS ONE: TIFF, RGB (alfa kanalı yox), LZW, 300 dpi, en 789–2250 piksel
+    from PIL import Image
+    im = Image.open(os.path.join(FIG, f"{name}.png")).convert("RGB")
+    assert 789 <= im.width <= 2250 and im.height <= 2625, (name, im.size)
+    im.save(os.path.join(FIG, f"{name}.tif"), compression="tiff_lzw", dpi=(300, 300))
     print(f"  {name}.pdf / .png")
 
 
@@ -86,14 +92,14 @@ def fig_kcurve():
                 v = ref[(c, n, key)]
                 ax.axhline(v, color=COLOR[n], lw=1.2, zorder=1)
                 ax.annotate(NAME[n], (12.4, v), xytext=(0, dy), textcoords="offset points",
-                            color=INK2, va=va, ha="right", fontsize=7)
+                            color=INK2, va=va, ha="right", fontsize=8)
             ax.plot(ks, ys, color=COLOR["QÜERTY-Az"], lw=1.6, marker="o", ms=3, mew=0,
                     zorder=3, label="QWERTY-Az + k swaps")
             ax.plot([6], [ys[6]], marker="o", ms=8, color=COLOR["QÜERTY+6"], mec=SURFACE,
                     mew=1.5, zorder=4, ls="none", label="QWERTY+6 (proposal)")
             ax.annotate(f"{ys[6]:.2f}", (6, ys[6]), xytext=(-6, -6) if i == 0 else (0, -12),
                         textcoords="offset points", ha="right" if i == 0 else "center",
-                        va="top" if i == 0 else "baseline", fontsize=7, color=INK)
+                        va="top" if i == 0 else "baseline", fontsize=8, color=INK)
             if i == 0:
                 ax.set_title(CORPUS[c] + (" (train)" if c == "kitab" else " (test)"), color=INK)
             if j == 0:
@@ -105,7 +111,7 @@ def fig_kcurve():
     axes[0, 0].set_ylim(1.0, 2.4)
     axes[1, 0].set_ylim(0, 16)
     h, lab = axes[0, 0].get_legend_handles_labels()
-    fig.legend(h, lab, loc="upper center", ncol=2, bbox_to_anchor=(0.5, 1.03), fontsize=7.5)
+    fig.legend(h, lab, loc="upper center", ncol=2, bbox_to_anchor=(0.5, 1.03), fontsize=8)
     fig.tight_layout(rect=(0, 0, 1, 0.97))
     save(fig, "fig_kcurve")
 
@@ -131,29 +137,32 @@ def fig_tradeoff():
             ax.plot([x(r) for r in ser], [float(r[key]) for r in ser], color=color, lw=1.6,
                     marker="o", ms=3, mew=0, zorder=3, label=lab)
         # QWERTY+6 etiketi nöqtənin solunda-altında, eyni əl variantı sağında-üstündə (xətlərdən uzaq)
-        for r, name, color, off, ha, va in ((g[6], "QWERTY+6", COLOR["QÜERTY+6"], (-7, -7), "right", "top"),
+        q6 = ((-7, -7), "right", "top") if model == "A" else ((6, -7), "left", "top")   # B: Pareto pilləsindən uzaq
+        for r, name, color, off, ha, va in ((g[6], "QWERTY+6", COLOR["QÜERTY+6"], *q6),
                                             (sh[6], "same-hand +6", SAMEHAND, (4, 7), "left", "bottom")):
             ax.plot([x(r)], [float(r[key])], marker="o", ms=8, color=color, mec=SURFACE, mew=1.5,
                     zorder=4, ls="none")
             ax.annotate(name, (x(r), float(r[key])), xytext=off, textcoords="offset points",
-                        ha=ha, va=va, fontsize=7, color=INK)
+                        ha=ha, va=va, fontsize=8, color=INK)
         for n in ("PÜŞUD", "Optimal"):
             r = next(r for r in rows if r["seriya"] == n)
             ax.plot([x(r)], [float(r[key])], marker="D", ms=6, color=COLOR[n], mec=SURFACE, mew=1.2,
                     zorder=4, ls="none")
             # PÜŞUD etiketi markerin altında (eyni əl etiketi ilə toqquşmasın), Optimal solunda
-            off, ha, va = ((4, -7), "right", "top") if n == "PÜŞUD" else ((-6, 0), "right", "center")
+            # Optimal: A panelində Pareto xətti markerin solundan keçir, ona görə etiket sol-aşağıdadır
+            off, ha, va = (((4, -7), "right", "top") if n == "PÜŞUD" else
+                           ((-6, -5), "right", "top") if model == "A" else ((-6, 0), "right", "center"))
             ax.annotate(NAME[n], (x(r), float(r[key])), xytext=off, textcoords="offset points",
-                        ha=ha, va=va, fontsize=7, color=INK)
+                        ha=ha, va=va, fontsize=8, color=INK)
         ax.annotate("QWERTY-Az", (0, float(g[0][key])), xytext=(4, 5), textcoords="offset points",
-                    ha="left", va="bottom", fontsize=7, color=INK)
+                    ha="left", va="bottom", fontsize=8, color=INK)
         lo, hi = ax.get_ylim()
-        ax.set_ylim(lo, hi + 0.06 * (hi - lo))
+        ax.set_ylim(lo - (0.04 * (hi - lo) if model == "A" else 0), hi + 0.06 * (hi - lo))
         ax.set_xlim(-3, 103)
         ax.set_ylabel(ylabel)
     axes[1].set_xlabel("Keystrokes on relocated letters (%)")
     h, lab = axes[0].get_legend_handles_labels()
-    fig.legend(h, lab, loc="upper center", ncol=1, bbox_to_anchor=(0.5, 1.02), fontsize=7.5)
+    fig.legend(h, lab, loc="upper center", ncol=1, bbox_to_anchor=(0.5, 1.02), fontsize=8)
     fig.tight_layout(rect=(0, 0, 1, 0.92))
     save(fig, "fig_tradeoff")
 
@@ -169,12 +178,12 @@ def fig_sfb():
             x = j + (i - 1.5) * (width + gap)
             ax.bar(x, v, width, color=COLOR[n], label=NAME[n] if j == 0 else None, zorder=2)
             ax.errorbar(x, v, yerr=[[v - lo], [hi - v]], color=INK, lw=0.8, capsize=1.5, zorder=3)
-            ax.text(x, hi + 0.25, f"{v:.1f}", ha="center", va="bottom", fontsize=6.5, color=INK)
+            ax.text(x, hi + 0.25, f"{v:.1f}", ha="center", va="bottom", fontsize=8, color=INK)
     ax.set_xticks(range(len(CORPORA)), [CORPUS[c] for c in CORPORA])
     ax.tick_params(axis="x", length=0)
     ax.set_ylabel("Same-finger bigrams (%)")
     ax.set_ylim(0, 16.5)
-    ax.legend(ncol=4, loc="upper center", bbox_to_anchor=(0.5, 1.14), fontsize=7)
+    ax.legend(ncol=4, loc="upper center", bbox_to_anchor=(0.5, 1.14), fontsize=8)
     fig.tight_layout()
     save(fig, "fig_sfb")
 
@@ -233,7 +242,7 @@ def fig_finger_load(load):
     ax.set_xticks(range(8), FINGERS)
     ax.tick_params(axis="x", length=0)
     ax.set_ylabel("Share of keystrokes (%)")
-    ax.legend(ncol=4, loc="upper center", bbox_to_anchor=(0.5, 1.15), fontsize=7)
+    ax.legend(ncol=4, loc="upper center", bbox_to_anchor=(0.5, 1.15), fontsize=8)
     fig.tight_layout()
     save(fig, "fig_finger_load")
 

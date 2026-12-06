@@ -1,6 +1,7 @@
 book_sentences_200k.txt: SHA-256 OK
-book.txt: 194,368 sətir
-SentimentLabeledCommentsTwoDomainsMerged.csv: SHA-256 OK
-comments.txt: 55,673 şərh
+book.txt: 172,286 sətir (22,082 təkrar silindi, 194,368 sətirdən; sətirlərin 11.4%-i, simvolların 7.7%-i)
+SentimentLabeledCommentsTwoDomainsMerged.xlsx: SHA-256 OK
+comments.txt: 55,662 şərh (11 təkrar silindi)
 azwiki_20231101.parquet: SHA-256 OK
-wiki.txt: 3,344 məqalə (namizəd 80,103), ~10,003,632 hərf
+stimuli_source_wiki.txt: 3,344 məqalə (namizəd 80,103), ~10,003,632 hərf
+wiki.txt: 3,357 məqalə (namizəd 80,103), ~10,000,730 hərf, 413 təkrar sətir silindi

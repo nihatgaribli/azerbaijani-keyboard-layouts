@@ -2,21 +2,21 @@
 
 Code, data and materials for a corpus-based comparison of Azerbaijani keyboard layouts.
 
-The national standard **PÜŞUD** (AZS 495-2010) has a same-finger bigram rate of 14.5%, about twice that of the common **QWERTY-Az** layout (7.8%). **QWERTY+6** keeps QWERTY-Az and swaps six letter pairs (`f↔n, a↔k, j↔ə, m↔ü, e↔y, h↔i`). This lowers the same-finger rate to 4.2%.
+The national standard **PÜŞUD** (AZS 495-2010) has a same-finger bigram rate of 14.4% on the book corpus, about twice that of the common **QWERTY-Az** layout (7.7%). **QWERTY+6** keeps QWERTY-Az and swaps six letter pairs (`f↔n, a↔k, j↔ə, m↔ü, e↔y, h↔i`). This lowers the same-finger rate to 4.2%.
 
 QWERTY+6 outperforms PÜŞUD on three corpora (books, social-media and e-commerce comments, Wikipedia) under cost models A (a simplified effort model) and B (the measured digraph costs of İşeri & Ekşioğlu, 2015); under cost C (inter-key times from 136M Keystrokes) the two are close until English typing practice is removed by a post hoc adjustment. The ranking holds for all 27 penalty-weight settings tested.
 
-Paper draft: [`paper/draft.md`](paper/draft.md), with an IEEE version in [`paper/latex/`](paper/latex/).
+Paper: [`paper/draft.md`](paper/draft.md) (master text, PLOS ONE structure). The journal version for the *International Journal of Industrial Ergonomics* (Elsevier, elsarticle) is built from it by `paper/ijie/build_ijie.py` into [`paper/ijie/`](paper/ijie/); an earlier PLOS ONE build is archived in [`paper/plos/`](paper/plos/). An earlier, shorter IEEE conference version is archived in [`paper/latex/`](paper/latex/).
 
 ## Reproduce
 
-Requirements: Python ≥ 3.10 with `numpy`, `scipy`, `pandas`, `pyarrow`, `openpyxl`, `matplotlib`, and `statsmodels` (required by `tests/test_lmm.py`, a step of `run_all.py`, which checks the mixed model in `lmm.py`).
+Requirements: Python ≥ 3.10 with `numpy`, `scipy`, `pandas`, `pyarrow`, `openpyxl`, `matplotlib`, and `statsmodels` (required by `tests/test_lmm.py`, a step of `run_all.py`, which checks the mixed model in `lmm.py`). Building the journal version also needs `pandoc` (≥ 3) and a LaTeX distribution with `pdflatex` and `bibtex`.
 
 ```bash
 python -X utf8 run_all.py --prep
 ```
 
-- **Run time.** About 2 h 36 min on 16 cores, most of it in `power_sim.py`. `data_prep.py` also downloads the 136M Keystrokes archive (1.5 GB, non-commercial research licence with attribution); it is not redistributed.
+- **Run time.** About 5 h on 16 cores (measured 06.12.2026): about 26 min for the corpus analyses, 2 h 43 min for `power_sim.py` and 1 h 56 min for `study_design_checks.py`. `data_prep.py` also downloads the 136M Keystrokes archive (1.5 GB, non-commercial research licence with attribution); it is not redistributed.
 - **What it does.** It downloads the corpora into `data/raw/` (pinned to fixed commits and verified by SHA-256) and regenerates every number in `results/` and every figure in `results/figures/`.
 - **Seeds.** All random seeds are fixed.
 - **Logs.** Each script writes its output to `results/<script>_log.txt`.
@@ -44,6 +44,9 @@ python -X utf8 run_all.py --prep
 | `make_keyboards.py` | Writes the QWERTY+6 keyboard files |
 | `make_typing_test.py` | Builds the typing-test app |
 | `analyze_study.py` | Analyses the user-study data |
+| `reviewer_checks.py` | Checks requested by the simulated five-reviewer panel: cost decompositions and break-even points, re-derived greedy swaps, cost-C variants, QAP lower bounds, extra layout metrics, hand alternation of the study's bigram classes |
+| `study_design_checks.py` | Simulates the user study under a realistic null (hand alternation without a same-finger cost) with and without covariates |
+| `paper/ijie/build_ijie.py` | Builds the journal manuscript (elsarticle LaTeX, PDF), highlights and figure files from `paper/draft.md` |
 | `tests/check_paper_numbers.py` | Checks every number in the paper against `results/` (last step of `run_all.py`) |
 
 ## Keyboard files
@@ -76,6 +79,8 @@ Participant data (`data/study/`) is excluded from the repository.
 | Wikipedia sample (`data/wiki.txt`, `docs/stimuli/`) | wikimedia/wikipedia `20231101.az` | CC BY-SA 4.0 |
 | Digraph costs (`data/iseri2015_*.txt`) | Transcribed from İşeri & Ekşioğlu (2015), *Int. J. Industrial Ergonomics* 48, 127–138 | Cite the original paper |
 | KBDAZEL definition (`data/raw/KBDAZEL_kbdlayout.info.klc`) | kbdlayout.info export of Windows `kbdazel.dll` | © Microsoft; used as reference |
+
+The corpus files (`data/book.txt`, `data/comments.txt`, `data/wiki.txt`) are not stored in the repository: `data_prep.py` rebuilds them from the pinned sources and verifies their hashes. Only the small reference files (`data/iseri2015_*.txt`, `data/raw/KBDAZEL_kbdlayout.info.klc`, `data/raw/xkb_symbols_az`) are included.
 
 The code is released under the MIT licence (`LICENSE`). Data files keep the licences of their sources.
 

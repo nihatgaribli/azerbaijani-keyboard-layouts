@@ -1,75 +1,75 @@
 
 == Xərc A: hovuz 46, cəbhədə 27
-  R   0.00%  xərc    2.2918  λ=6.0
-  R   0.00%  xərc    2.2918  QÜERTY-Az
-  R   0.61%  xərc    2.2632  λ=4.0
-  R   7.42%  xərc    2.0471  eyni əl k=1
-  R   8.08%  xərc    2.0295  acgöz k=1
-  R   9.89%  xərc    1.9533  λ=2.0
-  R   9.89%  xərc    1.9533  λ=2.5
-  R   9.89%  xərc    1.9533  λ=3.0
-  R  19.53%  xərc    1.8483  eyni əl k=2
-  R  20.34%  xərc    1.8290  acgöz k=2
-  R  24.28%  xərc    1.7048  λ=1.5
-  R  30.27%  xərc    1.6953  acgöz k=3
-  R  36.18%  xərc    1.6000  acgöz k=4
-  R  41.39%  xərc    1.5203  acgöz k=5
-  R  44.87%  xərc    1.4016  λ=1.25
-  R  49.60%  xərc    1.3493  λ=0.75
-  R  49.60%  xərc    1.3493  λ=1.0
-  R  52.88%  xərc    1.3271  λ=0.6
-  R  66.37%  xərc    1.2948  acgöz k=11
-  R  70.17%  xərc    1.2812  acgöz k=12
-  R  71.12%  xərc    1.2218  λ=0.5
-  R  74.57%  xərc    1.2047  λ=0.4
-  R  84.32%  xərc    1.1688  λ=0.3
-  R  88.34%  xərc    1.1607  λ=0.2
-  R  90.05%  xərc    1.1581  λ=0.1
-  R  91.48%  xərc    1.1573  λ=0
-  R  91.48%  xərc    1.1573  Optimal
-  QÜERTY+6     R  52.10%  xərc 1.4461  eyni R ilə cəbhə 1.3493  fərq +0.0968
-  Eyni əl +6   R  50.07%  xərc 1.5270  eyni R ilə cəbhə 1.3493  fərq +0.1776
-  PÜŞUD        R  95.87%  xərc 1.8043  eyni R ilə cəbhə 1.1573  fərq +0.6471
+  R   0.00%  xərc    2.2930  λ=6.0
+  R   0.00%  xərc    2.2930  QÜERTY-Az
+  R   0.63%  xərc    2.2632  λ=4.0
+  R   7.48%  xərc    2.0462  eyni əl k=1
+  R   8.11%  xərc    2.0284  acgöz k=1
+  R   9.95%  xərc    1.9512  λ=2.0
+  R   9.95%  xərc    1.9512  λ=2.5
+  R   9.95%  xərc    1.9512  λ=3.0
+  R  19.62%  xərc    1.8468  eyni əl k=2
+  R  20.39%  xərc    1.8275  acgöz k=2
+  R  24.40%  xərc    1.7015  λ=1.5
+  R  30.36%  xərc    1.6933  acgöz k=3
+  R  36.31%  xərc    1.5963  acgöz k=4
+  R  41.50%  xərc    1.5184  acgöz k=5
+  R  45.02%  xərc    1.3988  λ=1.25
+  R  49.75%  xərc    1.3457  λ=0.75
+  R  49.75%  xərc    1.3457  λ=1.0
+  R  52.95%  xərc    1.3244  λ=0.6
+  R  66.24%  xərc    1.3079  acgöz k=10
+  R  70.05%  xərc    1.2802  acgöz k=12
+  R  71.03%  xərc    1.2207  λ=0.5
+  R  74.96%  xərc    1.2017  λ=0.4
+  R  84.29%  xərc    1.1679  λ=0.3
+  R  88.32%  xərc    1.1592  λ=0.2
+  R  90.65%  xərc    1.1558  λ=0.1
+  R  93.82%  xərc    1.1551  λ=0
+  R  93.82%  xərc    1.1551  Optimal
+  QÜERTY+6     R  52.16%  xərc 1.4446  eyni R ilə cəbhə 1.3457  fərq +0.0988
+  Eyni əl +6   R  49.99%  xərc 1.5274  eyni R ilə cəbhə 1.3457  fərq +0.1817
+  PÜŞUD        R  95.88%  xərc 1.8009  eyni R ilə cəbhə 1.1551  fərq +0.6457
 
 == Xərc B: hovuz 46, cəbhədə 20
-  R   0.00%  xərc  170.4677  λ=150
-  R   0.00%  xərc  170.4677  QÜERTY-Az
-  R   1.57%  xərc  168.6048  λ=62.5
-  R   1.57%  xərc  168.6048  λ=75
-  R   1.57%  xərc  168.6048  λ=100
-  R  19.53%  xərc  164.1521  eyni əl k=2
-  R  20.34%  xərc  163.5020  acgöz k=2
-  R  25.81%  xərc  154.3228  λ=37.5
-  R  25.81%  xərc  154.3228  λ=50
-  R  38.80%  xərc  149.5877  λ=31
-  R  45.80%  xərc  147.6191  λ=25
-  R  53.41%  xərc  146.0310  λ=12.5
-  R  53.41%  xərc  146.0310  λ=15
-  R  53.41%  xərc  146.0310  λ=19
-  R  62.22%  xərc  144.9566  λ=10
-  R  74.62%  xərc  143.8490  λ=7.5
-  R  91.10%  xərc  142.9482  λ=5
-  R  94.27%  xərc  142.8041  λ=0
-  R  94.27%  xərc  142.8041  λ=2.5
-  R  94.27%  xərc  142.8041  Optimal (B)
-  QÜERTY+6     R  52.10%  xərc 153.8204  eyni R ilə cəbhə 147.6191  fərq +6.2013
-  Eyni əl +6   R  50.07%  xərc 159.3565  eyni R ilə cəbhə 147.6191  fərq +11.7374
-  PÜŞUD        R  95.87%  xərc 161.6668  eyni R ilə cəbhə 142.8041  fərq +18.8627
+  R   0.00%  xərc  170.4417  λ=150
+  R   0.00%  xərc  170.4417  QÜERTY-Az
+  R   1.58%  xərc  168.5645  λ=62.5
+  R   1.58%  xərc  168.5645  λ=75
+  R   1.58%  xərc  168.5645  λ=100
+  R  19.62%  xərc  164.1066  eyni əl k=2
+  R  20.39%  xərc  163.4912  acgöz k=2
+  R  25.82%  xərc  154.2257  λ=37.5
+  R  25.82%  xərc  154.2257  λ=50
+  R  38.87%  xərc  149.4709  λ=31
+  R  45.80%  xərc  147.5821  λ=25
+  R  53.30%  xərc  145.9887  λ=12.5
+  R  53.30%  xərc  145.9887  λ=15
+  R  53.30%  xərc  145.9887  λ=19
+  R  62.10%  xərc  144.9517  λ=10
+  R  74.57%  xərc  143.8601  λ=7.5
+  R  91.06%  xərc  142.8969  λ=5
+  R  94.23%  xərc  142.7745  λ=2.5
+  R  95.97%  xərc  142.7726  λ=0
+  R  95.97%  xərc  142.7726  Optimal (B)
+  QÜERTY+6     R  52.16%  xərc 153.8152  eyni R ilə cəbhə 147.5821  fərq +6.2331
+  Eyni əl +6   R  49.99%  xərc 159.3391  eyni R ilə cəbhə 147.5821  fərq +11.7570
+  PÜŞUD        R  95.88%  xərc 161.5611  eyni R ilə cəbhə 142.7745  fərq +18.7867
 
 Yazıldı: results/pareto.csv, results/pareto_summary.csv
-korpus: kitab  düzülüş: QÜERTY+6  yerini dəyişən hərf: 12  dəyişmə sayı (Cayley): 6  R %: 52.1  xərc A: 1.4461  xərc B (ms): 153.82  C xam (ms): 184.92  C məşqsiz (ms): 179.25
-korpus: kitab  düzülüş: PÜŞUD  yerini dəyişən hərf: 30  dəyişmə sayı (Cayley): 25  R %: 95.87  xərc A: 1.8043  xərc B (ms): 161.67  C xam (ms): 182.8  C məşqsiz (ms): 187.57
-korpus: kitab  düzülüş: cəbhə A (λ=0.75)  yerini dəyişən hərf: 17  dəyişmə sayı (Cayley): 15  R %: 49.6  xərc A: 1.3493  xərc B (ms): 152.32  C xam (ms): 178.35  C məşqsiz (ms): 179.66
-korpus: kitab  düzülüş: cəbhə B (λ=25)  yerini dəyişən hərf: 13  dəyişmə sayı (Cayley): 12  R %: 45.8  xərc A: 1.6386  xərc B (ms): 147.62  C xam (ms): 181.83  C məşqsiz (ms): 186.2
-korpus: kitab  düzülüş: acgöz B +6  yerini dəyişən hərf: 11  dəyişmə sayı (Cayley): 6  R %: 42.59  xərc A: 1.7786  xərc B (ms): 150.27  C xam (ms): 177.23  C məşqsiz (ms): 184.85
+korpus: kitab  düzülüş: QÜERTY+6  yerini dəyişən hərf: 12  dəyişmə sayı (Cayley): 6  R %: 52.16  xərc A: 1.4446  xərc B (ms): 153.82  C xam (ms): 185.14  C məşqsiz (ms): 179.28
+korpus: kitab  düzülüş: PÜŞUD  yerini dəyişən hərf: 30  dəyişmə sayı (Cayley): 25  R %: 95.88  xərc A: 1.8009  xərc B (ms): 161.56  C xam (ms): 182.9  C məşqsiz (ms): 187.58
+korpus: kitab  düzülüş: cəbhə A (λ=0.75)  yerini dəyişən hərf: 17  dəyişmə sayı (Cayley): 15  R %: 49.75  xərc A: 1.3457  xərc B (ms): 152.25  C xam (ms): 178.51  C məşqsiz (ms): 179.59
+korpus: kitab  düzülüş: cəbhə B (λ=25)  yerini dəyişən hərf: 13  dəyişmə sayı (Cayley): 12  R %: 45.8  xərc A: 1.639  xərc B (ms): 147.58  C xam (ms): 181.81  C məşqsiz (ms): 186.2
+korpus: kitab  düzülüş: acgöz B +6  yerini dəyişən hərf: 11  dəyişmə sayı (Cayley): 6  R %: 42.59  xərc A: 1.7791  xərc B (ms): 150.26  C xam (ms): 177.35  C məşqsiz (ms): 184.83
 korpus: şərh  düzülüş: QÜERTY+6  yerini dəyişən hərf: 12  dəyişmə sayı (Cayley): 6  R %: 51.34  xərc A: 1.5479  xərc B (ms): 155.4  C xam (ms): 184.09  C məşqsiz (ms): 178.69
 korpus: şərh  düzülüş: PÜŞUD  yerini dəyişən hərf: 30  dəyişmə sayı (Cayley): 25  R %: 95.7  xərc A: 1.9138  xərc B (ms): 162.47  C xam (ms): 184.69  C məşqsiz (ms): 187.71
 korpus: şərh  düzülüş: cəbhə A (λ=0.75)  yerini dəyişən hərf: 17  dəyişmə sayı (Cayley): 15  R %: 49.84  xərc A: 1.3978  xərc B (ms): 153.08  C xam (ms): 177.77  C məşqsiz (ms): 180.02
 korpus: şərh  düzülüş: cəbhə B (λ=25)  yerini dəyişən hərf: 13  dəyişmə sayı (Cayley): 12  R %: 45.37  xərc A: 1.6787  xərc B (ms): 149.41  C xam (ms): 186.78  C məşqsiz (ms): 189.68
-korpus: şərh  düzülüş: acgöz B +6  yerini dəyişən hərf: 11  dəyişmə sayı (Cayley): 6  R %: 41.55  xərc A: 1.8872  xərc B (ms): 152.68  C xam (ms): 183.86  C məşqsiz (ms): 191.86
-korpus: vikipediya  düzülüş: QÜERTY+6  yerini dəyişən hərf: 12  dəyişmə sayı (Cayley): 6  R %: 52.15  xərc A: 1.4653  xərc B (ms): 154.01  C xam (ms): 182.61  C məşqsiz (ms): 179.26
-korpus: vikipediya  düzülüş: PÜŞUD  yerini dəyişən hərf: 30  dəyişmə sayı (Cayley): 25  R %: 95.95  xərc A: 1.7793  xərc B (ms): 162.09  C xam (ms): 182.07  C məşqsiz (ms): 187.16
-korpus: vikipediya  düzülüş: cəbhə A (λ=0.75)  yerini dəyişən hərf: 17  dəyişmə sayı (Cayley): 15  R %: 48.55  xərc A: 1.363  xərc B (ms): 152.82  C xam (ms): 177.74  C məşqsiz (ms): 180.31
-korpus: vikipediya  düzülüş: cəbhə B (λ=25)  yerini dəyişən hərf: 13  dəyişmə sayı (Cayley): 12  R %: 45.81  xərc A: 1.6441  xərc B (ms): 148.08  C xam (ms): 180.79  C məşqsiz (ms): 186.52
-korpus: vikipediya  düzülüş: acgöz B +6  yerini dəyişən hərf: 11  dəyişmə sayı (Cayley): 6  R %: 42.53  xərc A: 1.8047  xərc B (ms): 150.87  C xam (ms): 177.96  C məşqsiz (ms): 186.27
+korpus: şərh  düzülüş: acgöz B +6  yerini dəyişən hərf: 11  dəyişmə sayı (Cayley): 6  R %: 41.55  xərc A: 1.8872  xərc B (ms): 152.67  C xam (ms): 183.86  C məşqsiz (ms): 191.86
+korpus: vikipediya  düzülüş: QÜERTY+6  yerini dəyişən hərf: 12  dəyişmə sayı (Cayley): 6  R %: 52.15  xərc A: 1.4654  xərc B (ms): 154.01  C xam (ms): 182.62  C məşqsiz (ms): 179.25
+korpus: vikipediya  düzülüş: PÜŞUD  yerini dəyişən hərf: 30  dəyişmə sayı (Cayley): 25  R %: 95.95  xərc A: 1.7791  xərc B (ms): 162.08  C xam (ms): 182.08  C məşqsiz (ms): 187.17
+korpus: vikipediya  düzülüş: cəbhə A (λ=0.75)  yerini dəyişən hərf: 17  dəyişmə sayı (Cayley): 15  R %: 48.54  xərc A: 1.3631  xərc B (ms): 152.82  C xam (ms): 177.75  C məşqsiz (ms): 180.31
+korpus: vikipediya  düzülüş: cəbhə B (λ=25)  yerini dəyişən hərf: 13  dəyişmə sayı (Cayley): 12  R %: 45.82  xərc A: 1.644  xərc B (ms): 148.09  C xam (ms): 180.79  C məşqsiz (ms): 186.52
+korpus: vikipediya  düzülüş: acgöz B +6  yerini dəyişən hərf: 11  dəyişmə sayı (Cayley): 6  R %: 42.53  xərc A: 1.8045  xərc B (ms): 150.88  C xam (ms): 177.97  C məşqsiz (ms): 186.26
 Yazıldı: results/pareto_eval.csv

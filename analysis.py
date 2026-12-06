@@ -32,8 +32,11 @@ SWAPS = [("f", "n"), ("a", "k"), ("j", "ə"), ("m", "ü"), ("e", "y"), ("h", "i"
 QUERTY_6 = from_rows("qmyrteuhopöğ", "ksdngiəalıj", "zxcvbfüçş")
 # v1: kbd_eval.anneal (4 seed × 60k, top-600 bigram); 2-opt ilə belə yaxşılaşır → optimum deyil.
 OPTIMAL_V1 = from_rows("fgüoöçzsşvxp", "tiaəemnrldk", "cğuıjqbyh")
-# v2: sa_model.py (SA 16 × 5 mln + 2-opt, bütün bigramlar; ILS 14/16 təsadüfi başlanğıc eyni nəticə)
-OPTIMAL = from_rows("gveüöxksycçf", "tiəaımnrldz", "pğoujqbşh")
+# v2: sa_model.py, təkrarları silinməmiş kitab korpusunda (03.11.2026; kitab xərci 1,15725)
+OPTIMAL_V2 = from_rows("gveüöxksycçf", "tiəaımnrldz", "pğoujqbşh")
+# v3 (06.12.2026): eyni axtarış təkrarları silinmiş kitab korpusunda (SA 16 × 5 mln + 2-opt, bütün bigramlar;
+# ILS 14/16 təsadüfi başlanğıc eyni nəticə; kitab xərci 1,15511). v2-dən fərq: e↔ü, a↔ə.
+OPTIMAL = from_rows("gvüeöxksycçf", "tiaəımnrldz", "pğoujqbşh")
 
 LAYOUTS = {
     "QÜERTY-Az": QUERTY_AZ,

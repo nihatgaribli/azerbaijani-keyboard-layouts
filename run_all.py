@@ -3,7 +3,7 @@
 
 İstifadə: python run_all.py            (data_prep daxil deyil; korpuslar data/-da olmalıdır)
           python run_all.py --prep     (əvvəlcə data_prep.py)
-Təxmini müddət: ~2 saat 36 dəq (16 nüvədə, 24.11.2026-da ölçülüb; power_sim ~2 saat, kswap_optimal ~16, sa_model ~5, pareto ~4, sa_measured ~4 dəq).
+Təxmini müddət: ~5 saat (16 nüvədə, 06.12.2026-da ölçülüb; power_sim ~2 saat 43 dəq, study_design_checks ~1 saat 56 dəq, kswap_optimal ~11, sa_model ~4,5, sa_measured ~3,4, pareto ~3,2 dəq).
 Son addım tests/check_paper_numbers.py məqalədəki rəqəmləri yeni nəticələrlə tutuşdurur.
 """
 import os
@@ -13,11 +13,30 @@ import time
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 STEPS = ["analysis", "kcurve", "sensitivity", "bootstrap", "measured_cost",
-         "sa_measured", "sa_model", "kswap_optimal", "robustness", "pusud_original", "learning_burden", "pareto", "trigram_metrics", "dhakal_cost", "plots", "make_stimuli", "make_baseline_block", "make_keyboards",
-         "make_typing_test", "power_analysis", "power_sim", "tests/test_lmm", "tests/check_paper_numbers"]
+         "sa_measured", "sa_model", "kswap_optimal", "robustness", "pusud_original", "learning_burden", "pareto", "trigram_metrics", "dhakal_cost", "reviewer_checks", "plots", "make_stimuli", "make_baseline_block", "make_keyboards",
+         "make_typing_test", "power_analysis", "power_sim", "study_design_checks", "tests/test_lmm", "tests/test_analyze_study", "paper/ijie/build_ijie",
+         "tests/check_paper_numbers"]
+
+
+def software_versions():
+    """Məqalədəki proqram versiyaları (PLOS ONE statistik hesabat tələbi) → results/software_versions.csv."""
+    import csv
+    import importlib.metadata as md
+    import platform
+    rows = [("Python", platform.python_version())]
+    for pkg in ("numpy", "scipy", "matplotlib", "openpyxl", "pyarrow", "statsmodels"):
+        try:
+            rows.append((pkg, md.version(pkg)))
+        except md.PackageNotFoundError:
+            rows.append((pkg, "yoxdur"))
+    with open(os.path.join(ROOT, "results", "software_versions.csv"), "w", encoding="utf-8-sig", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["paket", "versiya"])
+        w.writerows(rows)
 
 
 def main():
+    software_versions()
     steps = (["data_prep"] if "--prep" in sys.argv else []) + STEPS
     for name in steps:
         t = time.time()

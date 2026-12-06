@@ -1,0 +1,7 @@
+Highlights
+
+• Six letter swaps cut same-finger bigrams on QWERTY-Az from 7.7% to 4.2%.
+• Gains hold on held-out comments and Wikipedia and under measured digraph costs.
+• The national standard PÜŞUD nearly doubles same-finger bigrams, to 14.4%.
+• 85.6% of PÜŞUD's same-finger bigrams pair a vowel with a consonant.
+• The six swaps still relocate letters that carry 52% of keystrokes.

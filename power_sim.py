@@ -590,7 +590,8 @@ def h1_predicted():
 # ---- Yeddinci rəy: iki mərhələli ardıcıl dizayn (n = 25 aralıq, n = 40 yekun) və nəticənin üç ssenarisi ------------
 SEQ_N = (25, 40)
 SEQ_ALPHA = 0.05
-SEQ_REPS = 400
+SEQ_REPS = 1000          # beşli rəy (06.12.2026): 400 → 1000; H0 ssenarisi üçün SEQ_REPS_H0
+SEQ_REPS_H0 = 2000
 
 
 from analyze_study import classify, obf_bounds  # noqa: E402  (eyni qayda analizdə və simulyasiyada)
@@ -668,7 +669,8 @@ def sequential():
     scen = [("H0 (Δ = 0)", ref * (T / ref) ** 0, dict(st, post_layout="QÜERTY-Az"), [0.5]),
             ("SESOI (β = −0,05)", ref * (T / ref) ** k, st, GAMMA_TAU),
             ("proqnoz (k = 1)", T, st, GAMMA_TAU)]
-    jobs = [(lab, g, r, Tm, s_) for lab, Tm, s_, gs in scen for g in gs for r in range(SEQ_REPS)]
+    jobs = [(lab, g, r, Tm, s_) for lab, Tm, s_, gs in scen for g in gs
+            for r in range(SEQ_REPS_H0 if lab.startswith("H0") else SEQ_REPS)]
     with ProcessPoolExecutor() as ex:
         out = list(ex.map(_rep_seq, jobs, chunksize=2))
     rows = []

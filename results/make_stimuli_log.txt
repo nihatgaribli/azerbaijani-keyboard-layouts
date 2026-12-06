@@ -1,7 +1,7 @@
 Hədəf SFB (kitab): QÜERTY-Az 7.76%, QÜERTY+6 4.17%
-Bigram sinifləri (kitab): A (düzəlir) 62 bigram, cəmi 5.79%; B (pisləşir) 60 bigram, cəmi 2.20%
-  A ən tez-tez: ki 0.78, un 0.59, aq 0.49, qa 0.47, ik 0.47, nu 0.35, ed 0.34, az 0.34, de 0.26, za 0.20
-  B ən tez-tez: ha 0.33, ah 0.25, fə 0.18, fi 0.18, if 0.15, əf 0.15, nt 0.13, ça 0.12, nr 0.09, yd 0.09
+Bigram sinifləri (kitab): A (düzəlir) 62 bigram, cəmi 5.72%; B (pisləşir) 60 bigram, cəmi 2.21%
+  A ən tez-tez: ki 0.76, un 0.60, aq 0.50, qa 0.48, ik 0.48, nu 0.36, az 0.33, ed 0.31, de 0.24, za 0.21
+  B ən tez-tez: ha 0.33, ah 0.25, fi 0.18, fə 0.17, if 0.15, əf 0.14, nt 0.14, ça 0.13, nr 0.10, yd 0.09
 Forma süzgəcindən keçən: 22,916; məzmun süzgəcindən keçən (namizəd): 2,313
   rədd — xüsusi ad (cümlə ortasında böyük hərf): 10,588
   rədd — lüğətdə yoxdur (kitab korpusunda < 3 dəfə): 9,069

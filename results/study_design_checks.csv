@@ -1,0 +1,17 @@
+﻿ssenari,tanışsızlıq,n,model,təkrar,orta əmsal,əmsalın SD-si,"rədd (p < 0,05, əmsal < 0)","MC xətası (±1,96·SE)"
+real sıfır,say,25,əsas model,1000,-0.1144,0.0216,0.802,0.0247
+real sıfır,say,25,kovariatlı model,1000,-0.0036,0.0204,0.0,0.0
+real sıfır,say,40,əsas model,1000,-0.1153,0.0173,0.923,0.0165
+real sıfır,say,40,kovariatlı model,1000,-0.0053,0.0168,0.0,0.0
+real sıfır (ikili tanışsızlıq),ikili,25,əsas model,1000,-0.1066,0.0201,0.777,0.0258
+real sıfır (ikili tanışsızlıq),ikili,25,kovariatlı model,1000,-0.0041,0.0198,0.0,0.0
+real sıfır (ikili tanışsızlıq),ikili,40,əsas model,1000,-0.107,0.0165,0.914,0.0174
+real sıfır (ikili tanışsızlıq),ikili,40,kovariatlı model,1000,-0.0052,0.0163,0.0,0.0
+SESOI,ikili,25,əsas model,1000,-0.0492,0.0172,0.602,0.0303
+SESOI,ikili,25,kovariatlı model,1000,-0.016,0.0174,0.083,0.0171
+SESOI,ikili,40,əsas model,1000,-0.0497,0.014,0.81,0.0243
+SESOI,ikili,40,kovariatlı model,1000,-0.0145,0.0142,0.101,0.0187
+proqnoz (k = 1),ikili,25,əsas model,1000,-0.1607,0.02,0.999,0.002
+proqnoz (k = 1),ikili,25,kovariatlı model,1000,-0.0584,0.0199,0.184,0.024
+proqnoz (k = 1),ikili,40,əsas model,1000,-0.1623,0.0173,1.0,0.0
+proqnoz (k = 1),ikili,40,kovariatlı model,1000,-0.0603,0.0172,0.301,0.0284

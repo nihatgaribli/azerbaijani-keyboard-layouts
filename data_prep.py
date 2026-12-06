@@ -65,17 +65,34 @@ def download(name):
     return path
 
 
+# Təkrarların təmizlənməsi (beşli rəy, 06.12.2026): hər korpusda tam eyni vahid (kitab cümləsi, şərh, Vikipediya
+# sətri) yalnız ilk dəfə saxlanılır. Kitabda təkrarların çoxu səs-küydür (yükləmə su nişanı, müəllif adları, hər
+# səhifədə təkrarlanan başlıqlar). Stimul setləri 03.11.2026-da təkrarlar silinməmiş fayllardan sabit seed ilə
+# seçilib və ön qeydiyyatın materiallarıdır; onları dəyişməmək üçün make_stimuli.py həmin nüsxələri oxuyur:
+# data/stimuli_source_book.txt və data/stimuli_source_wiki.txt (köhnə book.txt və wiki.txt ilə bayt-bayt eyni).
+
+
 def prep_book():
     src = download("book_sentences_200k.txt")
     dst = os.path.join(DATA, "book.txt")
-    n = 0
-    with open(src, encoding="utf-8", errors="replace") as f, open(dst, "w", encoding="utf-8") as g:
+    raw = os.path.join(DATA, "stimuli_source_book.txt")
+    n = kept = chars = chars_kept = 0
+    seen = set()
+    with open(src, encoding="utf-8", errors="replace") as f, open(dst, "w", encoding="utf-8") as g, \
+            open(raw, "w", encoding="utf-8") as r:
         for line in f:
             line = line.strip()
             if line:
-                g.write(line + "\n")
+                r.write(line + "\n")
                 n += 1
-    print(f"book.txt: {n:,} sətir")
+                chars += len(line)
+                if line not in seen:
+                    seen.add(line)
+                    g.write(line + "\n")
+                    kept += 1
+                    chars_kept += len(line)
+    print(f"book.txt: {kept:,} sətir ({n - kept:,} təkrar silindi, {n:,} sətirdən; sətirlərin {100 * (n - kept) / n:.1f}%-i, "
+          f"simvolların {100 * (chars - chars_kept) / chars:.1f}%-i)")
 
 
 def prep_comments():
@@ -84,14 +101,18 @@ def prep_comments():
     src = download("SentimentLabeledCommentsTwoDomainsMerged.xlsx")
     dst = os.path.join(DATA, "comments.txt")
     wb = openpyxl.load_workbook(src, read_only=True)
-    n = 0
+    n = kept = 0
+    seen = set()
     with open(dst, "w", encoding="utf-8") as g:
         for comment, _label in wb.active.iter_rows(values_only=True):
             text = " ".join(("" if comment is None else str(comment)).split())
             if text:
-                g.write(text + "\n")
                 n += 1
-    print(f"comments.txt: {n:,} şərh")
+                if text not in seen:
+                    seen.add(text)
+                    g.write(text + "\n")
+                    kept += 1
+    print(f"comments.txt: {kept:,} şərh ({n - kept:,} təkrar silindi)")
 
 
 # ---- Vikipediya --------------------------------------------------------------
@@ -127,22 +148,31 @@ def prep_wiki():
            if len(texts[i]) >= WIKI_MIN_ARTICLE_CHARS and "(dəqiqləşdirmə)" not in titles[i]]
     random.Random(WIKI_SEED).shuffle(idx)
 
-    dst = os.path.join(DATA, "wiki.txt")
-    letters = articles = 0
-    with open(dst, "w", encoding="utf-8") as g:
-        for i in idx:
-            lines = list(wiki_article_lines(texts[i]))
-            if not lines:
-                continue
-            if articles:
-                g.write("\n")  # məqalələr arasında boş sətir (bootstrap vahidi = məqalə)
-            for line in lines:
-                g.write(line + "\n")
-                letters += sum(ch in ALPHABET for ch in line.lower())
-            articles += 1
-            if letters >= WIKI_TARGET_LETTERS:
-                break
-    print(f"wiki.txt: {articles:,} məqalə (namizəd {len(idx):,}), ~{letters:,} hərf")
+    def write(dst, dedup):
+        letters = articles = dropped = 0
+        seen = set()
+        with open(dst, "w", encoding="utf-8") as g:
+            for i in idx:
+                lines = list(wiki_article_lines(texts[i]))
+                if dedup:
+                    new = [ln for ln in lines if ln not in seen]
+                    dropped += len(lines) - len(new)
+                    seen.update(new)
+                    lines = new
+                if not lines:
+                    continue
+                if articles:
+                    g.write("\n")  # məqalələr arasında boş sətir (bootstrap vahidi = məqalə)
+                for line in lines:
+                    g.write(line + "\n")
+                    letters += sum(ch in ALPHABET for ch in line.lower())
+                articles += 1
+                if letters >= WIKI_TARGET_LETTERS:
+                    break
+        print(f"{os.path.basename(dst)}: {articles:,} məqalə (namizəd {len(idx):,}), ~{letters:,} hərf"
+              + (f", {dropped:,} təkrar sətir silindi" if dedup else ""))
+    write(os.path.join(DATA, "stimuli_source_wiki.txt"), dedup=False)
+    write(os.path.join(DATA, "wiki.txt"), dedup=True)
 
 
 
@@ -151,4 +181,5 @@ if __name__ == "__main__":
     prep_book()
     prep_comments()
     prep_wiki()
-    download("136m/Keystrokes.zip")   # emal dhakal_cost.py-dədir
+    if "--no-136m" not in sys.argv:
+        download("136m/Keystrokes.zip")   # emal dhakal_cost.py-dədir

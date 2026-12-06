@@ -26,7 +26,7 @@
 \maketitle
 
 \begin{abstract}
-Most Azerbaijani typists use QWERTY-Az, in which only 44\% of keystrokes fall on the home row, the little fingers type 29\% of letters, and 7.8\% of within-word bigrams are typed with the same finger. We ask what minimal changes gain, and at what relearning cost. We use three corpora, books (8.9\,M letters), user comments from social media and e-commerce (3.9\,M), and Wikipedia (10.0\,M), and three cost models: an effort model (A), digraph times of seven typists (B), and inter-key times of 77,323 English typists (C). Six letter-pair swaps (\qsix{}) move 12 letters that account for 52\% of keystrokes (PÜŞUD: 96\%). In simulation, \qsix{} reduces same-finger bigrams to 4.2\% and raises hand alternation from 50\% to 73\%, but raises same-finger skipgrams from 8.7\% to 15.2\%; under cost B it lowers the mean inter-key time from 170.5\,ms to 153.8\,ms. Six swaps close 70--75\% of the gap to an optimised layout under cost A and 56--60\% under cost B, and the greedy swaps attain 98.2\% of the gain of the best six-swap layout found. Moving more but rarer letters lowers cost per relocated keystroke. \qsix{} outperforms the national standard PÜŞUD under costs A and B on every corpus and for all 27 penalty-weight settings tested; under cost C the two are close until English typing practice is removed by a post hoc adjustment. PÜŞUD places 58\% of keystrokes on the two index fingers, and 14.5\% of its within-word bigrams are typed with the same finger.
+Most Azerbaijani typists use QWERTY-Az, in which only 44\% of keystrokes fall on the home row, the little fingers type 29\% of letters, and 7.7\% of within-word bigrams are typed with the same finger. We ask what minimal changes gain, and at what relearning cost. We use three corpora, books (8.2\,M letters), user comments from social media and e-commerce (3.9\,M), and Wikipedia (10.0\,M), and three cost models: an effort model (A), digraph times of seven typists (B), and inter-key times of 77,323 English typists (C). Six letter-pair swaps (\qsix{}) move 12 letters that account for 52\% of keystrokes (PÜŞUD: 96\%). In simulation, \qsix{} reduces same-finger bigrams to 4.2\% and raises hand alternation from 50\% to 73\%, but raises same-finger skipgrams from 8.7\% to 15.3\%; under cost B it lowers the mean inter-key time from 170.4\,ms to 153.8\,ms. Six swaps close 71--75\% of the gap to an optimised layout under cost A and 56--60\% under cost B, and the greedy swaps attain 98.4\% of the gain of the best six-swap layout found. Moving more but rarer letters lowers cost per relocated keystroke. \qsix{} outperforms the national standard PÜŞUD under costs A and B on every corpus and for all 27 penalty-weight settings tested; under cost C the two are close until English typing practice is removed by a post hoc adjustment. PÜŞUD places 58\% of keystrokes on the two index fingers, and 14.4\% of its within-word bigrams are typed with the same finger.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -55,7 +55,7 @@ Its designers~\cite{abbasov2009,hajiyev2009} estimated letter, pair and triple f
 \section{Layouts}
 Fig.~\ref{fig:heat} shows the four main layouts on the 32 letter positions of an ANSI keyboard: 12 top-row, 11 home-row, and 9 bottom-row keys.
 
-In QWERTY-Az the national letters occupy the punctuation keys at the right edge; the most frequent letter, \emph{ə}, sits under the right little finger. PÜŞUD places the most frequent letters on the home row. However, it assigns a, r, d, u, t, k to the left index finger and ə, n, m, b, e, q to the right index finger. Frequent bigrams such as \emph{ar}, \emph{da}, \emph{ən}, \emph{mə} are therefore typed with one finger. PÜŞUD relocates 30 of the 32 letters relative to QWERTY-Az (95.87\% of keystrokes on books); \qsix{} relocates 12, which still include a, ə, i and account for 52.10\% of keystrokes.
+In QWERTY-Az the national letters occupy the punctuation keys at the right edge; the most frequent letter, \emph{ə}, sits under the right little finger. PÜŞUD places the most frequent letters on the home row. However, it assigns a, r, d, u, t, k to the left index finger and ə, n, m, b, e, q to the right index finger. Frequent bigrams such as \emph{ar}, \emph{da}, \emph{ən}, \emph{mə} are therefore typed with one finger. PÜŞUD relocates 30 of the 32 letters relative to QWERTY-Az (95.88\% of keystrokes on books); \qsix{} relocates 12, which still include a, ə, i and account for 52.16\% of keystrokes.
 
 \begin{figure*}[t]
 \centering
@@ -68,6 +68,8 @@ In QWERTY-Az the national letters occupy the punctuation keys at the right edge;
 
 \subsection{Corpora}
 Table~\ref{tab:corpora} lists the three corpora: books~\cite{corpus_books}, sentiment-labelled social-media and e-commerce comments~\cite{corpus_comments}, and Wikipedia~\cite{corpus_wiki}. Every download is pinned to a fixed revision and verified by SHA-256.
+
+\textbf{Duplicates.} Each corpus keeps only the first occurrence of an exactly repeated unit. In the book corpus 22,082 of 194,368 lines (11.4\%) were repeats, mostly download watermarks and running headers; comments lost 11 lines and Wikipedia 413. The user-study stimuli were selected earlier from the original files and are unchanged.
 
 \textbf{Preparation.} Text is lower-cased with Azerbaijani case rules and restricted to the 32 letters. Unigrams, bigrams and trigrams are counted within words only, because the space bar is pressed with the thumb.
 
@@ -83,9 +85,9 @@ Table~\ref{tab:corpora} lists the three corpora: books~\cite{corpus_books}, sent
 \toprule
 Corpus & Units & Letters & Bigrams \\
 \midrule
-Books & 194,368 sent. & 8,917,495 & 7,480,832 \\
-Comments & 55,673 comm. & 3,894,579 & 3,232,415 \\
-Wikipedia & 3,344 art. & 10,003,632 & 8,487,073 \\
+Books & 172,286 sent. & 8,224,363 & 6,894,837 \\
+Comments & 55,662 comm. & 3,894,408 & 3,232,280 \\
+Wikipedia & 3,357 art. & 10,000,730 & 8,484,458 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -137,15 +139,15 @@ Table~\ref{tab:main} summarises the four main layouts on the book corpus. QWERTY
 \toprule
 Metric & QWERTY-Az & PÜŞUD & \qsix{} & Optimal \\
 \midrule
-Home row \% & 43.72 & 59.59 & 58.76 & 68.04 \\
-Top row \% & 35.32 & 25.65 & 29.10 & 19.00 \\
-Bottom row \% & 20.96 & 14.76 & 12.14 & 12.97 \\
-Little fingers \% & 28.93 & 5.75 & 11.25 & 14.01 \\
-Same-finger \% & 7.76 & 14.48 & 4.17 & 1.17 \\
-Alternation \% & 50.31 & 52.22 & 72.81 & 80.00 \\
-Row jumps \% & 9.31 & 3.38 & 1.69 & 0.58 \\
-Cost A & 2.29 & 1.80 & 1.45 & 1.16 \\
-Cost B (ms) & 170.5 & 161.7 & 153.8 & 147.2 \\
+Home row \% & 43.80 & 59.68 & 58.88 & 68.02 \\
+Top row \% & 35.10 & 25.64 & 28.91 & 18.99 \\
+Bottom row \% & 21.10 & 14.68 & 12.21 & 12.99 \\
+Little fingers \% & 29.14 & 5.81 & 11.37 & 13.92 \\
+Same-finger \% & 7.68 & 14.42 & 4.17 & 1.11 \\
+Alternation \% & 50.26 & 52.30 & 72.79 & 80.15 \\
+Row jumps \% & 9.39 & 3.32 & 1.66 & 0.55 \\
+Cost A & 2.29 & 1.80 & 1.44 & 1.16 \\
+Cost B (ms) & 170.4 & 161.6 & 153.8 & 146.8 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -155,12 +157,12 @@ Greedy search selects, in order, f$\leftrightarrow$n, a$\leftrightarrow$k, j$\le
 
 \begin{itemize}
 \item \textbf{Three swaps beat PÜŞUD} on cost A in books and Wikipedia; two suffice in comments. Under cost B, three suffice in every corpus.
-\item \textbf{Six swaps close most of the gap.} \qsix{} closes 74.5\%, 70.2\%, and 72.9\% of the cost-A gap between QWERTY-Az and the optimum (books, comments, Wikipedia), and 60.2\%, 55.9\%, and 60.2\% of the cost-B gap to the cost-B optimum.
-\item \textbf{Returns diminish gradually}, without a sharp knee. Under cost~B, the minimum is at $k=10$ (books, Wikipedia) or $k=9$ (comments); $k=11$ and $k=12$ are worse than $k=10$.
-\item \textbf{SFB is not monotone.} The third swap temporarily raises it from 4.41\% to 7.84\%.
+\item \textbf{Six swaps close most of the gap.} \qsix{} closes 74.6\%, 70.9\%, and 73.1\% of the cost-A gap between QWERTY-Az and the optimum (books, comments, Wikipedia), and 60.1\%, 55.9\%, and 60.2\% of the cost-B gap to the cost-B optimum.
+\item \textbf{Returns diminish gradually}, without a sharp knee. Under cost~B, the minimum is at $k=11$ on every corpus; the twelfth swap raises the cost again, above $k=10$.
+\item \textbf{SFB is not monotone.} The third swap temporarily raises it from 4.36\% to 7.80\%.
 \end{itemize}
 
-\textbf{Which bigrams change.} \qsix{} removes 62 same-finger bigram types (5.79\% of text: \emph{ki, un, aq, qa}) and creates 60 (2.20\%: \emph{ha, ah, fə}).
+\textbf{Which bigrams change.} \qsix{} removes 62 same-finger bigram types (5.72\% of text: \emph{ki, un, aq, qa}) and creates 60 (2.21\%: \emph{ha, ah, fə}).
 
 \begin{figure*}[t]
 \centering
@@ -170,9 +172,9 @@ Greedy search selects, in order, f$\leftrightarrow$n, a$\leftrightarrow$k, j$\le
 \end{figure*}
 
 \subsection{How good is the greedy sequence?}\label{sec:greedy}
-Table~\ref{tab:kswap} compares greedy and best $k$-swap layouts. Under cost~A, greedy is the exact optimum for $k\le3$, and no better four-swap layout was found. For larger $k$, greedy attains at least 95.4\% of the best gain under cost~A and at least 93.7\% under cost~B.
+Table~\ref{tab:kswap} compares greedy and best $k$-swap layouts. Under cost~A, greedy is the exact optimum for $k\le3$, and no better four-swap layout was found. For larger $k$, greedy attains at least 95.4\% of the best gain under cost~A and at least 93.6\% under cost~B; for $k\ge4$ the best layouts are best found, so these shares are upper bounds. On the held-out corpora, \qsix{} attains 90.7\% (comments) and 95.8\% (Wikipedia) of the cost-A gain of the best six-swap layout chosen on books.
 
-The best six-swap layout found (f$\leftrightarrow$n, a$\leftrightarrow$k, e$\leftrightarrow$m, h$\leftrightarrow$ə, i$\leftrightarrow$j, y$\leftrightarrow$ü) moves the same 12 letters as \qsix{}, paired differently. Its cost~A is 1.4309 against 1.4461, and its SFB on books is 3.52\% against 4.17\%. Its measured cost is practically identical on books (153.82\,ms for both) and 0.5--1.2\,ms lower on the held-out corpora, but it has more row jumps (1.82\% vs 1.69\%).
+The best six-swap layout found (f$\leftrightarrow$n, a$\leftrightarrow$k, e$\leftrightarrow$m, h$\leftrightarrow$ə, i$\leftrightarrow$j, y$\leftrightarrow$ü) moves the same 12 letters as \qsix{}, paired differently. Its cost~A is 1.4306 against 1.4446, and its SFB on books is 3.52\% against 4.17\%. Its measured cost is practically the same on books (153.86 vs 153.82\,ms) and 0.5--1.2\,ms lower on the held-out corpora, but it has more row jumps (1.79\% vs 1.66\%).
 
 The best layouts are not nested: the best six-swap layout drops j$\leftrightarrow$ə, which belongs to the best three-swap layout. Greedy layouts are nested by construction, so QWERTY+3 $\to$ \qsix{} is a staged transition in which no learned swap is undone. We therefore keep \qsix{}.
 
@@ -186,22 +188,22 @@ The best layouts are not nested: the best six-swap layout drops j$\leftrightarro
 \cmidrule(lr){2-4}\cmidrule(lr){5-7}
 $k$ & Greedy & Best & Share & Greedy & Best & Share \\
 \midrule
-1 & 2.0295 & 2.0295 & 100.0 & 162.80 & 162.80 & 100.0 \\
-2 & 1.8290 & 1.8290 & 100.0 & 158.27 & 158.27 & 100.0 \\
-3 & 1.6953 & 1.6953 & 100.0 & 155.86 & 155.36 & 96.7 \\
-4 & 1.6000 & 1.6000 & 100.0 & 153.68 & 152.89 & 95.5 \\
-6 & 1.4461 & 1.4309 & 98.2 & 150.27 & 149.50 & 96.3 \\
-12 & 1.2812 & 1.2323 & 95.4 & 146.89 & 145.31 & 93.7 \\
+1 & 2.0284 & 2.0284 & 100.0 & 162.82 & 162.82 & 100.0 \\
+2 & 1.8275 & 1.8275 & 100.0 & 158.29 & 158.29 & 100.0 \\
+3 & 1.6933 & 1.6933 & 100.0 & 155.90 & 155.36 & 96.4 \\
+4 & 1.5963 & 1.5963 & 100.0 & 153.67 & 152.92 & 95.7 \\
+6 & 1.4446 & 1.4306 & 98.4 & 150.26 & 149.41 & 96.0 \\
+12 & 1.2802 & 1.2318 & 95.4 & 146.85 & 145.23 & 93.6 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \subsection{Relearning burden and the Pareto front}
-Table~\ref{tab:burden} and Fig.~\ref{fig:tradeoff} relate gain to relearning burden. Four of the six swaps of \qsix{} (f$\leftrightarrow$n, a$\leftrightarrow$k, m$\leftrightarrow$ü, e$\leftrightarrow$y) exchange letters between the hands, so 31.46\% of keystrokes move to the other hand, with a mean displacement of 4.23 keys; much of the gain comes from the higher hand alternation.
+Table~\ref{tab:burden} and Fig.~\ref{fig:tradeoff} relate gain to relearning burden. Four of the six swaps of \qsix{} (f$\leftrightarrow$n, a$\leftrightarrow$k, m$\leftrightarrow$ü, e$\leftrightarrow$y) exchange letters between the hands, so 31.53\% of keystrokes move to the other hand, with a mean displacement of 4.24 keys; much of the gain comes from the higher hand alternation.
 
-Measured by the share of relocated keystrokes, \qsix{} lies off the Pareto front: a layout optimised for the trade-off reaches cost~A 1.3493 with 49.60\% of keystrokes relocated, by moving 17 rarer letters, which takes 15 swaps. Evaluated on all corpora, it is also ahead of \qsix{} under cost~B and raw cost~C, but slightly behind under practice-adjusted C, the only measured model at equal practice; the corresponding cost-B front point is behind \qsix{} under costs A and adjusted C. We keep \qsix{}: the front layout's advantage vanishes at equal practice, and it moves 17 keys instead of 12. Under the swap count, \qsix{} is close to the best.
+Measured by the share of relocated keystrokes, \qsix{} lies off the Pareto front: a layout optimised for the trade-off reaches cost~A 1.3457 with 49.75\% of keystrokes relocated, by moving 17 rarer letters, which takes 15 swaps. Evaluated on all corpora, it is also ahead of \qsix{} under cost~B and raw cost~C, but slightly behind under practice-adjusted C, the only measured model at equal practice; the corresponding cost-B front point is behind \qsix{} under costs A and adjusted C. We keep \qsix{}: the front layout's advantage vanishes at equal practice, and it moves 17 keys instead of 12. Under the swap count, \qsix{} is close to the best.
 
-Restricting the greedy search to same-hand swaps gives j$\leftrightarrow$n, k$\leftrightarrow$ə, f$\leftrightarrow$r, a$\leftrightarrow$d, u$\leftrightarrow$ç, g$\leftrightarrow$t. In this same-hand alternative no letter changes hands and the mean displacement is 1.92 keys. Its SFB is lower than that of \qsix{}, but hand alternation cannot change, and it gives up part of the gain.
+Restricting the greedy search to same-hand swaps gives j$\leftrightarrow$n, k$\leftrightarrow$ə, f$\leftrightarrow$r, a$\leftrightarrow$d, u$\leftrightarrow$ç, g$\leftrightarrow$t. In this same-hand alternative no letter changes hands and the mean displacement is 1.93 keys. Its SFB is lower than that of \qsix{}, but hand alternation cannot change, and it gives up part of the gain.
 
 \begin{table}[t]
 \caption{Relearning burden relative to QWERTY-Az (books): relocated and other-hand shares of keystrokes, mean displacement in key widths.}
@@ -212,10 +214,10 @@ Restricting the greedy search to same-hand swaps gives j$\leftrightarrow$n, k$\l
 \toprule
 Layout & Reloc.\,\% & Other h.\,\% & Displ. & SFB\,\% & Cost A & Cost B \\
 \midrule
-QWERTY+6 & 52.10 & 31.46 & 4.23 & 4.17 & 1.446 & 153.8 \\
-Same-hand +6 & 50.07 & 0.00 & 1.92 & 3.52 & 1.527 & 159.4 \\
-PÜŞUD & 95.87 & 21.27 & 2.88 & 14.48 & 1.804 & 161.7 \\
-Optimal & 91.48 & 53.85 & 4.51 & 1.17 & 1.157 & 147.2 \\
+QWERTY+6 & 52.16 & 31.53 & 4.24 & 4.17 & 1.445 & 153.8 \\
+Same-hand +6 & 49.99 & 0.00 & 1.93 & 3.50 & 1.527 & 159.3 \\
+PÜŞUD & 95.88 & 21.41 & 2.89 & 14.42 & 1.801 & 161.6 \\
+Optimal & 93.82 & 53.79 & 4.19 & 1.11 & 1.155 & 146.8 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -227,29 +229,31 @@ Optimal & 91.48 & 53.85 & 4.51 & 1.17 & 1.157 & 147.2 \\
 \label{fig:tradeoff}
 \end{figure}
 
-\textbf{Trigrams.} \qsix{} trades same-finger bigrams for skipgrams: its SFS rate on books is 15.24\%, against 8.68\% for QWERTY-Az and 12.11\% for PÜŞUD, while redirects fall from 14.75\% to 5.31\%. With a skipgram penalty of up to one same-finger penalty added to cost~A, \qsix{} stays ahead of PÜŞUD on every corpus. In the cost-C data, same-finger skipgrams are not slower than other skipgrams (median 286 vs 303\,ms; adjusted factor 0.962), so they carry no measurable time penalty. In \qsix{}, 86.33\% of them have the middle letter on the other hand; such a middle key speeds up any skipgram (factor 0.928), while the same-finger factor stays near 1 when the middle hand is controlled (0.968).
+\textbf{Trigrams.} \qsix{} trades same-finger bigrams for skipgrams: its SFS rate on books is 15.29\%, against 8.70\% for QWERTY-Az and 12.07\% for PÜŞUD, while redirects fall from 14.90\% to 5.36\%. With a skipgram penalty of up to one same-finger penalty added to cost~A, \qsix{} stays ahead of PÜŞUD on every corpus. In the cost-C data, same-finger skipgrams are not slower than other skipgrams (median 286 vs 303\,ms; adjusted factor 0.962), so they carry no measurable time penalty. In \qsix{}, 86.08\% of them have the middle letter on the other hand; such a middle key speeds up any skipgram (factor 0.928), while the same-finger factor stays near 1 when the middle hand is controlled (0.968). The skipgrams come from vowel harmony: \qsix{} puts \emph{ə}, \emph{i} and \emph{e} on the right index finger, and 45.57\% of its same-finger skipgrams are vowel--consonant--vowel sequences such as \emph{əri, ilə, əsi} (QWERTY-Az 2.29\%, PÜŞUD 11.12\%).
 
 \subsection{Comparison with the national standard}
-\textbf{Gain.} PÜŞUD meets its design goal: the home-row share rises from 44\% to 60\% and the little-finger load falls to 5.75\%.
+\textbf{Gain.} PÜŞUD meets its design goal: the home-row share rises from 44\% to 60\% and the little-finger load falls to 5.81\%.
 
-\textbf{Cost.} The same-finger rate rises to 14.48\%. The largest contributors are \emph{ar} (1.82\% of bigrams), \emph{ən} (1.40\%), \emph{da} (1.32\%), and \emph{mə} (1.14\%).
+\textbf{Cost.} The same-finger rate rises to 14.42\%. The largest contributors are \emph{ar} (1.82\% of bigrams), \emph{ən} (1.42\%), \emph{da} (1.35\%), and \emph{mə} (1.15\%).
 
-\textbf{Mechanism.} The left and right index fingers type 30.4\% and 27.9\% of all letters, against 15.7\% and 18.0\% in QWERTY-Az (Fig.~\ref{fig:heat}). PÜŞUD still beats QWERTY-Az on costs A and B, because its row gains outweigh the same-finger penalty. 85.7\% of its same-finger bigrams pair a vowel with a consonant (85.2--87.4\% across corpora), a direct result of the base-model rule of placing consonants around vowels; the $K_2+K_3$ criterion only chose among variants of that model. With cost~B we estimate PÜŞUD's gain over QWERTY-Az at 5.2\%; the 14.5\% reported by its designers used another cost model, text and QWERTY variant.
+\textbf{Mechanism.} The left and right index fingers type 30.2\% and 28.0\% of all letters, against 15.5\% and 18.0\% in QWERTY-Az (Fig.~\ref{fig:heat}). PÜŞUD still beats QWERTY-Az on costs A and B, because its row gains outweigh the same-finger penalty. 85.6\% of its same-finger bigrams pair a vowel with a consonant (85.2--87.4\% across corpora), a direct result of the base-model rule of placing consonants around vowels; the $K_2+K_3$ criterion only chose among variants of that model. With cost~B we estimate PÜŞUD's gain over QWERTY-Az at 5.2\%; the 14.5\% reported by its designers used another cost model, text and QWERTY variant.
 
-\textbf{The \emph{lər}/\emph{lar} keys.} When every \emph{lər} or \emph{lar} inside a word is typed with one thumb press (4.44\% of letters on books), PÜŞUD's same-finger rate is 14.28\% and its costs (1.837, 162.1~ms) stay above those of \qsix{} without the keys (1.446, 153.8~ms) on all corpora. This model does not credit the saved keystrokes.
+\textbf{The \emph{lər}/\emph{lar} keys.} When every \emph{lər} or \emph{lar} inside a word is typed with one thumb press (4.40\% of letters on books), PÜŞUD's same-finger rate is 14.2\% and its costs (1.832, 162.0~ms) stay above those of \qsix{} without the keys (1.445, 153.8~ms) on all corpora. This model does not credit the saved keystrokes.
 
 \subsection{Measured costs and robustness}
-Table~\ref{tab:costB} reports cost~B. \textbf{Ranking.} It is identical in every corpus. \qsix{} is 7.1--8.1\,ms faster per keystroke than PÜŞUD, i.e.\ 4.4--5.0\% (books: $-7.85$\,ms, 95\% CI $[-7.88,-7.81]$).
+Table~\ref{tab:costB} reports cost~B. \textbf{Ranking.} It is identical in every corpus. \qsix{} is 7.1--8.1\,ms faster per keystroke than PÜŞUD, i.e.\ 4.4--5.0\% (books: $-7.75$\,ms, 95\% CI $[-7.78,-7.71]$).
 
-\textbf{Agreement between optima.} The optimum for cost~A ranks second under cost~B. The optimum for cost~B scores 1.295 under cost~A, between the cost-A optimum (1.157) and \qsix{} (1.446).
+\textbf{Derived alternation cells.} Only the same-hand cells of $T$ were measured; the alternation cells were derived~\cite{salthouse1984}. On books the same-hand cells contribute $+37.5$\,ms to PÜŞUD $-$ \qsix{} and the alternation cells $-29.8$\,ms. The margin would vanish only if every alternation cell were 32.3--43.2\,ms slower (1.21--1.30 times its value), which would make the mean alternation cell at least as slow as the mean same-hand cell (159.1 vs 192.9\,ms).
 
-\textbf{Robustness of the swap choice.} Greedy search under cost~B picks six different swaps. That layout is faster under cost~B (150.3\,ms), but loses to PÜŞUD under cost~A on Wikipedia (1.805 vs.\ 1.779). \qsix{} beats PÜŞUD under costs A and B in all corpora, as do the best six-swap layouts for either cost (Section~\ref{sec:greedy}); it is the greedy choice under cost~B that is fragile.
+\textbf{Agreement between optima.} The optimum for cost~A ranks second under cost~B. The optimum for cost~B scores 1.296 under cost~A, between the cost-A optimum (1.155) and \qsix{} (1.445).
 
-\textbf{Penalty weights.} Over a $3\times3\times3$ grid of cost-A weights (same finger $\{1,3,5\}$, same hand $\{0,0.3,0.6\}$, row jump $\{0,1.5,3\}$), the order Optimal $<$ \qsix{} $<$ PÜŞUD $<$ QWERTY-Az holds in 81 of 81 cases. The margin of \qsix{} over PÜŞUD ranges from 0.050 to 0.666.
+\textbf{Robustness of the swap choice.} Greedy search under cost~B picks six different swaps. That layout is faster under cost~B (150.3\,ms), but loses to PÜŞUD under cost~A on Wikipedia (1.804 vs.\ 1.779). \qsix{} beats PÜŞUD under costs A and B in all corpora, as do the best six-swap layouts for either cost (Section~\ref{sec:greedy}); it is the greedy choice under cost~B that is fragile.
+
+\textbf{Penalty weights.} Over a $3\times3\times3$ grid of cost-A weights (same finger $\{1,3,5\}$, same hand $\{0,0.3,0.6\}$, row jump $\{0,1.5,3\}$), the order Optimal $<$ \qsix{} $<$ PÜŞUD $<$ QWERTY-Az holds in 81 of 81 cases. The margin of \qsix{} over PÜŞUD ranges from 0.050 to 0.666. With default weights, the same-finger term makes up 83.7--90.3\% of the margin, and the base effort favours PÜŞUD; with zero same-hand and row-jump penalties, the order reverses only below a same-finger penalty of 0.36--0.47 (model: 3.0). Re-running the greedy search under each of the 27 weight settings gives different swap sets (0--6 swaps shared with \qsix{}), and every re-derived six-swap layout beats PÜŞUD under its own weights and under cost~B on all corpora.
 
 \textbf{Model uncertainty.} With noise $\sigma=0.10$ on $T$, the full ranking holds in every draw on every corpus; with $\sigma=0.20$, \qsix{} beats PÜŞUD in 97.7--99.4\% of draws. With $\sigma=0.5$ on $b$, the ranking holds in every draw; with $\sigma=1.0$, \qsix{} beats PÜŞUD in 99.9--100\%. Over random layouts, however, $C_A$ and $C_B$ correlate only moderately (Spearman $\rho=0.55$--$0.69$ on books): the models agree on the layouts compared here, not on every detail.
 
-\textbf{The same-hand alternative is less robust.} It beats PÜŞUD in all 27 weight settings, but its measured-cost margin is only 2.0--3.0\,ms, and under noise on $T$ it wins in 86.9--95.0\% of draws at $\sigma=0.10$ and 69.9--81.0\% at $\sigma=0.20$.
+\textbf{The same-hand alternative is less robust.} It beats PÜŞUD in all 27 weight settings, but its measured-cost margin is only 2.0--3.0\,ms, and under noise on $T$ it wins in 86.9--95.0\% of draws at $\sigma=0.10$ and 69.9--80.7\% at $\sigma=0.20$.
 
 \begin{table}[t]
 \caption{Mean inter-key time (ms) under measured digraph costs~\cite{iseri2015}}
@@ -259,17 +263,17 @@ Table~\ref{tab:costB} reports cost~B. \textbf{Ranking.} It is identical in every
 \toprule
 Layout & Books & Comments & Wikipedia \\
 \midrule
-QWERTY-Az & 170.5 & 170.0 & 169.6 \\
-PÜŞUD & 161.7 & 162.5 & 162.1 \\
+QWERTY-Az & 170.4 & 170.0 & 169.6 \\
+PÜŞUD & 161.6 & 162.5 & 162.1 \\
 \qsix{} & 153.8 & 155.4 & 154.0 \\
-Optimal (cost A) & 147.2 & 148.4 & 148.0 \\
+Optimal (cost A) & 146.8 & 148.0 & 147.6 \\
 Optimal (cost B) & 142.8 & 143.9 & 143.7 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \subsection{Cost model C: English typists}
-Table~\ref{tab:costC} reports cost~C. Under raw C, \qsix{} and PÜŞUD are close: PÜŞUD is ahead on books and Wikipedia, \qsix{} on comments. The filling model's median error (19.9\,ms) exceeds every raw difference between \qsix{} and PÜŞUD, and filled cells carry 27.97\% of \qsix{}'s bigram mass on books; under the four other filling rules \qsix{} is ahead on every corpus. A model-free comparison within ten strata of English frequency agrees with raw C. Practice-adjusted C reproduces the ranking of costs A and B on every corpus, with \qsix{} 7.9--9.0\,ms faster than PÜŞUD. The same-hand alternative is behind PÜŞUD under raw C and under the main adjusted version. Raw C correlates only weakly with costs A and B over random layouts ($\rho=0.28$--$0.53$). We read raw C as typing at the moment of switching, still shaped by English QWERTY habits, and adjusted C as the cost at equal practice.
+Table~\ref{tab:costC} reports cost~C. Under raw C, \qsix{} and PÜŞUD are close: PÜŞUD is ahead on books and Wikipedia, \qsix{} on comments. The filling model's median error (19.9\,ms) exceeds every raw difference between \qsix{} and PÜŞUD, and filled cells carry 28.22\% of \qsix{}'s bigram mass on books; under the four other filling rules \qsix{} is ahead on every corpus. A model-free comparison within ten strata of English frequency agrees with raw C. Practice-adjusted C reproduces the ranking of costs A and B on every corpus, with \qsix{} 7.9--9.0\,ms faster than PÜŞUD. The same-hand alternative is behind PÜŞUD under raw C and under the main adjusted version. Raw C correlates only weakly with costs A and B over random layouts ($\rho=0.28$--$0.53$). We read raw C as typing at the moment of switching, still shaped by English QWERTY habits, and adjusted C as the cost at equal practice. In exploratory checks added after review, raw C favours \qsix{} by 6.0--8.1\,ms when cells with fewer than 500 observations are filled by the model; all practice-adjusted variants (correction applied to observed cells, key frequency held at its median, thresholds 50--500) keep \qsix{} ahead by 1.6--10.6\,ms; and resampling the observed cells gives 95\% intervals for PÜŞUD $-$ \qsix{} of [3.6, 14.6], [5.5, 13.3] and [4.4, 12.7]\,ms.
 
 \begin{table}[t]
 \caption{Mean inter-key time (ms) under cost~C~\cite{dhakal2018}, books}
@@ -279,22 +283,22 @@ Table~\ref{tab:costC} reports cost~C. Under raw C, \qsix{} and PÜŞUD are close
 \toprule
 Layout & Raw & Practice-adjusted \\
 \midrule
-QWERTY-Az & 190.53 & 205.69 \\
-PÜŞUD & 182.80 & 187.57 \\
-QWERTY+6 & 184.92 & 179.25 \\
-Same-hand +6 & 190.96 & 190.17 \\
-Optimal (cost A) & 174.60 & 176.99 \\
-Optimal (cost B) & 174.48 & 177.24 \\
+QWERTY-Az & 190.86 & 205.75 \\
+PÜŞUD & 182.90 & 187.58 \\
+QWERTY+6 & 185.14 & 179.28 \\
+Same-hand +6 & 191.05 & 190.21 \\
+Optimal (cost A) & 174.37 & 177.15 \\
+Optimal (cost B) & 174.05 & 176.68 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \subsection{Generalisation and uncertainty}
-All rankings under costs A and B carry over to the held-out corpora (Fig.~\ref{fig:sfb}). The same-finger rates of QWERTY-Az, PÜŞUD, \qsix{}, and Optimal are 8.24\%, 14.52\%, 4.31\%, and 1.30\% on comments, and 7.73\%, 14.13\%, 4.69\%, and 1.38\% on Wikipedia.
+All rankings under costs A and B carry over to the held-out corpora (Fig.~\ref{fig:sfb}). The same-finger rates of QWERTY-Az, PÜŞUD, \qsix{}, and Optimal are 8.24\%, 14.52\%, 4.31\%, and 1.25\% on comments, and 7.72\%, 14.12\%, 4.68\%, and 1.32\% on Wikipedia.
 
-\textbf{Within-corpus intervals are narrow:} about $\pm0.01$--$0.07$ points for SFB. Every paired difference excludes zero except one: on books, \qsix{} and PÜŞUD have the same left-hand share (0.00 points, CI $[-0.04,0.04]$). The significant differences include PÜŞUD's advantages over \qsix{} in home-row share (+0.83 points on books) and little-finger load ($-5.50$ points).
+\textbf{Within-corpus intervals are narrow:} about $\pm0.01$--$0.07$ points for SFB. Every paired difference excludes zero; the smallest is the left-hand share of \qsix{} and PÜŞUD on books ($-0.05$ points, CI $[-0.10,-0.01]$), negligible in practice. The significant differences include PÜŞUD's advantages over \qsix{} in home-row share (+0.80 points on books) and little-finger load ($-5.56$ points).
 
-\textbf{Between-register variation is larger}, as the \qsix{} SFB values of 4.17, 4.31, and 4.69\% show.
+\textbf{Between-register variation is larger}, as the \qsix{} SFB values of 4.17, 4.31, and 4.68\% show.
 
 \begin{figure}[t]
 \centering
@@ -304,10 +308,10 @@ All rankings under costs A and B carry over to the held-out corpora (Fig.~\ref{f
 \end{figure}
 
 \subsection{Quality of the optima}
-An earlier annealing result (4 short runs on the top-600 bigrams; cost~A 1.182 on books) was not even 2-opt optimal: one pass of pair swaps reduces it to 1.159. The longer search found 1.15725. Four of 16 SA runs and 14 of 16 ILS runs from random starts reached the same layout, and no lower value was found. For cost~B, 6 of 8 SA runs and 16 of 16 ILS runs agree (142.80\,ms). These are best-known, not proven, optima.
+An earlier annealing result (4 short runs on the top-600 bigrams; cost~A 1.181 on books) was not even 2-opt optimal: one pass of pair swaps reduces it to 1.159. The longer search found 1.15511. 2 of 16 SA runs and 14 of 16 ILS runs from random starts reached the same layout, and no lower value was found. For cost~B, 3 of 8 SA runs and 16 of 16 ILS runs agree (142.77\,ms). These are best-known, not proven, optima; the Gilmore--Lawler lower bound~\cite{gilmore1962,lawler1963} places them at most 10.8\% (cost~A) and 3.4\% (cost~B) above the optimum.
 
 \section{Discussion and limitations}
-\textbf{Proposal.} \qsix{} keeps digits, punctuation, AltGr symbols, and the i/İ and ı/I pairs unchanged. In simulation, it outperforms PÜŞUD under costs A and B, every weight setting, and every corpus, and captures 56--75\% of the benefit of a full re-optimisation, depending on cost model and register. It attains 98.2\% of the cost-A gain of the best six-swap layout found, and its first three swaps form the exact best three-swap layout. Under English inter-key times it is tied with PÜŞUD until practice is accounted for. The same-hand alternative trades part of the gain for easier relearning, and its advantage over PÜŞUD depends on the cost model. PÜŞUD keeps a lower little-finger load (5.75\% vs 11.25\%), which matters for strain.
+\textbf{Proposal.} \qsix{} keeps digits, punctuation, AltGr symbols, and the i/İ and ı/I pairs unchanged. In simulation, it outperforms PÜŞUD under costs A and B, every weight setting, and every corpus, and captures 56--75\% of the benefit of a full re-optimisation, depending on cost model and register. It attains 98.4\% of the cost-A gain of the best six-swap layout found, and its first three swaps form the exact best three-swap layout. Under English inter-key times it is tied with PÜŞUD until practice is accounted for. The same-hand alternative trades part of the gain for easier relearning, and its advantage over PÜŞUD depends on the cost model. PÜŞUD keeps a lower little-finger load (5.81\% vs 11.37\%), which matters for strain.
 
 \textbf{Availability.} We provide keyboard files for Windows, Linux, and macOS. Each was compiled and checked with its platform's tools (\texttt{kbdutool}, \texttt{xkbcli}, Apple's keylayout DTD). The Windows layout was installed on Windows~11 and verified by typing through the system input path. The Linux and macOS files have not been tested on installed systems.
 
@@ -318,7 +322,7 @@ An earlier annealing result (4 short runs on the top-600 bigrams; cost~A 1.182 o
 \item The relearning measures are proxies and rank layouts differently.
 \item Only letters are modelled, and touch typing on physical keyboards is assumed; phone typing is not covered.
 \item Switching between \qsix{} and QWERTY-Az may cause interference on exactly the 12 moved keys.
-\item No user study has been conducted yet. A within-subject protocol has been prepared for preregistration (to be registered on OSF before data collection): seven sessions and a two-stage group-sequential sample (interim analysis at $n=25$, final at $n=40$ touch typists), with two primary tests on the 62 bigram types that stop being same-finger (H1) and the 60 that become same-finger (H1b), each contrasted with moved-letter bigrams of unchanged status. Practice-adjusted cost~C predicts a change of $-0.101$ in the median class-A/class-M log-ratio. A participant-level median test depended on the stimulus sets (false-positive rate up to 26.8\%) and had power of only 0.35--0.37 at $n=25$ for a median change of $-0.05$ (test sentences only), so the primary test is a mixed model with crossed participant and bigram effects, using fixed practice sentences in session~5 and a matched 25-sentence baseline block in session~0. With O'Brien--Fleming $\alpha$ spending, the design has power 0.775--0.807 at a coefficient of $-0.05$ (expected $n$ 35.2--35.3) and stops at $n=25$ in 98.0--98.5\% of runs at the predicted effect; a null result is pre-classified as inconclusive or as no effect of interest. A pilot (5--8 participants) will measure session-0 duration and recruitment yield; its effect size is not used to choose $n$.
+\item No user study has been conducted yet. A within-subject protocol has been prepared for preregistration (to be registered on OSF before data collection): seven sessions and a two-stage group-sequential sample (interim analysis at $n=25$, final at $n=40$ touch typists), with two primary tests on the 62 bigram types that stop being same-finger (H1) and the 60 that become same-finger (H1b), each contrasted with moved-letter bigrams of unchanged status. Practice-adjusted cost~C predicts a change of $-0.101$ in the median class-A/class-M log-ratio. A participant-level median test depended on the stimulus sets (false-positive rate up to 26.8\%) and had power of only 0.35--0.37 at $n=25$ for a median change of $-0.05$ (test sentences only), so the primary test is a mixed model with crossed participant and bigram effects, using fixed practice sentences in session~5 and a matched 25-sentence baseline block in session~0. With O'Brien--Fleming $\alpha$ spending, the design has power 0.779--0.816 at a coefficient of $-0.05$ (expected $n$ 35.1--35.6) and stops at $n=25$ in 97.8--98.5\% of runs at the predicted effect; a null result is pre-classified as inconclusive or as no effect of interest. Class-A bigrams also gain hand alternation (0\% to 90.18\%, class~M 50.51\% to 77.49\%): in a simulated null with no same-finger cost, the primary test rejects in 77.7--92.3\% of runs, so H1 tests the joint effect of the swaps on these bigrams, not the same-finger term alone; a covariate model removes the bias but has power 0.08--0.30, and is reported as a sensitivity analysis. A pilot (5--8 participants) will measure session-0 duration and recruitment yield; its effect size is not used to choose $n$.
 \end{itemize}
 
 \section{Conclusion}

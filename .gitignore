@@ -81,4 +81,23 @@ token*.json
 *.mov
 Thumbs.db
 desktop.ini
-data/
+# data/: korpuslar data_prep.py ilə sabit mənbələrdən (SHA-256) yenidən yaradılır; yalnız əl ilə hazırlanmış
+# və ya başqa yolla əldə olunmayan kiçik istinad faylları repoya daxildir
+data/*
+!data/iseri2015_table3.txt
+!data/iseri2015_table6_lower.txt
+!data/raw/
+data/raw/*
+!data/raw/KBDAZEL_kbdlayout.info.klc
+!data/raw/xkb_symbols_az
+
+# Jurnal versiyalarının LaTeX aralıq faylları
+paper/plos/*.aux
+paper/plos/*.bbl
+paper/plos/*.blg
+paper/plos/*.out
+paper/ijie/*.aux
+paper/ijie/*.bbl
+paper/ijie/*.blg
+paper/ijie/*.out
+paper/ijie/*.spl

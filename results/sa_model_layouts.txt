@@ -1,4 +1,4 @@
-Optimal (model, SA v2), kitab xərci 1.15725:
-g v e ü ö x k s y c ç f
- t i ə a ı m n r l d z
+Optimal (model, SA v3), kitab xərci 1.15511:
+g v ü e ö x k s y c ç f
+ t i a ə ı m n r l d z
   p ğ o u j q b ş h
