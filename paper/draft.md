@@ -1,6 +1,6 @@
-# Six letter swaps for the Azerbaijani keyboard: A corpus-based simulation study and comparison with the national standard
+# A few letter swaps for the Azerbaijani keyboard: A corpus-based simulation of gains, relearning burden, and comparison with the national standard
 
-**Short title:** Six letter swaps for the Azerbaijani keyboard
+**Short title:** A few letter swaps for the Azerbaijani keyboard
 
 **Nihat Garibli**^1,\*^
 

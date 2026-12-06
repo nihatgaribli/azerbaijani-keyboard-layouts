@@ -5,7 +5,7 @@ Editors
 
 Dear Editors,
 
-I submit the manuscript "Six letter swaps for the Azerbaijani keyboard: A corpus-based simulation study and comparison with the national standard" for consideration as a Research Paper in the *International Journal of Industrial Ergonomics*.
+I submit the manuscript "A few letter swaps for the Azerbaijani keyboard: A corpus-based simulation of gains, relearning burden, and comparison with the national standard" for consideration as a Research Paper in the *International Journal of Industrial Ergonomics*.
 
 QWERTY-Az, the default Azerbaijani keyboard in Windows, is a QWERTY layout with the national letters on the punctuation keys. A complete redesign, PÜŞUD, was adopted as a national standard in 2010 and ships with Windows, but it has not replaced QWERTY-Az. The manuscript asks, in simulation, how much a few letter swaps can improve the layout people already use, how many keystrokes such swaps relocate, and how the result compares with the national standard.
 
