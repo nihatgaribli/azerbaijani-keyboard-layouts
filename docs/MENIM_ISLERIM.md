@@ -160,7 +160,7 @@ Hədəf: aralıq analiz üçün 25, lazım olsa 40 etibarlı iştirakçı (sessi
 PLOS ONE-da nəşr haqqı (APC) var, siz isə ödənişsiz jurnal istədiniz. Ona görə hədəf IJIE-dir (Elsevier). Abunə yolu ilə nəşr ödənişsizdir; open access seçməyin, yoxsa APC tələb olunur. Cost B-nin mənbəyi (İşeri & Ekşioğlu 2015) də bu jurnaldadır. Ehtiyat variantlar, hamısı ödənişsiz: IJHCI, Behaviour & Information Technology, IJAIT, Hittite Journal of Science and Engineering (diamond OA). Jurnal versiyası hazırdır: `paper/ijie/` (`python paper/ijie/build_ijie.py` draft.md-dən yenidən yığır). Göndərişdən əvvəl sizə qalanlar:
 
 1. **Ödənişsiz yolu təsdiqləyin.** Brauzerdə jurnalın "Open access options" və "Guide for authors" səhifələrini açın: abunə yolunun ödənişsiz olduğunu və "Your Paper Your Way" (sərbəst format) qaydasını yoxlayın. Bu səhifələr avtomatik açılmadı.
-2. **Repozitoriyanı açın.** GitHub-da public edin, Zenodo ilə DOI alın. URL və DOI-ni Claude-a deyin, draft-a yazacaq.
+2. ~~**Repozitoriyanı açın.**~~ Edildi (06.12.2026): repo public-dir, v0.6 Zenodo-da arxivləşdirilib: https://doi.org/10.5281/zenodo.24887171 (bütün versiyalar: 10.5281/zenodo.24887170). Draft, README və CITATION.cff yenilənib. Gələcəkdə yeni GitHub release yaradılanda Zenodo avtomatik yeni versiya DOI-si verəcək.
 3. **Bəyanatları yoxlayın.** Draft-dakı "Declarations" (maraq toqquşması, maliyyə, data, generativ süni intellekt) və "Use of AI tools" bölmələrindəki TODO-ları təsdiqləyin.
 4. **Cover letter.** `paper/ijie/cover_letter.md`: tarixi yazın, oxuyun, PDF-ə çevirin.
 5. **Aykac-a yazın** (15-ci addım).

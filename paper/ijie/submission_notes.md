@@ -21,11 +21,11 @@ Everything is also in `ijie_submission.zip`.
 
 ## Declarations
 
-These are already in the manuscript ("Declarations"). Items marked TODO must be checked: competing interests, funding, data availability (GitHub URL, Zenodo DOI), and the generative-AI declaration.
+These are already in the manuscript ("Declarations"). Items marked TODO must be checked: competing interests, funding, and the generative-AI declaration.
 
 ## Before submitting
 
-1. Make the repository public and create a Zenodo DOI; give both to Claude so they can be inserted.
+1. Done (6 December 2026): the repository is public, and version 0.6 is archived on Zenodo (https://doi.org/10.5281/zenodo.24887171; all versions: 10.5281/zenodo.24887170).
 2. Check the TODO statements in "Declarations" and in "Use of AI tools".
 3. Email Y. E. Aykac about the citation of the comment corpus.
 4. Elsevier Editorial Manager asks for the ORCID iD, suggested reviewers (optional; choose people you know of, with no conflict of interest), and a classification.

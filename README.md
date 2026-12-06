@@ -2,6 +2,8 @@
 
 Code, data and materials for a corpus-based comparison of Azerbaijani keyboard layouts.
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24887170.svg)](https://doi.org/10.5281/zenodo.24887170) Archived on Zenodo: all versions https://doi.org/10.5281/zenodo.24887170; version 0.6 (journal submission) https://doi.org/10.5281/zenodo.24887171.
+
 The national standard **PÜŞUD** (AZS 495-2010) has a same-finger bigram rate of 14.4% on the book corpus, about twice that of the common **QWERTY-Az** layout (7.7%). **QWERTY+6** keeps QWERTY-Az and swaps six letter pairs (`f↔n, a↔k, j↔ə, m↔ü, e↔y, h↔i`). This lowers the same-finger rate to 4.2%.
 
 QWERTY+6 outperforms PÜŞUD on three corpora (books, social-media and e-commerce comments, Wikipedia) under cost models A (a simplified effort model) and B (the measured digraph costs of İşeri & Ekşioğlu, 2015); under cost C (inter-key times from 136M Keystrokes) the two are close until English typing practice is removed by a post hoc adjustment. The ranking holds for all 27 penalty-weight settings tested.
