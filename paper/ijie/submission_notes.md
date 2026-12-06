@@ -29,7 +29,7 @@ Everything is also in `ijie_submission.zip`.
 - Figures cited and numbered, captions with title and description; text in figures Arial, at least 8 pt.
 - Author–year citations; references alphabetical with DOIs (any consistent style is accepted at submission).
 - Title page: name, affiliation with full postal address (Baku State University, Academician Zahid Khalilov Street 33, AZ1148 Baku, Azerbaijan; taken from the university's own pages), corresponding author e-mail.
-- Declarations section before the reference list: CRediT; competing interests (none); funding (the journal's standard sentence); data availability (GitHub, Zenodo DOI 10.5281/zenodo.24887171; research data Option C); "Declaration of generative AI and AI-assisted technologies in the manuscript preparation process" in the journal's wording.
+- Declarations section before the reference list: CRediT; competing interests (none); funding (the journal's standard sentence); data availability (GitHub; Zenodo version 0.7, concept DOI 10.5281/zenodo.24887170; research data Option C); "Declaration of generative AI and AI-assisted technologies in the manuscript preparation process" in the journal's wording.
 - British English throughout; no he/she.
 
 ## Before submitting (author)

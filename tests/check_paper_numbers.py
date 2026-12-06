@@ -877,7 +877,7 @@ need("Üç ssenari (CLAUDE)", lambda d: f"H0-da 3-cü ssenari {f(SH0['maraq doğ
 # ---------------------------------------------------------------- 22. Ardıcıl dizayn draft-da (bərpadan sonra, 24.11.2026)
 _st = [float(r["25-də dayanma"]) for r in SEQ if r["ssenari"].startswith("proqnoz")]
 absent("Köhnə başlıq (md)", "# Six Swaps: A Minimal-Change Revision of the Azerbaijani QWERTY Keyboard", "md")
-need("Draft versiyası (md)", "*Draft v0.6 (target: International Journal of Industrial Ergonomics)", "md")
+need("Draft versiyası (md)", "*Draft v0.7 (target: International Journal of Industrial Ergonomics)", "md")
 
 # ---------------------------------------------------------------- 23. Doqquzuncu mərhələ: SESOI əmsal miqyasında, düzəldilmiş hədd, yenilənmiş mətnlər
 CALS = rows("sesoi_calibration.csv")[0]

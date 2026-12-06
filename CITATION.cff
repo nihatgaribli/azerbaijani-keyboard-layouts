@@ -7,7 +7,7 @@ authors:
     affiliation: "Baku State University"
     orcid: "https://orcid.org/0009-0003-4755-6356"
 date-released: 2026-12-06
-version: "0.6"
+version: "0.7"
 license: MIT
 repository-code: "https://github.com/nihatgaribli/azerbaijani-keyboard-layouts"
 doi: "10.5281/zenodo.24887170"
