@@ -93,7 +93,7 @@ Proqram real Chrome-da avtomatik yoxlanılıb: tam sessiyalar, fayl yükləmə, 
 
 ### 8. GitHub repozitoriyası — ✅ edildi (06.12.2026)
 
-Repo public-dir: https://github.com/nihatgaribli/azerbaijani-keyboard-layouts. v0.6 Zenodo-da arxivləşdirilib: https://doi.org/10.5281/zenodo.24887171. URL və DOI məqaləyə yazılıb.
+Repo public-dir: https://github.com/nihatgaribli/azerbaijani-keyboard-layouts. Göndəriş versiyası v0.7 Zenodo-da arxivləşdirilib: https://doi.org/10.5281/zenodo.24892363 (v0.6: 10.5281/zenodo.24887171). Məqalədə v0.7 və bütün versiyaların DOI-si (10.5281/zenodo.24887170) yazılıb.
 
 ---
 
