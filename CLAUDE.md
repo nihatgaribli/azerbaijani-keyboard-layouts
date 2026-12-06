@@ -8,7 +8,7 @@
 
 Azərbaycan dili üçün klaviatura düzülüşlərini korpus əsaslı müqayisə edən məqalə:
 
-- **QÜERTY-Az** — Windows "Azerbaijani Latin" (KBDAZEL), əksəriyyətin istifadə etdiyi.
+- **QÜERTY-Az** — Windows "Azerbaijani Latin" (KBDAZEL); Windows-un Azərbaycan giriş profilinin əsas klaviaturası (Microsoft 2024). İstifadə statistikası yoxdur.
 - **PÜŞUD** — Windows "Azerbaijani (Standard)" (KBDAZST). AMEA Kibernetika İnstitutunun alimləri hazırlayıb, yaradıcılardan biri Qorxmaz Əfəndiyevdir. O, Abbasov et al. (2009) məqaləsindəki "G. Afandiyev"dir (müəllif təsdiqləyib, 04.11.2026).
   - **2010:** Rabitə və İT Nazirliyinin kollegiyasının qərarı ilə standart kimi qəbul edilib, nömrəsi AZS 495-2010-dur (AzStand kataloqu 2023).
   - **Oktyabr 2013:** Windows 8.1-ə daxil edilib (Milli.az, 8.11.2013; Oxu.az, 29.10.2013).
@@ -323,7 +323,7 @@ Hamısını işə salmaq üçün: `python -X utf8 run_all.py` (`--prep` ilə kor
   - A və B bigramlarının hamısında yerini dəyişən hərf var. Ona görə müqayisə qrupu M-dir (mətnin 72,43%-i), S deyil: belə olanda tanışsızlıq effekti ayrılır.
 - `keyboards/README.md`: Windows, Linux və macOS üçün quraşdırma təlimatı.
 - `paper/draft.md`: ingiliscə məqalə, **yeganə mənbə mətn** (v0.7, hədəf IJIE; jurnaldan asılı olmayan struktur: Highlights, Declarations, Appendix A/B).
-- `paper/ijie/`: IJIE (Elsevier) versiyası. `build_ijie.py` draft.md-dən yığır (əl ilə redaktə etmə): `manuscript.tex/.pdf` (elsarticle, preprint 12pt, müəllif-il istinadları, elsarticle-harv; 30 səhifə, 34 istinad; fiqurlar mətndə; 9+ sütunlu cədvəllər `\scriptsize`; böyük Ə çevrilmiş və böyüdülmüş `e` ilə çəkilir, çünki T1 şriftində Ə yoxdur), `highlights.txt`, `highlights.docx`, `figures/Figure_1–5.pdf/.tif`, `ijie_submission.zip`; `cover_letter.md`, `submission_notes.md`. `run_all.py` onu yoxlayıcıdan əvvəl işə salır; yoxlayıcı hash ilə draft.md-nin cari halından yığıldığını yoxlayır.
+- `paper/ijie/`: IJIE (Elsevier) versiyası. `build_ijie.py` draft.md-dən yığır (əl ilə redaktə etmə): `manuscript.tex/.pdf` (elsarticle, preprint 12pt, müəllif-il istinadları, elsarticle-harv; 31 səhifə, 35 istinad; fiqurlar mətndə; 9+ sütunlu cədvəllər `\scriptsize`; böyük Ə çevrilmiş və böyüdülmüş `e` ilə çəkilir, çünki T1 şriftində Ə yoxdur), `highlights.txt`, `highlights.docx`, `figures/Figure_1–5.pdf/.tif`, `ijie_submission.zip`; `cover_letter.md`, `submission_notes.md`. `run_all.py` onu yoxlayıcıdan əvvəl işə salır; yoxlayıcı hash ilə draft.md-nin cari halından yığıldığını yoxlayır.
 - `paper/plos/`: PLOS ONE versiyası (arxiv, v0.5 anına aiddir; draft-da "Appendices" adı dəyişdiyi üçün `build_plos.py` artıq işləmir, köməkçi funksiyaları `build_ijie.py` istifadə edir). `build_plos.py` draft.md-dən yığır (əl ilə redaktə etmə): `manuscript.tex/.pdf` (19 səhifə), `figures/Fig1–5.tif`, `S1_Appendix.pdf`, `S2_Appendix.pdf`, `plos_submission.zip`. Şablon: `plos_latex_template.tex`, `plos2025.bst` (PLOS v3.8). `cover_letter.md` və `submission_form.md` (forma bəyanatları, TODO-lar müəllifə). Yoxlayıcı manuscript.tex-in draft.md-nin cari halından yığıldığını hash ilə yoxlayır.
 - `paper/latex/main.tex`: köhnə, qısa IEEE konfrans versiyası (arxiv; 8 səhifə; hədəf deyil). `paper/overleaf_ieee.zip`: onun arxivi.
 - `README.md`, `LICENSE` (kod MIT, data mənbə lisenziyaları ilə), `CITATION.cff`, `.gitignore` (`data/study/` heç vaxt əlavə edilmir).
