@@ -43,6 +43,7 @@ python -X utf8 run_all.py --prep
 | `pusud_original.py` | Compares with PÜŞUD's original design (Abbasov et al., 2009): checks that its Fig. 1 matches KBDAZST, the vowel–consonant share of PÜŞUD's same-finger bigrams, and all layouts with the original *lər*/*lar* suffix keys |
 | `plots.py` | Draws the figures |
 | `power_analysis.py`, `make_stimuli.py`, `make_baseline_block.py` | Prepare the user study: initial power analysis (superseded), stimulus sets, and the session-0 baseline block |
+| `stimuli_attribution.py` | Lists the Wikipedia source article of every stimulus sentence (`docs/stimuli/sources.csv`, CC BY-SA 4.0 attribution) |
 | `make_keyboards.py` | Writes the QWERTY+6 keyboard files |
 | `make_typing_test.py` | Builds the typing-test app |
 | `analyze_study.py` | Analyses the user-study data |
@@ -78,7 +79,7 @@ Participant data (`data/study/`) is excluded from the repository.
 |---|---|---|
 | Book corpus (`data/book.txt`) | NijatZeynalov/norvig-s-spell-checker-algorithm-for-azerbaijani-language | GPL-3.0 |
 | Comments (`data/comments.txt`) | evrenaykac/SentimentLabeledComments (Aykac, 2025), original `.xlsx` | MIT |
-| Wikipedia sample (`data/wiki.txt`, `docs/stimuli/`) | wikimedia/wikipedia `20231101.az` | CC BY-SA 4.0 |
+| Wikipedia sample (`data/wiki.txt`, `docs/stimuli/`, `study/typing_test.html`) | wikimedia/wikipedia `20231101.az`; source article of each sentence in `docs/stimuli/sources.csv` | CC BY-SA 4.0 (see `docs/stimuli/README.md`) |
 | Digraph costs (`data/iseri2015_*.txt`) | Transcribed from İşeri & Ekşioğlu (2015), *Int. J. Industrial Ergonomics* 48, 127–138 | Cite the original paper |
 | KBDAZEL definition (`data/raw/KBDAZEL_kbdlayout.info.klc`) | kbdlayout.info export of Windows `kbdazel.dll` | © Microsoft; used as reference |
 

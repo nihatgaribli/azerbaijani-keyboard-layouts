@@ -91,22 +91,9 @@ Proqram real Chrome-da avtomatik yoxlanılıb: tam sessiyalar, fayl yükləmə, 
 2. **Registrations → OSF Preregistration** formasını açın. `docs/preregistration.md` faylının bölmələrini formaya köçürün, `[date]` yerini doldurun.
 3. **Qeydiyyatı etika icazəsindən sonra, ilk iştirakçıdan əvvəl təsdiqləyin.** Ardıcıllıq vacibdir: əvvəl qeydiyyat, sonra məlumat.
 
-### 8. GitHub repozitoriyası
+### 8. GitHub repozitoriyası — ✅ edildi (06.12.2026)
 
-Layihə qovluğunda bu əmrləri işə salın:
-
-```bash
-git init
-git add .
-git status                      # data/study/ və .parquet faylı siyahıda OLMAMALIDIR
-git commit -m "Initial commit: analysis, materials, paper draft"
-# GitHub-da boş repo yaradın (məs. azerbaijani-keyboard-layouts), sonra:
-git remote add origin https://github.com/<istifadəçi>/<repo>.git
-git push -u origin main
-```
-
-- Repozitoriyanı məqaləni göndərənə qədər gizli (private) saxlaya bilərsiniz.
-- URL-i məqalədəki `[TODO: repository URL]` yerinə yazın.
+Repo public-dir: https://github.com/nihatgaribli/azerbaijani-keyboard-layouts. v0.6 Zenodo-da arxivləşdirilib: https://doi.org/10.5281/zenodo.24887171. URL və DOI məqaləyə yazılıb.
 
 ---
 
@@ -163,7 +150,7 @@ PLOS ONE-da nəşr haqqı (APC) var, siz isə ödənişsiz jurnal istədiniz. On
 2. ~~**Repozitoriyanı açın.**~~ Edildi (06.12.2026): repo public-dir, v0.6 Zenodo-da arxivləşdirilib: https://doi.org/10.5281/zenodo.24887171 (bütün versiyalar: 10.5281/zenodo.24887170). Draft, README və CITATION.cff yenilənib. Gələcəkdə yeni GitHub release yaradılanda Zenodo avtomatik yeni versiya DOI-si verəcək.
 3. **Bəyanatları yoxlayın.** Draft-dakı "Declarations" (maraq toqquşması, maliyyə, data, generativ süni intellekt) və "Use of AI tools" bölmələrindəki TODO-ları təsdiqləyin.
 4. **Cover letter.** `paper/ijie/cover_letter.md`: tarixi yazın, oxuyun, PDF-ə çevirin.
-5. **Aykac-a yazın** (15-ci addım).
+5. ~~**Aykac-a yazın**~~ Göndərildi (06.12.2026). Ekşioğlu-ya da (İşeri cədvəllərinin repoda saxlanması üçün icazə + 10 uyğunsuz xana) göndərildi. Cavabları gözləyirik: Aykac-ın istədiyi istinadı və Ekşioğlu-nun cavabını Claude-a göstərin.
 6. **Göndərin.** Elsevier Editorial Manager: `manuscript.pdf`, `highlights.txt`, cover letter; ORCID. Ətraflısı: `paper/ijie/submission_notes.md`.
 7. **İstəyə görə:** preprint-i arXiv-ə qoyun (pulsuzdur, görünürlüyü artırır). Elsevier buna icazə verir, amma jurnalın paylaşma qaydasını yoxlayın.
 
@@ -173,6 +160,6 @@ Elsevier generativ süni intellekt istifadəsinin ayrıca bəyanatını istəyir
 
 ### 15. Son yoxlama
 
-- **Göndərməzdən əvvəl mütləq: Aykac-a yazın.** Şərh korpusunun müəllifi Yusuf Evren Aykac-dır (github.com/evrenaykac/SentimentLabeledComments). README-sində istinad üçün e-poçtla müraciət etməyi xahiş edir (`evrenaykac@gmail.com`). Ondan hansı istinadı istədiyini (məqalə, tezis və ya repozitoriya) soruşun. Claude e-poçtun mətnini hazırlayacaq və istinadı uyğun dəyişəcək.
+- **Aykac-a məktub göndərilib (06.12.2026).** Cavab gələndə istədiyi istinadı Claude-a göstərin; o, draft-da və `references.bib`-də dəyişəcək. Göndərişə qədər cavab gəlməsə, repozitoriyaya olan indiki istinad qalır.
 - Göndərməzdən əvvəl `python -X utf8 run_all.py` əmrini işə salın (~5 saat, əsasən `power_sim.py` və `study_design_checks.py`). Son addım (`tests/check_paper_numbers.py`) məqalədəki rəqəmləri `results/` qovluğundakı fayllarla avtomatik tutuşdurur. Hamısı "OK" olmalıdır.
 - Mətni əl ilə dəyişmisinizsə və yeni rəqəm əlavə etmisinizsə, Claude-dan həmin rəqəmi yoxlayıcıya da əlavə etməsini istəyin.

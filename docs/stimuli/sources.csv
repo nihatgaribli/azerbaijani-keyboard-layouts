@@ -1,0 +1,531 @@
+﻿fayl,yer,cümlə,məqalə,URL
+stimuli.csv,0/1,azərbaycan toylarında gəlin paltarını oğlan evinin adamları hazırlayırdı,Gəlinlik,https://az.wikipedia.org/wiki/G%C9%99linlik
+stimuli.csv,0/2,bayraq istifadəyə yararsız olanda onu xüsusi şəkildə yandırırlar,Yaponiya bayrağı,https://az.wikipedia.org/wiki/Yaponiya%20bayra%C4%9F%C4%B1
+stimuli.csv,0/3,təşkilatların vasitəsilə də öz siyasətini yürüdür,Vatikan,https://az.wikipedia.org/wiki/Vatikan
+stimuli.csv,0/4,belə axmaq fikirləri başından çıxar deyir,Budda,https://az.wikipedia.org/wiki/Budda
+stimuli.csv,0/5,onun apardığı tədqiqatları yenilik effekti adlanan ümumi bir nəzəriyyəyə aid edə bilərik,İdrak,https://az.wikipedia.org/wiki/%C4%B0drak
+stimuli.csv,0/6,kinoda geyim rəssamı və rəssam olaraq fəaliyyət göstərir,Şahin Həsənli (rəssam),https://az.wikipedia.org/wiki/%C5%9Eahin%20H%C9%99s%C9%99nli%20%28r%C9%99ssam%29
+stimuli.csv,0/7,bu bütün şəbəkənin işləmə gücünün kompüter sayına bölünərək azalması deməkdir,Hab,https://az.wikipedia.org/wiki/Hab
+stimuli.csv,0/8,bundan başqa külək əslində istənilən ölkənin malik olduğu daimi təbii enerji mənbəyidir,Külək enerjisi,https://az.wikipedia.org/wiki/K%C3%BCl%C9%99k%20enerjisi
+stimuli.csv,0/9,bunlar istəyərək şüurlu olaraq etdiyimiz hərəkətlərdir,Əxlaq fəlsəfəsi,https://az.wikipedia.org/wiki/%C6%8Fxlaq%20f%C9%99ls%C9%99f%C9%99si
+stimuli.csv,0/10,əsərin hansı rəng tonunda işlənməsi onun məzmunundan asılı olaraq dəyişir,Rəngkarlıq,https://az.wikipedia.org/wiki/R%C9%99ngkarl%C4%B1q
+stimuli.csv,0/11,bu hadisə həmin dairələri şəhərin su təchizatı ilə ciddi məşğul olmağa vadar etdi,Bakı–Şollar su kəməri,https://az.wikipedia.org/wiki/Bak%C4%B1%E2%80%93%C5%9Eollar%20su%20k%C9%99m%C9%99ri
+stimuli.csv,0/12,lakin tezliklə bu çətinlikdən də çıxış yolu tapıldı,Azərbaycanda neft sənayesi,https://az.wikipedia.org/wiki/Az%C9%99rbaycanda%20neft%20s%C9%99nayesi
+stimuli.csv,0/13,nəhəng su axınları və buz gölünün fəaliyyəti nəticəsində yaranmışdır,Çanneld-Skablends,https://az.wikipedia.org/wiki/%C3%87anneld-Skablends
+stimuli.csv,0/14,danışıqlar bitəndən sonra ziyafət verildi və bundan sonra bizi dincəlməyə göndərdilər,Lal Bahadur Şastri,https://az.wikipedia.org/wiki/Lal%20Bahadur%20%C5%9Eastri
+stimuli.csv,0/15,tamaşa bir qocanın xəstəlikdən dünyasını dəyişməsindən bəhs edir,Darıxdırıcı əhvalat,https://az.wikipedia.org/wiki/Dar%C4%B1xd%C4%B1r%C4%B1c%C4%B1%20%C9%99hvalat
+stimuli.csv,1/1,onlara insanların yaşayış məntəqələrinə yaxın ərazilərində belə rast gəlinir,Yaşıl qurbağa,https://az.wikipedia.org/wiki/Ya%C5%9F%C4%B1l%20qurba%C4%9Fa
+stimuli.csv,1/2,uşaqlıq illəri ilə bağlı yetərli məlumat yoxdur,Xanzadə Sultan (I Əhmədin qızı),https://az.wikipedia.org/wiki/Xanzad%C9%99%20Sultan%20%28I%20%C6%8Fhm%C9%99din%20q%C4%B1z%C4%B1%29
+stimuli.csv,1/3,bəzən bir əlamətin özünəməxsus bir geni olmur,İrsiyyət,https://az.wikipedia.org/wiki/%C4%B0rsiyy%C9%99t
+stimuli.csv,1/4,bu termin adətən maliyyə menecmenti ilə məşğul olan iqtisadçılar tərəfindən tətbiq edilir,Maliyyə siyasəti,https://az.wikipedia.org/wiki/Maliyy%C9%99%20siyas%C9%99ti
+stimuli.csv,1/5,onlar son istifadə tarixi tələblərinə uyğun olaraq dərmanın qorunmasını təmin edirlər,Blister qablaşdırma,https://az.wikipedia.org/wiki/Blister%20qabla%C5%9Fd%C4%B1rma
+stimuli.csv,1/6,yəni yaşasaydı daha çox yazıb yarada bilərdi,Gülhüseyn Hüseynoğlu,https://az.wikipedia.org/wiki/G%C3%BClh%C3%BCseyn%20H%C3%BCseyno%C4%9Flu
+stimuli.csv,1/7,buna görə də heç vaxt kişinin papağı başından əskik olmazdı,Papaq,https://az.wikipedia.org/wiki/Papaq
+stimuli.csv,1/8,təhlükəsizlik və ətraf mühitin mülki təyyarələrin yaratdığı tullantılardan qorunması,Dövlət Mülki Aviasiya Agentliyi (Azərbaycan),https://az.wikipedia.org/wiki/D%C3%B6vl%C9%99t%20M%C3%BClki%20Aviasiya%20Agentliyi%20%28Az%C9%99rbaycan%29
+stimuli.csv,1/9,nə vaxt ki domino düşür onun növbəti qonşusu da düşəcək,Riyazi induksiya,https://az.wikipedia.org/wiki/Riyazi%20induksiya
+stimuli.csv,1/10,bir birinin davamı şəklində olan mifoloji dağların ən əhəmiyyətli üç dənəsi bu şəkildədir,Baqırdağ,https://az.wikipedia.org/wiki/Baq%C4%B1rda%C4%9F
+stimuli.csv,1/11,həm də maliyyə və inzibati məsələlərlə məşğul olur,BMT-nin İqlim Dəyişmələri haqqında Çərçivə Konvensiyası,https://az.wikipedia.org/wiki/BMT-nin%20%C4%B0qlim%20D%C9%99yi%C5%9Fm%C9%99l%C9%99ri%20haqq%C4%B1nda%20%C3%87%C9%99r%C3%A7iv%C9%99%20Konvensiyas%C4%B1
+stimuli.csv,1/12,çox ağıllı iş görmüsən ki bura oxumağa gəlmisən,Məqsəd budaq cümləsi,https://az.wikipedia.org/wiki/M%C9%99qs%C9%99d%20budaq%20c%C3%BCml%C9%99si
+stimuli.csv,1/13,üzərində adi gözlə görünməyən qırışlar var,Pəncər,https://az.wikipedia.org/wiki/P%C9%99nc%C9%99r
+stimuli.csv,1/14,göldə müxtəlif əyləncə formalarından istifadə edərək istirahət etmək mümkündür,Kurort gölü,https://az.wikipedia.org/wiki/Kurort%20g%C3%B6l%C3%BC
+stimuli.csv,1/15,bu hüceyrələr həmçinin sütun və ya kötük hüceyrələri də adlanır,Kök hüceyrələr,https://az.wikipedia.org/wiki/K%C3%B6k%20h%C3%BCceyr%C9%99l%C9%99r
+stimuli.csv,2/1,uşaqlıqdan musiqiyə şəkil çəkməyə meyilli olub,Ramiz Abbaslı,https://az.wikipedia.org/wiki/Ramiz%20Abbasl%C4%B1
+stimuli.csv,2/2,nadir də olsa bəzən gələcəyə dair yuxular görür,Psaylok,https://az.wikipedia.org/wiki/Psaylok
+stimuli.csv,2/3,yeni hökumət bir sıra mütərəqqi iqtisadi və sosial tədbirlər həyata keçirdi,Pakistan,https://az.wikipedia.org/wiki/Pakistan
+stimuli.csv,2/4,təhsil sistemi elmi tədqiqatlardan həmişə geri qalır,Ekoloji təhsil,https://az.wikipedia.org/wiki/Ekoloji%20t%C9%99hsil
+stimuli.csv,2/5,çınqıl qum qarışığından asfalt beton işlərində istifadə olunur,Naxçıvan Muxtar Respublikası coğrafiyası,https://az.wikipedia.org/wiki/Nax%C3%A7%C4%B1van%20Muxtar%20Respublikas%C4%B1%20co%C4%9Frafiyas%C4%B1
+stimuli.csv,2/6,oradan qoşun dəstəsinin keçməsi üçün ən adi bir şərait yox idi,Karnal döyüşü,https://az.wikipedia.org/wiki/Karnal%20d%C3%B6y%C3%BC%C5%9F%C3%BC
+stimuli.csv,2/7,roma hakim sinfi daxilində təqiblərə dəstək universal deyildi,Roma imperiyasında xristianların təqibi,https://az.wikipedia.org/wiki/Roma%20imperiyas%C4%B1nda%20xristianlar%C4%B1n%20t%C9%99qibi
+stimuli.csv,2/8,buna baxmayaraq siyasətdə gözlər önündə olmadı,Hoşyar Qadınəfəndi,https://az.wikipedia.org/wiki/Ho%C5%9Fyar%20Qad%C4%B1n%C9%99f%C9%99ndi
+stimuli.csv,2/9,çünki ümumi olan bir şey öz hissələrinin cəmidir,İoann Filoponus,https://az.wikipedia.org/wiki/%C4%B0oann%20Filoponus
+stimuli.csv,2/10,yaşayış məntəqəsi sahilində yerləşdiyi çayın adını daşıyır,Qaşqaçay,https://az.wikipedia.org/wiki/Qa%C5%9Fqa%C3%A7ay
+stimuli.csv,2/11,yeniyetməlik dövründə məktəb dəhlizində tanış olan iki gənc bir birinin acısını hiss edir,Sadə ədədlərin tənhalığı,https://az.wikipedia.org/wiki/Sad%C9%99%20%C9%99d%C9%99dl%C9%99rin%20t%C9%99nhal%C4%B1%C4%9F%C4%B1
+stimuli.csv,2/12,məbəd bir neçə dəfə təmir olunmuş və əvvəlki görkəmi xeyli dəyişikliyə məruz qalmışdır,Uzuntala məbədi,https://az.wikipedia.org/wiki/Uzuntala%20m%C9%99b%C9%99di
+stimuli.csv,2/13,bəstəkar fransız italyan ədəbi mənbələrinə də müraciət etmişdir,Sergey Prokofyev,https://az.wikipedia.org/wiki/Sergey%20Prokofyev
+stimuli.csv,2/14,ədəbi fəaliyyəti ilə paralel olaraq teatr və film rəylərini yazırdı,Anşlavs Eqlitis,https://az.wikipedia.org/wiki/An%C5%9Flavs%20Eqlitis
+stimuli.csv,2/15,hüceyrələrin ölçüləri kimi formaları da müxtəlifdir,Hüceyrə,https://az.wikipedia.org/wiki/H%C3%BCceyr%C9%99
+stimuli.csv,3/1,burada irəli sürülən yeni fikirlər təkliflər qlobal iqtisadiyyata yeni istiqamətlər verir,Dünya İqtisadi Forumu,https://az.wikipedia.org/wiki/D%C3%BCnya%20%C4%B0qtisadi%20Forumu
+stimuli.csv,3/2,artıq iri müəssisələr qeyri müəyyən alıcı üçün istehsal etmir,Bazar,https://az.wikipedia.org/wiki/Bazar
+stimuli.csv,3/3,oyun üçün yeni bir süni intellekt strukturu qurulmuşdur,Assassin's Creed Origins,https://az.wikipedia.org/wiki/Assassin%27s%20Creed%20Origins
+stimuli.csv,3/4,ayılan zaman boynunda iki dənə dəlik görür,Nosferatu: Qorxu simfoniyası,https://az.wikipedia.org/wiki/Nosferatu%3A%20Qorxu%20simfoniyas%C4%B1
+stimuli.csv,3/5,bu tikili günümüzdə hələ də bir dünya möcüzəsi olaraq qəbul edilməkdədir,Böyük Hun imperiyası,https://az.wikipedia.org/wiki/B%C3%B6y%C3%BCk%20Hun%20imperiyas%C4%B1
+stimuli.csv,3/6,ölkənin sahəsinə görə ikinci böyük gölü hesab edilir,Ertso gölü,https://az.wikipedia.org/wiki/Ertso%20g%C3%B6l%C3%BC
+stimuli.csv,3/7,kəsiklər bağlanır və lazım gələrsə toxuma nümunələri analiz üçün laboratoriyaya göndərilir,Splenektomiya,https://az.wikipedia.org/wiki/Splenektomiya
+stimuli.csv,3/8,ekoloji təhsil sisteminin bağlayıcı onun əsas inkişaf amillərindən biri olmalıdır,Ekoloji təhsil,https://az.wikipedia.org/wiki/Ekoloji%20t%C9%99hsil
+stimuli.csv,3/9,malayziya tərəfindən axtarış və xilasetmə əməliyyatlarında bir neçə dəfə iştirak etmişdir,Mil Mi-17,https://az.wikipedia.org/wiki/Mil%20Mi-17
+stimuli.csv,3/10,harada danışacağını bilən xoş söhbət eyni zamanda cəsur səyahətçi idi,Övliya Çələbi,https://az.wikipedia.org/wiki/%C3%96vliya%20%C3%87%C9%99l%C9%99bi
+stimuli.csv,3/11,ədəbi tənqidi ədəbiyyat olduğu müddətcə mövcud olmuşdur,Ədəbi tənqid,https://az.wikipedia.org/wiki/%C6%8Fd%C9%99bi%20t%C9%99nqid
+stimuli.csv,3/12,ancaq yay aylarında nadir hallarda kənar hissələr qardan azad olur,Xotyutau yaylası,https://az.wikipedia.org/wiki/Xotyutau%20yaylas%C4%B1
+stimuli.csv,3/13,qonaqları ev sahibləri həyətdə qarşılayıb hal əhval tutduqdan sonra evə dəvət edirlər,Özbəkistan mədəniyyəti,https://az.wikipedia.org/wiki/%C3%96zb%C9%99kistan%20m%C9%99d%C9%99niyy%C9%99ti
+stimuli.csv,3/14,uyğun olmur bəzən hətta təəccüb doğura biləcək dərəcədə bir birindən,Leonid Batkin,https://az.wikipedia.org/wiki/Leonid%20Batkin
+stimuli.csv,3/15,demokratiya tərəfdarı olduğu üçün radikal sosialist meyilli qəzetlərdə işlədi,Alber Baye,https://az.wikipedia.org/wiki/Alber%20Baye
+stimuli.csv,4/1,mədəniyyətlər yalnız bu xüsusiyyətlərinə görə fərqlənirlər,Simvolik antropologiya,https://az.wikipedia.org/wiki/Simvolik%20antropologiya
+stimuli.csv,4/2,bu proqramların hədəfi tələbələrə ingilis dilində keyfiyyətli təhsili verməkdən ibarətdir,Savoniya Tətbiqi Elmlər Universiteti,https://az.wikipedia.org/wiki/Savoniya%20T%C9%99tbiqi%20Elml%C9%99r%20Universiteti
+stimuli.csv,4/3,qanad pərdələri bozumtul açıq sarıdan tünd qonur rəng arasında dəyişir,Hypsugo savii,https://az.wikipedia.org/wiki/Hypsugo%20savii
+stimuli.csv,4/4,əgər yerdə atmosfer olmasa idi canlı aləm olmazdı,Atmosfer fizikası,https://az.wikipedia.org/wiki/Atmosfer%20fizikas%C4%B1
+stimuli.csv,4/5,orta əsrlər dövründə şəhər daha çox ətrafında yerləşən qəsəbə və şəhərlərə bağlı qalmışdır,Heydelberq,https://az.wikipedia.org/wiki/Heydelberq
+stimuli.csv,4/6,türk mifologiyasında zamanın təcəssümü kimi görünür,Türk mifoloji fiqurlarının siyahısı,https://az.wikipedia.org/wiki/T%C3%BCrk%20mifoloji%20fiqurlar%C4%B1n%C4%B1n%20siyah%C4%B1s%C4%B1
+stimuli.csv,4/7,azərbaycanlı könüllülər kəndi müdafiə etməyə çalışmışdı,Meşəli qətliamı,https://az.wikipedia.org/wiki/Me%C5%9F%C9%99li%20q%C9%99tliam%C4%B1
+stimuli.csv,4/8,beləliklə uşaq obyektləri tanımaq üçün onlarla qarşılıqlı əlaqədə olmalıdır,İntellektin əməliyyat nəzəriyyəsi,https://az.wikipedia.org/wiki/%C4%B0ntellektin%20%C9%99m%C9%99liyyat%20n%C9%99z%C9%99riyy%C9%99si
+stimuli.csv,4/9,kanal bölgəsinin sosial vəziyyəti inkişaf etmişdir,Panama kanalı,https://az.wikipedia.org/wiki/Panama%20kanal%C4%B1
+stimuli.csv,4/10,özəl sektorda əsasən tərəvəz yetişdirilir digər bölgələrə ixrac olunan pomidor xiyar soğan,Mozdok rayonu,https://az.wikipedia.org/wiki/Mozdok%20rayonu
+stimuli.csv,4/11,bu ilk əsərlərin heç biri onun sağlığında nəşr olunmamışdır,Karl Marks,https://az.wikipedia.org/wiki/Karl%20Marks
+stimuli.csv,4/12,dəniz suyunda duz dedikdə tərkibindəki minerallar nəzərdə tutulur,Dəniz,https://az.wikipedia.org/wiki/D%C9%99niz
+stimuli.csv,4/13,yəni sənədləri təsvir edən nümunələr və ya modellər hazırlamaq vəzifəsi qoyuldu,MARC,https://az.wikipedia.org/wiki/MARC
+stimuli.csv,4/14,lakin zaman keçdikcə abidə öz xarici görkəmini dəyişmişdir,Diribaba türbəsi,https://az.wikipedia.org/wiki/Diribaba%20t%C3%BCrb%C9%99si
+stimuli.csv,4/15,təsvir etmək üsulları ilə tanış olmaq mümkündür,Xəritə,https://az.wikipedia.org/wiki/X%C9%99rit%C9%99
+stimuli.csv,5/1,müasir elm bu günə qədər yalnız ikinci ulduzu kəşf edə bilib,Doqonlar,https://az.wikipedia.org/wiki/Doqonlar
+stimuli.csv,5/2,xüsusilə ordunun vahid mərkəzdən idarə olunmasında ciddi problemlər yaşayırdılar,Karnal döyüşü,https://az.wikipedia.org/wiki/Karnal%20d%C3%B6y%C3%BC%C5%9F%C3%BC
+stimuli.csv,5/3,lakin evin əşyalarının bir çoxu götürülür bir qismi isə evdə saxlanılır,Vəli Xuluflu,https://az.wikipedia.org/wiki/V%C9%99li%20Xuluflu
+stimuli.csv,5/4,uğur ilk hücumla əldə edilməli və nəticələr qış gəlməmiş əldə edilməli idi,Ağlasığmaz əməliyyatı,https://az.wikipedia.org/wiki/A%C4%9Flas%C4%B1%C4%9Fmaz%20%C9%99m%C9%99liyyat%C4%B1
+stimuli.csv,5/5,xromosomları aşkara çıxarmaq üçün müxtəlif toxuma kulturası üsullarından istifadə olunur,Xromosom,https://az.wikipedia.org/wiki/Xromosom
+stimuli.csv,5/6,əsasən iki təcrid etmə və inteqrativ mövqelər geniş yayılmışdır,Kulturologiya,https://az.wikipedia.org/wiki/Kulturologiya
+stimuli.csv,5/7,rayon ərazisində dəmir yolu vağzalı yerləşir,Pervomayski (Rostov-na-Donu),https://az.wikipedia.org/wiki/Pervomayski%20%28Rostov-na-Donu%29
+stimuli.csv,5/8,tikintidə üzlük daş kimi istifadə edilir,Naxçıvan Muxtar Respublikası coğrafiyası,https://az.wikipedia.org/wiki/Nax%C3%A7%C4%B1van%20Muxtar%20Respublikas%C4%B1%20co%C4%9Frafiyas%C4%B1
+stimuli.csv,5/9,avropanın müxtəlif yerlərindən onun şagirdləri yanına axışırdı,Paris orta əsrlərdə,https://az.wikipedia.org/wiki/Paris%20orta%20%C9%99srl%C9%99rd%C9%99
+stimuli.csv,5/10,amma bəzən yemək və ya alkoqol qəbulundan sonra meydana çıxır,Karsinoid sindromu,https://az.wikipedia.org/wiki/Karsinoid%20sindromu
+stimuli.csv,5/11,ədəbi fəaliyyətə orta məktəbdə ikən başlamışdır,Möhsün Qədiroğlu,https://az.wikipedia.org/wiki/M%C3%B6hs%C3%BCn%20Q%C9%99diro%C4%9Flu
+stimuli.csv,5/12,dövri mətbuat deyəndə ilk növbədə qəzetin yada düşməsi də təsadüfi deyildir,Dövri mətbuat,https://az.wikipedia.org/wiki/D%C3%B6vri%20m%C9%99tbuat
+stimuli.csv,5/13,qışda bitki örtüyünü qoruyan qar yanvar ayında düşür və martın ortalarına qədər qalır,Auqsburq,https://az.wikipedia.org/wiki/Auqsburq
+stimuli.csv,5/14,bu mənzərə istər yerli istərsə xarici turistləri bölgəyə cəlb edir,Qaraqaya SES,https://az.wikipedia.org/wiki/Qaraqaya%20SES
+stimuli.csv,5/15,insan fəaliyyəti dünyanın canlılar üçün həyat mənbəyi olmasını çətinləşdirir,Biomüxtəlifliyin azalması,https://az.wikipedia.org/wiki/Biom%C3%BCxt%C9%99lifliyin%20azalmas%C4%B1
+stimuli.csv,6/1,onu iki əllə tutdular bu halda bir qayda olaraq qalxan istifadə edilmirdi,Qodendaq,https://az.wikipedia.org/wiki/Qodendaq
+stimuli.csv,6/2,yazıların bir qismi hansısa səbəbdən sındırılmış daşın digər parçası üzərində qalmışdır,Şeyx İbrahim türbəsi,https://az.wikipedia.org/wiki/%C5%9Eeyx%20%C4%B0brahim%20t%C3%BCrb%C9%99si
+stimuli.csv,6/3,müvəqqəti çaylar axım yalnız güclü yağışlar zamanı olur,Naxçıvan Muxtar Respublikası coğrafiyası,https://az.wikipedia.org/wiki/Nax%C3%A7%C4%B1van%20Muxtar%20Respublikas%C4%B1%20co%C4%9Frafiyas%C4%B1
+stimuli.csv,6/4,qalan bütün mənəvi keyfiyyətlər bu əsas xüsusiyyətə tabe edilmişdir,Con Milton,https://az.wikipedia.org/wiki/Con%20Milton
+stimuli.csv,6/5,bədən səthini birqatlı dəri epiteli örtür,Poqonoforlar,https://az.wikipedia.org/wiki/Poqonoforlar
+stimuli.csv,6/6,yayılma yerlərində mühafizə tədbirlərinin həyata keçirilməsi təklif olunur,Qrossheym başlıqotu,https://az.wikipedia.org/wiki/Qrossheym%20ba%C5%9Fl%C4%B1qotu
+stimuli.csv,6/7,rayonun sənayesinin əsas hissəsini metallurgiya sənayesi təşkil edir,Daşkəsən rayonu,https://az.wikipedia.org/wiki/Da%C5%9Fk%C9%99s%C9%99n%20rayonu
+stimuli.csv,6/8,mən bu sahədə fəaliyyətə başlamaq istəyirdim,Leonard Kleynrok,https://az.wikipedia.org/wiki/Leonard%20Kleynrok
+stimuli.csv,6/9,dünya isə heç nədən yaranır özü də heç nədir,Qnostisizm,https://az.wikipedia.org/wiki/Qnostisizm
+stimuli.csv,6/10,bu da onların yüngül olmalarına kömək edir,Quşlar,https://az.wikipedia.org/wiki/Qu%C5%9Flar
+stimuli.csv,6/11,bunlardan başqa bir sıra mineral sular da vardır ki onlar hələ lazımınca öyrənilməmişdir,Naxçıvan Muxtar Respublikası coğrafiyası,https://az.wikipedia.org/wiki/Nax%C3%A7%C4%B1van%20Muxtar%20Respublikas%C4%B1%20co%C4%9Frafiyas%C4%B1
+stimuli.csv,6/12,bu qadınların çoxu aciz doğum nümayəndələri idilər,Kralın Qızları,https://az.wikipedia.org/wiki/Kral%C4%B1n%20Q%C4%B1zlar%C4%B1
+stimuli.csv,6/13,yalnız gənc heyvanlar ailə dağıldıqdan sonra yeni ərazilər tapmaq üçün uzaqlara gedirlər,Bəbir,https://az.wikipedia.org/wiki/B%C9%99bir
+stimuli.csv,6/14,onu ancaq okean və ya dənizin dibindən yığmaq mümkündür,Ənbər,https://az.wikipedia.org/wiki/%C6%8Fnb%C9%99r
+stimuli.csv,6/15,tərəvəz əslində bitkinin qida məhsulu kimi istifadə olunan hissəsidir,Tərəvəz,https://az.wikipedia.org/wiki/T%C9%99r%C9%99v%C9%99z
+practice.csv,1,universitet cəmiyyətə keyfiyyətli təhsil tədqiqat və xidmət verməyə çalışır,Moqadişo,https://az.wikipedia.org/wiki/Moqadi%C5%9Fo
+practice.csv,2,bu yaxınlıq informasiya olaraq qarşımıza çıxır,Qloballaşma,https://az.wikipedia.org/wiki/Qloballa%C5%9Fma
+practice.csv,3,xarici dairə kifayət qədər genişdir və klub iştirakçılarının yarıdan çoxu oraya daxildir,Bilderberq klubu,https://az.wikipedia.org/wiki/Bilderberq%20klubu
+practice.csv,4,bu yırtıcılar ov edərkən iki üsuldan istifadə edirlər,Bəbir,https://az.wikipedia.org/wiki/B%C9%99bir
+practice.csv,5,bu gerçəkliklə barışmaq taleyin hökmünə baş əymək deyildir,Xuan Ruis de Alarkon,https://az.wikipedia.org/wiki/Xuan%20Ruis%20de%20Alarkon
+practice.csv,6,gəlir vergisi fiziki şəxslərdən tutulduğu kimi hüquqi şəxslərdən də tutulur,İtaliyada vergilər,https://az.wikipedia.org/wiki/%C4%B0taliyada%20vergil%C9%99r
+practice.csv,7,yetkin erkəklərin bel nahiyyəsində gümüşü zolaq vardır,Şərq qorillası,https://az.wikipedia.org/wiki/%C5%9E%C9%99rq%20qorillas%C4%B1
+practice.csv,8,mağara həm də insan yaşayan ən böyük mağara hesab olunur,Karain mağarası,https://az.wikipedia.org/wiki/Karain%20ma%C4%9Faras%C4%B1
+practice.csv,9,deyilənə görə tüstünün yamac boyunca yerləşməsi müəyyən bir məna daşıyırdı,Tüstü siqnalı,https://az.wikipedia.org/wiki/T%C3%BCst%C3%BC%20siqnal%C4%B1
+practice.csv,10,onlar bu fikri alçaldılmış kimi hiss etdilər,Nikolae və Yelena Çauşeskunun məhkəməsi və edamı,https://az.wikipedia.org/wiki/Nikolae%20v%C9%99%20Yelena%20%C3%87au%C5%9Feskunun%20m%C9%99hk%C9%99m%C9%99si%20v%C9%99%20edam%C4%B1
+practice.csv,11,quşlar burada özlərini təhlükəsiz hiss edirlər çünki insan fəaliyyətləri çox azdır,Slovinski Milli Parkı,https://az.wikipedia.org/wiki/Slovinski%20Milli%20Park%C4%B1
+practice.csv,12,tikinti sahəsi üzrə orta ixtisas təhsili almışdır,İlqar Hacıyev,https://az.wikipedia.org/wiki/%C4%B0lqar%20Hac%C4%B1yev
+practice.csv,13,lakin bu iddia yerli partiya orqanı və əyalət rəhbərliyi tərəfindən inkar edildi,Urumçi iğtişaşları (2009),https://az.wikipedia.org/wiki/Urum%C3%A7i%20i%C4%9Fti%C5%9Fa%C5%9Flar%C4%B1%20%282009%29
+practice.csv,14,burada bir müddət çalışmış sonra şəhəri tərk etmişdir,Migel Servet,https://az.wikipedia.org/wiki/Migel%20Servet
+practice.csv,15,əməliyyat xərcləri nəzəriyyəsinin yenidən nəzərdən keçirilməsi,Firma nəzəriyyəsi,https://az.wikipedia.org/wiki/Firma%20n%C9%99z%C9%99riyy%C9%99si
+practice.csv,16,yay isti quru qış mülayim və rütubətli keçir,İqlim,https://az.wikipedia.org/wiki/%C4%B0qlim
+practice.csv,17,onlar bunu geridə qalmış bir şey kimi görürlər,Azərbaycanda qeyri-dindarlıq,https://az.wikipedia.org/wiki/Az%C9%99rbaycanda%20qeyri-dindarl%C4%B1q
+practice.csv,18,lakin bu sahədə mütəxəssis hazırlığı bir sıra ciddi çətinliklərlə üzləşir,Sinxron tərcümə,https://az.wikipedia.org/wiki/Sinxron%20t%C9%99rc%C3%BCm%C9%99
+practice.csv,19,vatikan qeyri kommersiya iqtisadi planına sahibdir,Vatikan,https://az.wikipedia.org/wiki/Vatikan
+practice.csv,20,ümumilikdə bağın planı kvadrat şəklində idi,Xaqani bağı,https://az.wikipedia.org/wiki/Xaqani%20ba%C4%9F%C4%B1
+practice.csv,21,yanğın nəticəsində şəhərin böyük bir hissəsi məhv olur,Karpoş üsyanı,https://az.wikipedia.org/wiki/Karpo%C5%9F%20%C3%BCsyan%C4%B1
+practice.csv,22,qarışıq hərəkətlər həm balans həm də dinamik hərəkətlərin birləşməsini təşkil edir,Akrobatik gimnastika,https://az.wikipedia.org/wiki/Akrobatik%20gimnastika
+practice.csv,23,bu adət bir zamanlar çox geniş yayılmışdı,Qnostisizm,https://az.wikipedia.org/wiki/Qnostisizm
+practice.csv,24,tikmə prosesinin daha dəqiq olması üçün alətləri təkmilləşdirir,Mehriban Xəlilzadə,https://az.wikipedia.org/wiki/Mehriban%20X%C9%99lilzad%C9%99
+practice.csv,25,bu heykəllərin heç biri bir birinə bənzəmir,Qustav Vigelann,https://az.wikipedia.org/wiki/Qustav%20Vigelann
+practice.csv,26,beləliklə kənd əhalisinin həyatında dəyişikliklər əmələ gəlib,Əmircan (Suraxanı),https://az.wikipedia.org/wiki/%C6%8Fmircan%20%28Suraxan%C4%B1%29
+practice.csv,27,dağın coğrafiyasına görə eyni növlər min illər ərzində fərqli yollarla inkişaf etmişdir,Hallasan,https://az.wikipedia.org/wiki/Hallasan
+practice.csv,28,şəhəri əhatə edən yeni və daha davamlı qala inşa edildi,Gəncə,https://az.wikipedia.org/wiki/G%C9%99nc%C9%99
+practice.csv,29,bu günə kimi də təyyarənin qalıqlarına rast gəlmək mümkün olmayıb,Yoxa çıxmış təyyarələrin siyahısı,https://az.wikipedia.org/wiki/Yoxa%20%C3%A7%C4%B1xm%C4%B1%C5%9F%20t%C9%99yyar%C9%99l%C9%99rin%20siyah%C4%B1s%C4%B1
+practice.csv,30,ancaq heç bir tərəfdar qaçmadı və səhərə qədər ibadət etdilər,Kərbəla döyüşü,https://az.wikipedia.org/wiki/K%C9%99rb%C9%99la%20d%C3%B6y%C3%BC%C5%9F%C3%BC
+practice.csv,31,taxta keçdiyi ilk illər siyasi olaraq çətin bir dövr idi,Fateh Sultan Mehmed,https://az.wikipedia.org/wiki/Fateh%20Sultan%20Mehmed
+practice.csv,32,burada bütün sənətkarlıq emalatxanaları və dəyirmanlar işlək vəziyyətdə nümayiş etdirilir,Açıq səma altında muzey,https://az.wikipedia.org/wiki/A%C3%A7%C4%B1q%20s%C9%99ma%20alt%C4%B1nda%20muzey
+practice.csv,33,ağıl fəlsəfəsi antik dövrə qədər gedib çıxır,İdrak fəlsəfəsi,https://az.wikipedia.org/wiki/%C4%B0drak%20f%C9%99ls%C9%99f%C9%99si
+practice.csv,34,aşağıda verilmiş qaydalara əsasən sözünü qurmalı,Formal qrammatika,https://az.wikipedia.org/wiki/Formal%20qrammatika
+practice.csv,35,ölkə neftin və təbii qazın böyük ehtiyatlarına malikdir,Səudiyyə Ərəbistanı coğrafiyası,https://az.wikipedia.org/wiki/S%C9%99udiyy%C9%99%20%C6%8Fr%C9%99bistan%C4%B1%20co%C4%9Frafiyas%C4%B1
+practice.csv,36,müəssisələr dövlət qurumları yüz minlərlə işçini ixtisara salmaq məcburiyyətində qaldı,Norveç Həmkarlar İttifaqları Konfederasiyası,https://az.wikipedia.org/wiki/Norve%C3%A7%20H%C9%99mkarlar%20%C4%B0ttifaqlar%C4%B1%20Konfederasiyas%C4%B1
+practice.csv,37,bu isə ona öz müstəqil dövlətini qurmaq imkanı verirdi,Hirbə döyüşü,https://az.wikipedia.org/wiki/Hirb%C9%99%20d%C3%B6y%C3%BC%C5%9F%C3%BC
+practice.csv,38,görüş gərgin idman mübarizəsi şəraitində baş tutdu,Toğrul Əsgərov,https://az.wikipedia.org/wiki/To%C4%9Frul%20%C6%8Fsg%C9%99rov
+practice.csv,39,bu cəhənnəmdən xilas olmaq isə mümkün deyildi,Yoxa çıxmış təyyarələrin siyahısı,https://az.wikipedia.org/wiki/Yoxa%20%C3%A7%C4%B1xm%C4%B1%C5%9F%20t%C9%99yyar%C9%99l%C9%99rin%20siyah%C4%B1s%C4%B1
+practice.csv,40,bu müasir burjua cəmiyyətində qohumluq əlaqələrinin pozulmasına sübutdur,"Şirin həyat (film, 1960)",https://az.wikipedia.org/wiki/%C5%9Eirin%20h%C9%99yat%20%28film%2C%201960%29
+practice.csv,41,dastanda ana obrazı xüsusilə diqqəti cəlb edir,Kitabi-Dədə Qorqud,https://az.wikipedia.org/wiki/Kitabi-D%C9%99d%C9%99%20Qorqud
+practice.csv,42,kəndin şərq hissəsində digər ərazilərdən öz iqliminə görə seçilən bir ərazi yerləşir,Bəydili (Biləsuvar),https://az.wikipedia.org/wiki/B%C9%99ydili%20%28Bil%C9%99suvar%29
+practice.csv,43,daxili bazarda toxumun çatışmazlığın aradan qaldırılması,Dövlət Toxum Fondu,https://az.wikipedia.org/wiki/D%C3%B6vl%C9%99t%20Toxum%20Fondu
+practice.csv,44,bu bütün dünyanın kütləvi informasiya vasitələrinin əsas mövzusuna çevrildi,Riki Martin,https://az.wikipedia.org/wiki/Riki%20Martin
+practice.csv,45,yuxarıda göstərilən sahələrdə boz torpaqların ibtidai növləri də inkişaf etmişdir,Naxçıvan Muxtar Respublikası coğrafiyası,https://az.wikipedia.org/wiki/Nax%C3%A7%C4%B1van%20Muxtar%20Respublikas%C4%B1%20co%C4%9Frafiyas%C4%B1
+practice.csv,46,dərhal bu barədə müvafiq qurumlara məlumat verdilər,Yoxa çıxmış təyyarələrin siyahısı,https://az.wikipedia.org/wiki/Yoxa%20%C3%A7%C4%B1xm%C4%B1%C5%9F%20t%C9%99yyar%C9%99l%C9%99rin%20siyah%C4%B1s%C4%B1
+practice.csv,47,iqtisad elmləri doktoru siyasi elmlər doktoru,Tahir Mansurov,https://az.wikipedia.org/wiki/Tahir%20Mansurov
+practice.csv,48,bunların əksəriyyəti tarix etibarı ilə orta əsrlərə aiddir,Azərbaycanda simvol və ornamentlər,https://az.wikipedia.org/wiki/Az%C9%99rbaycanda%20simvol%20v%C9%99%20ornamentl%C9%99r
+practice.csv,49,həmçinin mərkəz nəzdində tələbələrin ixtiyarına verilmiş kitabxana da mövcuddur,Məşədi Dadaş məscidi,https://az.wikipedia.org/wiki/M%C9%99%C5%9F%C9%99di%20Dada%C5%9F%20m%C9%99scidi
+practice.csv,50,qayıq qədim su nəqliyyatı vasitəsi su nəqliyyatının ən mükəmməl növü,Qayıq,https://az.wikipedia.org/wiki/Qay%C4%B1q
+practice.csv,51,əsasən adaların və materikin sahillərində yerləşirlər,Şimal dəniz şiri,https://az.wikipedia.org/wiki/%C5%9Eimal%20d%C9%99niz%20%C5%9Firi
+practice.csv,52,çay sularında çoxlu sayda balıq növləri yaşayır,Bolşoy Nesvetay çayı,https://az.wikipedia.org/wiki/Bol%C5%9Foy%20Nesvetay%20%C3%A7ay%C4%B1
+practice.csv,53,buna görə də yerli iqtisadiyyat sadəcə kənd təsərrüfatı və turizmə bağlıdır,Manavqat,https://az.wikipedia.org/wiki/Manavqat
+practice.csv,54,məhz cəmiyyət deyil mədəniyyət insanı fərqləndirən əsas əlamət kimi çıxış edir,Simvolik antropologiya,https://az.wikipedia.org/wiki/Simvolik%20antropologiya
+practice.csv,55,onlar isə differensiasiya edərək sonra unipotent toxuma hüceyrələrinə çevrilirlər,Kök hüceyrələr,https://az.wikipedia.org/wiki/K%C3%B6k%20h%C3%BCceyr%C9%99l%C9%99r
+practice.csv,56,bu canlılar çay boyunca miqrasiya edirlər,Cırtdan lamantin,https://az.wikipedia.org/wiki/C%C4%B1rtdan%20lamantin
+practice.csv,57,yerli əhalinin sonrakı dövrə aid mədəniyyət abidələri aşkar edilməmişdir,Buryatiya,https://az.wikipedia.org/wiki/Buryatiya
+practice.csv,58,heykəlin tarixində yeganə sui qəsd hadisəsi isə beş il sonra baş verdi,Azadlıq heykəli,https://az.wikipedia.org/wiki/Azadl%C4%B1q%20heyk%C9%99li
+practice.csv,59,həmin kabus yuxular hər gecə davam etməyə başlayır,"Vampir Bruklində (film, 1995)",https://az.wikipedia.org/wiki/Vampir%20Bruklind%C9%99%20%28film%2C%201995%29
+practice.csv,60,quyruğu az tüklü olduğundan nazik görünür,Bəbir,https://az.wikipedia.org/wiki/B%C9%99bir
+practice.csv,61,fərz edək ki mərkəzi bank birdən birə pul təklifini aşağı endirdi,LM əyrisi,https://az.wikipedia.org/wiki/LM%20%C9%99yrisi
+practice.csv,62,bu dövrdə şəhər yeni bir memarlıq üslubu ilə genişlənmişdir,İstanbul,https://az.wikipedia.org/wiki/%C4%B0stanbul
+practice.csv,63,torpağı həmişə çox az miqdarda rütubətli olmalıdır,Çili pişikdırnağı,https://az.wikipedia.org/wiki/%C3%87ili%20pi%C5%9Fikd%C4%B1rna%C4%9F%C4%B1
+practice.csv,64,dili çox tez öyrənmişdi və bu dildə möhtəşəm bir danışıq üslubu vardı,Fernando Pessoa,https://az.wikipedia.org/wiki/Fernando%20Pessoa
+practice.csv,65,bununla belə inqilab daha böyük siyasi nəticələrə gətirib çıxardı,Misirdə iyul inqilabı,https://az.wikipedia.org/wiki/Misird%C9%99%20iyul%20inqilab%C4%B1
+practice.csv,66,bu əməliyyatdan sonra ona mayor rütbəsi verilmişdir,Tofiq Hüseynov (milli qəhrəman),https://az.wikipedia.org/wiki/Tofiq%20H%C3%BCseynov%20%28milli%20q%C9%99hr%C9%99man%29
+practice.csv,67,quba rayonu yuxarı dağ meşə qurşağında rast gəlinir,Böyük Qafqaz quşarmudu,https://az.wikipedia.org/wiki/B%C3%B6y%C3%BCk%20Qafqaz%20qu%C5%9Farmudu
+practice.csv,68,bildiyimiz kimi həmin illərdə təhsilli qadınlar barmaqla sayılacaq qədər az idi,Marqaret Kavendiş,https://az.wikipedia.org/wiki/Marqaret%20Kavendi%C5%9F
+practice.csv,69,son anda maliyyə məsələsində razılıq əldə edə bilməyərək geri dönmüşdü,Kseniya Poznyak,https://az.wikipedia.org/wiki/Kseniya%20Poznyak
+practice.csv,70,mənəvi sərvətlərin qorunmasında varislik prinsipi böyük rol oynamışdır,Kulturologiya,https://az.wikipedia.org/wiki/Kulturologiya
+practice.csv,71,ibtidai təhsilini kənd orta məktəbində almışdır,Qurban Qurbanov (dramaturq),https://az.wikipedia.org/wiki/Qurban%20Qurbanov%20%28dramaturq%29
+practice.csv,72,burda ədəbiyyat sahəsində mükafatlar da təqdim olunur,Əhməd Həmdi Tanpınar ədəbiyyat muzey-kitabxanası,https://az.wikipedia.org/wiki/%C6%8Fhm%C9%99d%20H%C9%99mdi%20Tanp%C4%B1nar%20%C9%99d%C9%99biyyat%20muzey-kitabxanas%C4%B1
+practice.csv,73,türbə yerli və xarici turistlərin ziyarətinə açıqdır,İsmayıl Samani türbəsi,https://az.wikipedia.org/wiki/%C4%B0smay%C4%B1l%20Samani%20t%C3%BCrb%C9%99si
+practice.csv,74,hal hazırda qitədə yalnız iki mülki məntəqə mövcuddur,Antarktidanın kolonizasiyası,https://az.wikipedia.org/wiki/Antarktidan%C4%B1n%20kolonizasiyas%C4%B1
+practice.csv,75,tənqidi baxımdan hekayəsi və aktyor heyətinin çıxışları üçün mənfi rəylər almışdır,"Məhəbbət telləri (film, 1981)",https://az.wikipedia.org/wiki/M%C9%99h%C9%99bb%C9%99t%20tell%C9%99ri%20%28film%2C%201981%29
+practice.csv,76,çox az adam yaşayan yerlər isə deputatlar seçməklə davam edirdilər,İngiltərə tarixi,https://az.wikipedia.org/wiki/%C4%B0ngilt%C9%99r%C9%99%20tarixi
+practice.csv,77,dağlarda qış uzun şaxtalı yay isə qısa və mülayim keçir,Şərqi Sayan,https://az.wikipedia.org/wiki/%C5%9E%C9%99rqi%20Sayan
+practice.csv,78,atası gömrük işçisi anası evdar qadın olub,Corc Oruell,https://az.wikipedia.org/wiki/Corc%20Oruell
+practice.csv,79,işsiz qalan yüz minlərlə işçi üçün qısa müddətə bu da kifayət edirdi,Norveç Həmkarlar İttifaqları Konfederasiyası,https://az.wikipedia.org/wiki/Norve%C3%A7%20H%C9%99mkarlar%20%C4%B0ttifaqlar%C4%B1%20Konfederasiyas%C4%B1
+practice.csv,80,həmin ayda bir çox şirkətlər yeni işçilər cəlb edir əməkhaqqı sistemində təftiş aparır,Yaponiya Həmkarlar İttifaqları Konfederasiyası,https://az.wikipedia.org/wiki/Yaponiya%20H%C9%99mkarlar%20%C4%B0ttifaqlar%C4%B1%20Konfederasiyas%C4%B1
+practice.csv,81,bu toxumanın hüceyrələrində mübadilə prosesi eyni formada gedir,Birləşdirici toxuma,https://az.wikipedia.org/wiki/Birl%C9%99%C5%9Fdirici%20toxuma
+practice.csv,82,onlar qapıya yaxınlaşdıqda onun heç də vertikal olmadığını görürlər,Ktulhunun çağırışı,https://az.wikipedia.org/wiki/Ktulhunun%20%C3%A7a%C4%9F%C4%B1r%C4%B1%C5%9F%C4%B1
+practice.csv,83,tüstünün evdən çıxması üçün deşik yox idi,İzba,https://az.wikipedia.org/wiki/%C4%B0zba
+practice.csv,84,sosial media kimi dostlarının siyahısını yaratmaq qrup yaratmaq qruplara daxil olmaq,Steam,https://az.wikipedia.org/wiki/Steam
+practice.csv,85,bu zonada yeraltı sular çoxlu bulaqlar şəklində üzə çıxır,Naxçıvan Muxtar Respublikası coğrafiyası,https://az.wikipedia.org/wiki/Nax%C3%A7%C4%B1van%20Muxtar%20Respublikas%C4%B1%20co%C4%9Frafiyas%C4%B1
+practice.csv,86,buna görə də hökumət geri çəkilməli olur,Bolşeviklər,https://az.wikipedia.org/wiki/Bol%C5%9Fevikl%C9%99r
+practice.csv,87,qurumda qadın məsələləri ilə məşğul olan komitə də yaradılıb,Keniya Həmkarlar İttifaqları Mərkəzi,https://az.wikipedia.org/wiki/Keniya%20H%C9%99mkarlar%20%C4%B0ttifaqlar%C4%B1%20M%C9%99rk%C9%99zi
+practice.csv,88,mədəniyyət və cəmiyyət anlayışlarının qarşılıqlı əlaqələrinin analizi,Simvolik antropologiya,https://az.wikipedia.org/wiki/Simvolik%20antropologiya
+practice.csv,89,bu cərəyan mədəni irsi insanlar tərəfindən yaradılmış simvollar kimi təsəvvür edirlər,Kulturologiya,https://az.wikipedia.org/wiki/Kulturologiya
+practice.csv,90,bankın fəaliyyəti cəmi bir il çəkir və bu biznes uğursuzluqla nəticələnir,Konrad Hilton,https://az.wikipedia.org/wiki/Konrad%20Hilton
+practice.csv,91,dördüncüsü demək olar ki yer üzündə müstəmləkə qalmadı,İkinci Dünya müharibəsi,https://az.wikipedia.org/wiki/%C4%B0kinci%20D%C3%BCnya%20m%C3%BCharib%C9%99si
+practice.csv,92,elm mədəniyyət ədəbiyyat incəsənət hüquq təhsil və səhiyyə sahələrində xidmətlərinə görə,"""Tərəqqi"" medalı",https://az.wikipedia.org/wiki/%22T%C9%99r%C9%99qqi%22%20medal%C4%B1
+practice.csv,93,bundan sonra həmin yolda bir dənə də qəza baş vermir,Vanqa,https://az.wikipedia.org/wiki/Vanqa
+practice.csv,94,onun kitabları bir neçə xaricə dilə tərcümə olunmuşdur,Adolf Ledebur,https://az.wikipedia.org/wiki/Adolf%20Ledebur
+practice.csv,95,toxucu quş əvvəlcə istifadə edəcəyi materialı toplayır,Quşlar,https://az.wikipedia.org/wiki/Qu%C5%9Flar
+practice.csv,96,əvvəlcə əldə edilən məlumat hələ də axtarış prosesindən keçməlidir,İdrak,https://az.wikipedia.org/wiki/%C4%B0drak
+practice.csv,97,sanki öncədən bu danışıqların onun üçün sonuncu ola biləcəyini hiss etmişdi,Lal Bahadur Şastri,https://az.wikipedia.org/wiki/Lal%20Bahadur%20%C5%9Eastri
+practice.csv,98,bu gün heç bir iş görülmür elektrik istifadə edilmir,Şabbat,https://az.wikipedia.org/wiki/%C5%9Eabbat
+practice.csv,99,həmin andan etibarən tamaşaların göstərilməsi daha da artırılır,Gəncə,https://az.wikipedia.org/wiki/G%C9%99nc%C9%99
+practice.csv,100,ancaq hətta orada da su kütləsi mədəni irsə təhlükə yarada bilərdi,Zvinger (Drezden),https://az.wikipedia.org/wiki/Zvinger%20%28Drezden%29
+practice.csv,101,bu onun yerləşməsi və relyefi ilə əlaqədardır,Ermənistan coğrafiyası,https://az.wikipedia.org/wiki/Erm%C9%99nistan%20co%C4%9Frafiyas%C4%B1
+practice.csv,102,bağ park salınmasında qiymətli material hesab olunur,Livan sidri,https://az.wikipedia.org/wiki/Livan%20sidri
+practice.csv,103,hakimiyyət bölgüsü prinsipinə uyğun olaraq ayrılır,Məhkəmə hakimiyyəti,https://az.wikipedia.org/wiki/M%C9%99hk%C9%99m%C9%99%20hakimiyy%C9%99ti
+practice.csv,104,bundan başqa çox kiçik yaşdan etibarən idman və rəqsə marağı var idi,İpək Ərdəm,https://az.wikipedia.org/wiki/%C4%B0p%C9%99k%20%C6%8Frd%C9%99m
+practice.csv,105,ingilislər və hollandlar regionda dominant ticarət gücləri idilər,Müstəmləkə Hindistanı,https://az.wikipedia.org/wiki/M%C3%BCst%C9%99ml%C9%99k%C9%99%20Hindistan%C4%B1
+practice.csv,106,bu risk müəyyən sığorta mükafatının ödənilməsi əvəzinə örtülür,Aktuar hesablamalar,https://az.wikipedia.org/wiki/Aktuar%20hesablamalar
+practice.csv,107,rus ingilis və türk dillərində sərbəst danışır,Fuad İsgəndərov,https://az.wikipedia.org/wiki/Fuad%20%C4%B0sg%C9%99nd%C9%99rov
+practice.csv,108,lakin onun tarixinə izləmək çox çətindir,Pencak silat,https://az.wikipedia.org/wiki/Pencak%20silat
+practice.csv,109,birləşdirici toxumanın müxtəlif funksiya yerinə yetirən bir neçə növü var,Birləşdirici toxuma,https://az.wikipedia.org/wiki/Birl%C9%99%C5%9Fdirici%20toxuma
+practice.csv,110,cənubda yer səthinin böyük hissəsini qum örtür,Namib səhrası,https://az.wikipedia.org/wiki/Namib%20s%C9%99hras%C4%B1
+practice.csv,111,bunun nəticəsində də neftin qiyməti dünyada görünməmiş dərəcədə qalxdı,Altıgünlük müharibə,https://az.wikipedia.org/wiki/Alt%C4%B1g%C3%BCnl%C3%BCk%20m%C3%BCharib%C9%99
+practice.csv,112,ədəbi tənqid tez tez inşa və ya kitab şəklində dərc olunur,Ədəbi tənqid,https://az.wikipedia.org/wiki/%C6%8Fd%C9%99bi%20t%C9%99nqid
+practice.csv,113,hazırda kənddə buğda və arpa sahələri az da olsa mövcuddur,Bədəlan,https://az.wikipedia.org/wiki/B%C9%99d%C9%99lan
+practice.csv,114,göl insan fəaliyyəti nəticəsində meydana gəlmişdir,Çaqan gölü,https://az.wikipedia.org/wiki/%C3%87aqan%20g%C3%B6l%C3%BC
+practice.csv,115,bir sıra əsərləri dərinin köçürülməsi və plastik əməliyyat məsələlərinə həsr edilmişdir,Yustin Canelidze,https://az.wikipedia.org/wiki/Yustin%20Canelidze
+practice.csv,116,doğuş zamanı onlardan birinin əli görünmüşdür,Qırmızı sağ əl,https://az.wikipedia.org/wiki/Q%C4%B1rm%C4%B1z%C4%B1%20sa%C4%9F%20%C9%99l
+practice.csv,117,atasının təsiri ilə xarici dillərə və elmə maraq göstərmişdir,İsao İcima,https://az.wikipedia.org/wiki/%C4%B0sao%20%C4%B0cima
+practice.csv,118,bina regional əhəmiyyətli mədəni irs obyekti siyahısına daxildir,Krindaç villası,https://az.wikipedia.org/wiki/Krinda%C3%A7%20villas%C4%B1
+practice.csv,119,ögey anasının vasitəsilə mükəmməl təhsil aldı,Mahmud Cəlaləddin Paşa (1836–1884),https://az.wikipedia.org/wiki/Mahmud%20C%C9%99lal%C9%99ddin%20Pa%C5%9Fa%20%281836%E2%80%931884%29
+practice.csv,120,nizamnamə söz və mətbuat azadlığı prinsiplərinə əsaslanırdı,Azərbaycan Xalq Cümhuriyyətinin Mətbuat haqqında nizamnaməsi,https://az.wikipedia.org/wiki/Az%C9%99rbaycan%20Xalq%20C%C3%BCmhuriyy%C9%99tinin%20M%C9%99tbuat%20haqq%C4%B1nda%20nizamnam%C9%99si
+practice.csv,121,bu inkişaf da iki ölçülü bir görünüş təqdim edir,Qloballaşma,https://az.wikipedia.org/wiki/Qloballa%C5%9Fma
+practice.csv,122,beləliklə əmək məhsullarının mübadiləsi prosesi başlandı,Peşə,https://az.wikipedia.org/wiki/Pe%C5%9F%C9%99
+practice.csv,123,kitabxanada nadir tapılan kitablar da var,Budapeşt Metropolitan Universiteti,https://az.wikipedia.org/wiki/Budape%C5%9Ft%20Metropolitan%20Universiteti
+practice.csv,124,divarın alt cərgə daşları hər iki yandan irihəcmli qaya daşlarından qurulmuşdur,Sum qalası,https://az.wikipedia.org/wiki/Sum%20qalas%C4%B1
+practice.csv,125,kənd sakinləri hələ də məişət qazıntıları apararkən bu qalıqlara rast gəlir,Şilyan,https://az.wikipedia.org/wiki/%C5%9Eilyan
+practice.csv,126,sonra yerli elektrik qatarı sizi son məntəqəyə qədər aparır,Keqon şəlaləsi,https://az.wikipedia.org/wiki/Keqon%20%C5%9F%C9%99lal%C9%99si
+practice.csv,127,və tədqiqata təkcə son dövrlər cəlb edilmir,Qloballaşma,https://az.wikipedia.org/wiki/Qloballa%C5%9Fma
+practice.csv,128,çiçəkləri tək tək və ya cüt cüt yerləşir,Ağacşəkilli xostək,https://az.wikipedia.org/wiki/A%C4%9Fac%C5%9F%C9%99killi%20xost%C9%99k
+practice.csv,129,cavan orqanizmdə onların sayı çox yaşlı orqanizmdə isə az olur,Kök hüceyrələr,https://az.wikipedia.org/wiki/K%C3%B6k%20h%C3%BCceyr%C9%99l%C9%99r
+practice.csv,130,xarici ölkələrdə isə bu say hər il azalır,İsland dili,https://az.wikipedia.org/wiki/%C4%B0sland%20dili
+practice.csv,131,elmi və populyar əsərlərin müəllifi publisist,Mixail Rostovtzef,https://az.wikipedia.org/wiki/Mixail%20Rostovtzef
+practice.csv,132,beynəlxalq münasibətlərin sülh vasitəsi ilə həll edilməsi,Birləşmiş Millətlər Təşkilatı,https://az.wikipedia.org/wiki/Birl%C9%99%C5%9Fmi%C5%9F%20Mill%C9%99tl%C9%99r%20T%C9%99%C5%9Fkilat%C4%B1
+practice.csv,133,bu səviyyəli xəstəliklərin siyahısını artırmaq olar,İrsiyyət,https://az.wikipedia.org/wiki/%C4%B0rsiyy%C9%99t
+practice.csv,134,avtomobilin sosial həyata təsirləri hər zaman müzakirə mövzusu olmuşdur,Avtomobilin tarixi,https://az.wikipedia.org/wiki/Avtomobilin%20tarixi
+practice.csv,135,hər bir rayonda bir və ya bir neçə sağlamlıq mərkəzi var,İstanbul,https://az.wikipedia.org/wiki/%C4%B0stanbul
+practice.csv,136,zamanı müəyyən informasiya vasitələrindən istifadə etməklə prosesi asanlaşdırmaq mümkündür,Sinxron tərcümə,https://az.wikipedia.org/wiki/Sinxron%20t%C9%99rc%C3%BCm%C9%99
+practice.csv,137,kəndin adının mənşəyi ilə bağlı bir neçə versiya var,Lukovskaya (Şimali Osetiya),https://az.wikipedia.org/wiki/Lukovskaya%20%28%C5%9Eimali%20Osetiya%29
+practice.csv,138,yalnız ictimai münasibətləri yəni insanlar arasındakı münasibətləri tənzimləyir,İctimaiyyətlə əlaqələrin tənzimləyiciləri,https://az.wikipedia.org/wiki/%C4%B0ctimaiyy%C9%99tl%C9%99%20%C9%99laq%C9%99l%C9%99rin%20t%C9%99nziml%C9%99yicil%C9%99ri
+practice.csv,139,onların kütləvi çıxışı may ayında baş verir,Balıq anodontu,https://az.wikipedia.org/wiki/Bal%C4%B1q%20anodontu
+practice.csv,140,onun bədii üslubu ispan dilinin inkişafında mühüm rol oynamışdır,Migel de Servantes,https://az.wikipedia.org/wiki/Migel%20de%20Servantes
+practice.csv,141,müasir coğrafiya aid xəritələr kitabxanalar kitablar yox idi,Herbert Luis,https://az.wikipedia.org/wiki/Herbert%20Luis
+practice.csv,142,ərəb fars dillərini bilir tarix oxumağı xoşlayır,Fateh-Hərbiyyə (roman),https://az.wikipedia.org/wiki/Fateh-H%C9%99rbiyy%C9%99%20%28roman%29
+practice.csv,143,mutasiyalar nukleotidlər üzərində ola bildiyi kimi xromosomlarda da meydana gələ bilir,Xromosom,https://az.wikipedia.org/wiki/Xromosom
+practice.csv,144,amazon çayı və qolları üzərində gəmiçilik və nəqliyyat yüksək səviyyədədir,Braziliya,https://az.wikipedia.org/wiki/Braziliya
+practice.csv,145,atom müstəviləri ailəsində iki qonşu müstəvi arasındakı məsafə bərabərdir,Miller indeksləri,https://az.wikipedia.org/wiki/Miller%20indeksl%C9%99ri
+practice.csv,146,bundan sonra dövri mətbuatda radio və mavi ekranda müntəzəm çıxış edir,Ramiz Duyğun,https://az.wikipedia.org/wiki/Ramiz%20Duy%C4%9Fun
+practice.csv,147,başqasının köməyi olmadan düşmən buna müvəffəq ola bilməzdi,Altıgünlük müharibə,https://az.wikipedia.org/wiki/Alt%C4%B1g%C3%BCnl%C3%BCk%20m%C3%BCharib%C9%99
+practice.csv,148,üç ay müddətinə ümummilli matəm elan edildi,Otto (Bavariya kralı),https://az.wikipedia.org/wiki/Otto%20%28Bavariya%20kral%C4%B1%29
+practice.csv,149,kareliyada xeyli miqdarda qranit və mərmər ehtiyatı vardır,Baltik dənizi,https://az.wikipedia.org/wiki/Baltik%20d%C9%99nizi
+practice.csv,150,həmin məktubun bəzi hissələrində hər iki şəxs arasında yaşanan dialoq təsvir olunmuşdur,Migel Servet,https://az.wikipedia.org/wiki/Migel%20Servet
+practice.csv,151,nəhayət onlar onu insan bədəninə saldılar,Qnostisizm,https://az.wikipedia.org/wiki/Qnostisizm
+practice.csv,152,tomas həyat yoldaşının yanına qayıda bilir,Nosferatu: Qorxu simfoniyası,https://az.wikipedia.org/wiki/Nosferatu%3A%20Qorxu%20simfoniyas%C4%B1
+practice.csv,153,elçinin işə gəlmədiyini görən dostları onun evinə getdilər,Elçin Həmidov,https://az.wikipedia.org/wiki/El%C3%A7in%20H%C9%99midov
+practice.csv,154,ancaq avtomobilin uğursuz olması planları yenidən dəyişməyə səbəb olur,Marusya (Formula-1 komandası),https://az.wikipedia.org/wiki/Marusya%20%28Formula-1%20komandas%C4%B1%29
+practice.csv,155,film yalançı liderin iç üzünü açıb göstərir,"Bir nəfər hamıya görə (film, 1989)",https://az.wikipedia.org/wiki/Bir%20n%C9%99f%C9%99r%20ham%C4%B1ya%20g%C3%B6r%C9%99%20%28film%2C%201989%29
+practice.csv,156,adanın daxili hissəsi qabarma zamanı suyun altında qalır,San Feliks,https://az.wikipedia.org/wiki/San%20Feliks
+practice.csv,157,ancaq bu mübarizə onun üçün uğursuz bitdi,İsaak Komnin (Kiprli),https://az.wikipedia.org/wiki/%C4%B0saak%20Komnin%20%28Kiprli%29
+practice.csv,158,normal tam dəyərli dənin tərkibində kompleks fermentlər olur,Dənli bitkilər,https://az.wikipedia.org/wiki/D%C9%99nli%20bitkil%C9%99r
+practice.csv,159,bir neçə gün dalbadal səs tonu dəyişmədən oxuyurdu,Aşıq Əsəd,https://az.wikipedia.org/wiki/A%C5%9F%C4%B1q%20%C6%8Fs%C9%99d
+practice.csv,160,bibər mədə bağırsaq sisteminin yaxşı işləməsinə kömək edir,Bibər,https://az.wikipedia.org/wiki/Bib%C9%99r
+practice.csv,161,nəsildən nəslə ötürülən əlamətlər xromosomlarda yerləşən genlərlə idarə olunur,İrsiyyət,https://az.wikipedia.org/wiki/%C4%B0rsiyy%C9%99t
+practice.csv,162,iki şah doğma dilləri olan türkcə danışmağa başladılar,Karnal döyüşü,https://az.wikipedia.org/wiki/Karnal%20d%C3%B6y%C3%BC%C5%9F%C3%BC
+practice.csv,163,parçalanma tədricən digər idman növlərində də özünü büruzə verdi,Milli Kollec Atletika Assosiasiyası,https://az.wikipedia.org/wiki/Milli%20Kollec%20Atletika%20Assosiasiyas%C4%B1
+practice.csv,164,bir çox inkişaf etməkdə olan ölkələrdə rəsmi yaş standartları sadəcə təlimat şəklindədir,Nikah yaşı,https://az.wikipedia.org/wiki/Nikah%20ya%C5%9F%C4%B1
+practice.csv,165,arzu və potensial isə onu həmişə başqa bir səmtə çəkir,Lalə Məmmədova,https://az.wikipedia.org/wiki/Lal%C9%99%20M%C9%99mm%C9%99dova
+practice.csv,166,bunun yalnız müvəqqəti bir nəticə olduğu görüldü,Təbii işsizlik,https://az.wikipedia.org/wiki/T%C9%99bii%20i%C5%9Fsizlik
+practice.csv,167,birbaşa olaraq dövlət başçısı bu kimi hallara qadağa qoymuşdu,Bülənt Ərsoy,https://az.wikipedia.org/wiki/B%C3%BCl%C9%99nt%20%C6%8Frsoy
+practice.csv,168,buna görə də gözünə qəribə kabuslar görünür,"Vampir Bruklində (film, 1995)",https://az.wikipedia.org/wiki/Vampir%20Bruklind%C9%99%20%28film%2C%201995%29
+practice.csv,169,bu üzdən də iki axın arasında qalmışdılar,Half-Life: Decay,https://az.wikipedia.org/wiki/Half-Life%3A%20Decay
+practice.csv,170,hərb elminin və hərbi texnikanın inkişafında xüsusi xidmətlərinə görə,"""Azərbaycan Bayrağı"" ordeni",https://az.wikipedia.org/wiki/%22Az%C9%99rbaycan%20Bayra%C4%9F%C4%B1%22%20ordeni
+practice.csv,171,daxildə gedən əsas canlanma maliyyə sahəsində baş verdi,Fateh Sultan Mehmed,https://az.wikipedia.org/wiki/Fateh%20Sultan%20Mehmed
+practice.csv,172,həmin qadın isə yalnız qaçaraq canını qurtara bilib,Sündü,https://az.wikipedia.org/wiki/S%C3%BCnd%C3%BC
+practice.csv,173,fəlsəfə əqli nəqli elmləri mükəmməl bilirdi,Mirzə Cahangir xan Qaşqay,https://az.wikipedia.org/wiki/Mirz%C9%99%20Cahangir%20xan%20Qa%C5%9Fqay
+practice.csv,174,nəticədə binada böyük yağın baş vermişdir,Melkenov-Ezekov binası,https://az.wikipedia.org/wiki/Melkenov-Ezekov%20binas%C4%B1
+practice.csv,175,bəşəriyyətin inkişafı və sülhün ilkin şərti,Bəhailikdə gender bərabərliyi,https://az.wikipedia.org/wiki/B%C9%99hailikd%C9%99%20gender%20b%C9%99rab%C9%99rliyi
+practice.csv,176,bu qol da özlüyündə iki qola ayrılmışdır,Bayandur eli,https://az.wikipedia.org/wiki/Bayandur%20eli
+practice.csv,177,kimi digər elektrik avadanlıqları meydana çıxdı,Elektron qurğular,https://az.wikipedia.org/wiki/Elektron%20qur%C4%9Fular
+practice.csv,178,onlar bəyan etdilər ki burada qorxulu heç bir şey yoxdur,Mina xanım Mirzəyeva,https://az.wikipedia.org/wiki/Mina%20xan%C4%B1m%20Mirz%C9%99yeva
+practice.csv,179,dənizdən yardım qüvvələri alan qala bu səbəblə alına bilmədi,Fateh Sultan Mehmed,https://az.wikipedia.org/wiki/Fateh%20Sultan%20Mehmed
+practice.csv,180,ibtidai təhsil ala bilmiş erkən çağlardan oxumağa həvəs göstərmişdir,Xanlıq Şükür,https://az.wikipedia.org/wiki/Xanl%C4%B1q%20%C5%9E%C3%BCk%C3%BCr
+practice.csv,181,və buna görə borunun keçdiyi mağaraya gedir,Absurdistan (film),https://az.wikipedia.org/wiki/Absurdistan%20%28film%29
+practice.csv,182,bu üz isə sanki canlı kimi oxucunun qarşısında dayanır,Darıxdırıcı əhvalat,https://az.wikipedia.org/wiki/Dar%C4%B1xd%C4%B1r%C4%B1c%C4%B1%20%C9%99hvalat
+practice.csv,183,doğulan uşaqlar arasında anadangəlmə qüsurlu uşaqların sayı artmaqdadır,İrsiyyət,https://az.wikipedia.org/wiki/%C4%B0rsiyy%C9%99t
+practice.csv,184,bu səbəblə sultanın siyasi gücü azalmış və saray dövlət idarəsinin mərkəzindən ayrılmışdı,V Mehmed,https://az.wikipedia.org/wiki/V%20Mehmed
+practice.csv,185,okeanın təsiri güclü hiss olunan çox dar sahil zolağı,Namib səhrası,https://az.wikipedia.org/wiki/Namib%20s%C9%99hras%C4%B1
+practice.csv,186,nüvənin vəziyyəti hal hazırda səbəbi bilinməyən kükürd konsentrasiyası ilə də bağlıdır,Venera (planet),https://az.wikipedia.org/wiki/Venera%20%28planet%29
+practice.csv,187,bu zaman onları gözlənilmədən müxtəlif yerlərə atmağa başlayır,Half-Life: Decay,https://az.wikipedia.org/wiki/Half-Life%3A%20Decay
+practice.csv,188,alp dağları ölkənin böyük hissəsini əhatə edir,İsveçrə,https://az.wikipedia.org/wiki/%C4%B0sve%C3%A7r%C9%99
+practice.csv,189,heyətin demək olar ki bütün üzvləri ölür,Ktulhunun çağırışı,https://az.wikipedia.org/wiki/Ktulhunun%20%C3%A7a%C4%9F%C4%B1r%C4%B1%C5%9F%C4%B1
+practice.csv,190,azərbaycan türk rus ingilis alman fransız fars və ərəb dillərində,Kitabi-Dədə Qorqud,https://az.wikipedia.org/wiki/Kitabi-D%C9%99d%C9%99%20Qorqud
+practice.csv,191,əksər hallarda toylarda gəlinlərin belinə qırmızı bir qurşaq lent bənd edilir,Gəlinlik,https://az.wikipedia.org/wiki/G%C9%99linlik
+practice.csv,192,anadolu xalqının bir ruhu vardı nüfuz edə bilmədin,Yad adam,https://az.wikipedia.org/wiki/Yad%20adam
+practice.csv,193,əsasən qumlu gilli əraziləri üstün tuturlar,Adi ilişgən,https://az.wikipedia.org/wiki/Adi%20ili%C5%9Fg%C9%99n
+practice.csv,194,əvvəlki illərin imtahan nümunələrini elektron poçt vasitəsilə əldə etmək olar,Savoniya Tətbiqi Elmlər Universiteti,https://az.wikipedia.org/wiki/Savoniya%20T%C9%99tbiqi%20Elml%C9%99r%20Universiteti
+practice.csv,195,ingilis ədəbiyyatı və teatr sənədi xeyli inkişaf etmişdi,II Karl (İngiltərə kralı),https://az.wikipedia.org/wiki/II%20Karl%20%28%C4%B0ngilt%C9%99r%C9%99%20kral%C4%B1%29
+practice.csv,196,iki ölkə arasında müxtəlif sahələrdə əməkdaşlığa dair bir sıra sənədlər imzalanmışdır,Azərbaycan–Braziliya münasibətləri,https://az.wikipedia.org/wiki/Az%C9%99rbaycan%E2%80%93Braziliya%20m%C3%BCnasib%C9%99tl%C9%99ri
+practice.csv,197,dastanda adlar adətən gəncin göstərdiyi hünər ilə əlaqəli olur,Kitabi-Dədə Qorqud,https://az.wikipedia.org/wiki/Kitabi-D%C9%99d%C9%99%20Qorqud
+practice.csv,198,adanın qırmızı mərcan və qumlu sahilləri vardır,Larak adası,https://az.wikipedia.org/wiki/Larak%20adas%C4%B1
+practice.csv,199,mərkəzi və şərq hissəsində demək olar ki təbii halda bitki örtüyü yoxdur,Hind-Qanq ovalığı,https://az.wikipedia.org/wiki/Hind-Qanq%20oval%C4%B1%C4%9F%C4%B1
+practice.csv,200,başqalarının fikrini oxuyub uzaqdan əlaqəyə keçməyə belə qadirdir,Psaylok,https://az.wikipedia.org/wiki/Psaylok
+practice.csv,201,beləliklə onun sonrakı taleyi müəyyən edilir,Yozef Gebbels,https://az.wikipedia.org/wiki/Yozef%20Gebbels
+practice.csv,202,hər şeyi dəhşətli bir yuxu kimi yaddan çıxarır,Xuan Ruis de Alarkon,https://az.wikipedia.org/wiki/Xuan%20Ruis%20de%20Alarkon
+practice.csv,203,binanın hazır ki vəziyyəti ideal vəziyyətdədir,Sfaelonun binası (Taqanroq),https://az.wikipedia.org/wiki/Sfaelonun%20binas%C4%B1%20%28Taqanroq%29
+practice.csv,204,əlavə abidələr sonrakı əsrlərdə əlavə edilib,Brahadişvara,https://az.wikipedia.org/wiki/Brahadi%C5%9Fvara
+practice.csv,205,çünki onların böyük əksəriyyəti əkinçilik məhsullarının ölçüsünü göstərir,Kotan (ölçü vahidi),https://az.wikipedia.org/wiki/Kotan%20%28%C3%B6l%C3%A7%C3%BC%20vahidi%29
+practice.csv,206,mağarada müasir dövrdə də qazıntı işləri aparılır,Karain mağarası,https://az.wikipedia.org/wiki/Karain%20ma%C4%9Faras%C4%B1
+practice.csv,207,danimarka hökuməti bu prosesin qarşısını almaq üçün bir çox tədbirlər həyata keçirir,Kopenhagen Universiteti,https://az.wikipedia.org/wiki/Kopenhagen%20Universiteti
+practice.csv,208,qiyabi təhsil fakültəsində təhsilin qiyabi forması üzrə kadrlar hazırlanır,Brest Dövlət Texniki Universiteti,https://az.wikipedia.org/wiki/Brest%20D%C3%B6vl%C9%99t%20Texniki%20Universiteti
+practice.csv,209,faktiki olaraq ruslar tərəfindən assimilyasiya olunmuşlar,Negidallar,https://az.wikipedia.org/wiki/Negidallar
+practice.csv,210,bu suala birmənalı cavab vermək çətindir,Qloballaşma,https://az.wikipedia.org/wiki/Qloballa%C5%9Fma
+practice.csv,211,lerik rayonunda dağ meşə ərazisində yanğın olub,2021-ci ildə Azərbaycan,https://az.wikipedia.org/wiki/2021-ci%20ild%C9%99%20Az%C9%99rbaycan
+practice.csv,212,hətta orta əsrlərdə onu ləl cəvahirat qiymətinə satırdılar,Ənbər,https://az.wikipedia.org/wiki/%C6%8Fnb%C9%99r
+practice.csv,213,əvvəllər ada özünün içkiləri ilə məşhur olmuşdur,Bozcaada,https://az.wikipedia.org/wiki/Bozcaada
+practice.csv,214,ingilis dilində bu vəziyyətin izah edilməsi üçün sözündən istifadə olunmuşdur,Gizli formada yük vaqonlarında səyahət etmək,https://az.wikipedia.org/wiki/Gizli%20formada%20y%C3%BCk%20vaqonlar%C4%B1nda%20s%C9%99yah%C9%99t%20etm%C9%99k
+practice.csv,215,bu isə məhsulların keyfiyyətinə mənfi təsir göstərir,Dənli bitkilər,https://az.wikipedia.org/wiki/D%C9%99nli%20bitkil%C9%99r
+practice.csv,216,bundan sonra onun gələcək taleyi iyirmi ilə kimi naməlum olaraq qalır,Arnolfini cütlüyünün portreti,https://az.wikipedia.org/wiki/Arnolfini%20c%C3%BCtl%C3%BCy%C3%BCn%C3%BCn%20portreti
+practice.csv,217,atropatena bu dövlətdə əhəmiyyətli yer tuturdu,Atropatena (satraplıq),https://az.wikipedia.org/wiki/Atropatena%20%28satrapl%C4%B1q%29
+practice.csv,218,istər xarici ölkələrdə istərsə də respublikamızda gicitkən dərman bitkisi kimi işlədilir,Gicitkən,https://az.wikipedia.org/wiki/Gicitk%C9%99n
+practice.csv,219,toy geyimi ümumiyyətlə geyimə xas olan iki əsas üslub ilə xarakterizə olunur,Gəlinlik,https://az.wikipedia.org/wiki/G%C9%99linlik
+practice.csv,220,xalqlar dostluğu mövzusu filmin ana xəttini təşkil edir,"Doğma torpaq, Azərbaycan (film, 1960)",https://az.wikipedia.org/wiki/Do%C4%9Fma%20torpaq%2C%20Az%C9%99rbaycan%20%28film%2C%201960%29
+practice.csv,221,hər biri tərtəmiz insan həyatı yaşamışlar,Nübuvvət,https://az.wikipedia.org/wiki/N%C3%BCbuvv%C9%99t
+practice.csv,222,quru öskürək bu xəstəliyin başlanğıc mərhələsi üçün xarakterikdir,Ağciyər iltihabı,https://az.wikipedia.org/wiki/A%C4%9Fciy%C9%99r%20iltihab%C4%B1
+practice.csv,223,kulturologiyanın təşəkkül və inkişafının aşağıdakı mərhələlərini qeyd etmək olar,Kulturologiya,https://az.wikipedia.org/wiki/Kulturologiya
+practice.csv,224,yayda qoca erkəklər tək yaşayır və ya ayrılmış qruplara qoşulur,Erməni muflonu,https://az.wikipedia.org/wiki/Erm%C9%99ni%20muflonu
+practice.csv,225,mağaranın qabaq hissəsində bir neçə iri qaya daşlar var,Buzeyir mağarası (Lerik),https://az.wikipedia.org/wiki/Buzeyir%20ma%C4%9Faras%C4%B1%20%28Lerik%29
+practice.csv,226,amma dövrümüzə onun əsasən klassik şəkildə yazılmış şeirləri gəlib çatmışdır,Fatma xanım Kəminə,https://az.wikipedia.org/wiki/Fatma%20xan%C4%B1m%20K%C9%99min%C9%99
+practice.csv,227,belə ki artıq taxt varisi olan qardaşının övladı olmuş nəslin davamı təmin edilmişdi,İnfanta Juana,https://az.wikipedia.org/wiki/%C4%B0nfanta%20Juana
+practice.csv,228,tarixi mənbələr yer adları bunu təsdiq edir,Sündü,https://az.wikipedia.org/wiki/S%C3%BCnd%C3%BC
+practice.csv,229,şəhərdəki nəqliyyat sistemi demək olar ki avqust ayının əvvəllərinə qədər bərpa edildi,Urumçi iğtişaşları (2009),https://az.wikipedia.org/wiki/Urum%C3%A7i%20i%C4%9Fti%C5%9Fa%C5%9Flar%C4%B1%20%282009%29
+practice.csv,230,fərq yalnız torpaqla müqayisədə torpaq yerinin daha geniş anlayış olmasıdır,Torpaq kadastrı,https://az.wikipedia.org/wiki/Torpaq%20kadastr%C4%B1
+practice.csv,231,qərardan sonra ilk forma şokolad rəngi üzərində göy çubuqlardan ibarət idi,Aston Villa FK,https://az.wikipedia.org/wiki/Aston%20Villa%20FK
+practice.csv,232,divarın arxasından söhbət eşidib ora bir qədər də yaxınlaşdı,Asiya (Fironun arvadı),https://az.wikipedia.org/wiki/Asiya%20%28Fironun%20arvad%C4%B1%29
+practice.csv,233,bəzi ölkələrdə bu gün tətil kimi qeyd olunur,Həkimlər Günü,https://az.wikipedia.org/wiki/H%C9%99kiml%C9%99r%20G%C3%BCn%C3%BC
+practice.csv,234,halbuki son illərdə bu proses baş verməmişdir,Uunartoq Qeqertoq,https://az.wikipedia.org/wiki/Uunartoq%20Qeqertoq
+practice.csv,235,cərrahiyyə təzyiqə səbəb olan toxumaları çıxarmaq üçün istifadə edilə bilər,Dizaltı vena,https://az.wikipedia.org/wiki/Dizalt%C4%B1%20vena
+practice.csv,236,onların rəngləri isə çox müxtəlif olur göyümtül və hava rəngində mavi tona malikdirlər,Firuzə (mineral),https://az.wikipedia.org/wiki/Firuz%C9%99%20%28mineral%29
+practice.csv,237,üçün rəsmi istirahət günləri müəyyən edilmişdir,Cənubi Koreyada rəsmi istirahət günləri,https://az.wikipedia.org/wiki/C%C9%99nubi%20Koreyada%20r%C9%99smi%20istirah%C9%99t%20g%C3%BCnl%C9%99ri
+practice.csv,238,çox sürətli olması ona böyük üstünlük qazandırır,Civə (Marvel Comics),https://az.wikipedia.org/wiki/Civ%C9%99%20%28Marvel%20Comics%29
+practice.csv,239,şəhərdə şəkər istehsalı üstünlük təşkil edir,Bas Ter,https://az.wikipedia.org/wiki/Bas%20Ter
+practice.csv,240,bir neçə dişi və onların qohumlarından ibarət qrupun lideri ən yaşlı dişi olur,Fil,https://az.wikipedia.org/wiki/Fil
+practice.csv,241,azərbaycanda da ənənəvi kitabxanalar mövcud olmuşdur,Kitabxana,https://az.wikipedia.org/wiki/Kitabxana
+practice.csv,242,çimərlik mövsümündə xüsusi xilas edici xidmət fəaliyyət göstərir,Kurort gölü,https://az.wikipedia.org/wiki/Kurort%20g%C3%B6l%C3%BC
+practice.csv,243,hər hansı işi başqalarının yanında görmək,Təşviş (Həyəcan) Pozuntuları,https://az.wikipedia.org/wiki/T%C9%99%C5%9Fvi%C5%9F%20%28H%C9%99y%C9%99can%29%20Pozuntular%C4%B1
+practice.csv,244,mağara əslində üç fərqli mağaralardan ibarətdir və böyük bir kompleks formalaşdırır,Karain mağarası,https://az.wikipedia.org/wiki/Karain%20ma%C4%9Faras%C4%B1
+practice.csv,245,xüsusilə sarayın divarında rus əsgəri tərəfindən edilmiş yazı hamıya çox yaxşı məlumdur,Zvinger (Drezden),https://az.wikipedia.org/wiki/Zvinger%20%28Drezden%29
+practice.csv,246,onlar həmçinin bölünərək özlərinə bənzər kök hüceyrələr yarada bilərlər,Kök hüceyrələr,https://az.wikipedia.org/wiki/K%C3%B6k%20h%C3%BCceyr%C9%99l%C9%99r
+practice.csv,247,gölün dərinliyi məlum deyil çünki suyunun səviyyəsi daimi olmur,Ertso gölü,https://az.wikipedia.org/wiki/Ertso%20g%C3%B6l%C3%BC
+practice.csv,248,ən məşhur nağıllar və hekayələr arasında bunlardır,Qərbi Yava,https://az.wikipedia.org/wiki/Q%C9%99rbi%20Yava
+practice.csv,249,ertəsi mövsüm isə klub yaşlılarla yollarını ayıraraq gənclərə üstünlük verməyə başlamışdır,Aston Villa FK,https://az.wikipedia.org/wiki/Aston%20Villa%20FK
+practice.csv,250,laboratoriya bölməsinin bir hissəsində genetik materialın satış mərkəzi yerləşir,Respublika Süni Mayalanma Mərkəzi,https://az.wikipedia.org/wiki/Respublika%20S%C3%BCni%20Mayalanma%20M%C9%99rk%C9%99zi
+practice.csv,251,buna səbəb təklif olunan layihələrin böyük xərc tələb etməsi idi,Bakı–Şollar su kəməri,https://az.wikipedia.org/wiki/Bak%C4%B1%E2%80%93%C5%9Eollar%20su%20k%C9%99m%C9%99ri
+practice.csv,252,buna görə onları da fəlsəfənin tədqiq etməsi lazımdır,Əxlaq fəlsəfəsi,https://az.wikipedia.org/wiki/%C6%8Fxlaq%20f%C9%99ls%C9%99f%C9%99si
+practice.csv,253,plov süfrəyə verildikdə üstünə çığırtma qoyulur,Çığırtma plov,https://az.wikipedia.org/wiki/%C3%87%C4%B1%C4%9F%C4%B1rtma%20plov
+practice.csv,254,lakin gələcəyi yaratmaq üçün real güc tələb olunur,Qloballaşma,https://az.wikipedia.org/wiki/Qloballa%C5%9Fma
+practice.csv,255,yumurta qoyulan zaman onun içərisində artıq yetkin sürfələr olur,Sphaerolecanium prunastri,https://az.wikipedia.org/wiki/Sphaerolecanium%20prunastri
+practice.csv,256,birincisi təqdim etmə şəklindədir ki bu təbii prosesdir,Qloballaşma,https://az.wikipedia.org/wiki/Qloballa%C5%9Fma
+practice.csv,257,onların bir çoxu tropik və ya subtropik bölgələrdə yerləşir,Meqadivers ölkələri,https://az.wikipedia.org/wiki/Meqadivers%20%C3%B6lk%C9%99l%C9%99ri
+practice.csv,258,azərbaycan kino sənəti tarixində onun adı birincilər sırasındadır,Abbas Mirzə Şərifzadə,https://az.wikipedia.org/wiki/Abbas%20Mirz%C9%99%20%C5%9E%C9%99rifzad%C9%99
+practice.csv,259,bu halda insan özünün kim olduğunu dərk edir,Qnostisizm,https://az.wikipedia.org/wiki/Qnostisizm
+practice.csv,260,işlənib hazırlanması və tətbiq olunmasında geniş istifadə olunmuşdur,Arif Həşimov,https://az.wikipedia.org/wiki/Arif%20H%C9%99%C5%9Fimov
+practice.csv,261,bu dövrdə ölkədə avtomobil istehsalı dörd dəfə artdı,ABŞ İkinci Dünya müharibəsində,https://az.wikipedia.org/wiki/AB%C5%9E%20%C4%B0kinci%20D%C3%BCnya%20m%C3%BCharib%C9%99sind%C9%99
+practice.csv,262,məqsədi əhaliyə hərtərəfli tibbi xidməti təşkil etməkdir,Səhiyyə,https://az.wikipedia.org/wiki/S%C9%99hiyy%C9%99
+practice.csv,263,azərbaycanda ilk yeni nəsil kinoteatr şəbəkəsi hesab olunur,Park Cinema,https://az.wikipedia.org/wiki/Park%20Cinema
+practice.csv,264,məhkəmə prosesi televiziya ilə birbaşa translyasiya edilirdi,Cefri Damer,https://az.wikipedia.org/wiki/Cefri%20Damer
+practice.csv,265,çayın təxminən yarısı düzənlik xarakteri daşıyır,Yukon çayı,https://az.wikipedia.org/wiki/Yukon%20%C3%A7ay%C4%B1
+practice.csv,266,bölgə iki əsas baza ərazisindən ibarətdir,Akrotiri və Dekeliya,https://az.wikipedia.org/wiki/Akrotiri%20v%C9%99%20Dekeliya
+practice.csv,267,burada mədəniyyətin mənşəyini tarixi proseslərdə görürlər,Kulturologiya,https://az.wikipedia.org/wiki/Kulturologiya
+practice.csv,268,yəni dünyanın inkar edilməsi onda mövcud olan qanunların da inkar edilməsi ilə nəticələnir,Qnostisizm,https://az.wikipedia.org/wiki/Qnostisizm
+practice.csv,269,medalyon üzərində qırx iki brilyant daş olan daxili halqa ilə əhatə olunmuşdur,"""Heydər Əliyev"" ordeni",https://az.wikipedia.org/wiki/%22Heyd%C9%99r%20%C6%8Fliyev%22%20ordeni
+practice.csv,270,özbəkistan mədəniyyəti xalqın çoxəsrlik ənənələrinə qədim irsə əsaslanır,Özbəkistan mədəniyyəti,https://az.wikipedia.org/wiki/%C3%96zb%C9%99kistan%20m%C9%99d%C9%99niyy%C9%99ti
+practice.csv,271,bina mədəniyyət evi və kinoteatr kimi istifadə edilmişdir,Orta Cami,https://az.wikipedia.org/wiki/Orta%20Cami
+practice.csv,272,poliqrafiya sənayesində istifadəsi yararlı olaraq ehtiyatda saxlanılır,Naxçıvan Muxtar Respublikası coğrafiyası,https://az.wikipedia.org/wiki/Nax%C3%A7%C4%B1van%20Muxtar%20Respublikas%C4%B1%20co%C4%9Frafiyas%C4%B1
+practice.csv,273,ilk təhsilini burada alıb ərəb və fars dillərini mükəmməl öyrənib,Mirzə Cəlal Yusifzadə,https://az.wikipedia.org/wiki/Mirz%C9%99%20C%C9%99lal%20Yusifzad%C9%99
+practice.csv,274,bu heyvan hüceyrələrində formaca bir qədər fərqlənir,Qolci kompleksi,https://az.wikipedia.org/wiki/Qolci%20kompleksi
+practice.csv,275,hər iki dövlət eyni əraziləri öz tərkibində görmək istəyirdi,Ermənistan azərbaycanlıları,https://az.wikipedia.org/wiki/Erm%C9%99nistan%20az%C9%99rbaycanl%C4%B1lar%C4%B1
+practice.csv,276,bakı şəhərində yaşayır işləyir və ədəbi fəaliyyətini müntəzəm davam etdirir,Eldar Həsənli,https://az.wikipedia.org/wiki/Eldar%20H%C9%99s%C9%99nli
+practice.csv,277,qısa və qeyri standart yollarda havaya qalxma xüsusiyyətinə malikdir,MiQ-23,https://az.wikipedia.org/wiki/MiQ-23
+practice.csv,278,xromosomların kəşfi tədqiqi və sitogenetik öyrənilmə üsulları,Xromosom,https://az.wikipedia.org/wiki/Xromosom
+practice.csv,279,kəlbəcər rayonunda ucqar kəndlər və hərbi hissələr elektrik enerjisi ilə təmin olunub,2021-ci ildə Azərbaycan,https://az.wikipedia.org/wiki/2021-ci%20ild%C9%99%20Az%C9%99rbaycan
+practice.csv,280,onun təmin edilməsi hökumətin vəzifəsi hesab olunur,Milli təhlükəsizlik,https://az.wikipedia.org/wiki/Milli%20t%C9%99hl%C3%BCk%C9%99sizlik
+practice.csv,281,kral qəbul etdi və nəticədə təxminən iki qatı sayı işə alındı,Kralın Qızları,https://az.wikipedia.org/wiki/Kral%C4%B1n%20Q%C4%B1zlar%C4%B1
+practice.csv,282,şeir və əsərləri ingilis alman fransız ispan italyan və digər dillərə tərcümə edilmişdir,Nemeş Aqnes,https://az.wikipedia.org/wiki/Neme%C5%9F%20Aqnes
+practice.csv,283,buranın relyef səthində alp bitkilərinin inkişaf etdiyi nazik torpaq örtüyü var,Naxçıvan Muxtar Respublikası coğrafiyası,https://az.wikipedia.org/wiki/Nax%C3%A7%C4%B1van%20Muxtar%20Respublikas%C4%B1%20co%C4%9Frafiyas%C4%B1
+practice.csv,284,torpağın dərinliyi artdıqca mikroorqanizmlərin miqdarı da azalır,Torpaq mikroorqanizmləri,https://az.wikipedia.org/wiki/Torpaq%20mikroorqanizml%C9%99ri
+practice.csv,285,binada restoran və bilyard zalı mövcud idi,Yaxt-klub (Taqanroq),https://az.wikipedia.org/wiki/Yaxt-klub%20%28Taqanroq%29
+practice.csv,286,beləliklə son dərəcə müntəzəm toxuma əmələ gətirir,Quşlar,https://az.wikipedia.org/wiki/Qu%C5%9Flar
+practice.csv,287,tikintidə istifadə edilən sement əhəng qum və su qarışığından yaranmışdır,Mayya memarlığı,https://az.wikipedia.org/wiki/Mayya%20memarl%C4%B1%C4%9F%C4%B1
+practice.csv,288,hər bir nukleotid üç komponenti özündə birləşdirir,İrsiyyət,https://az.wikipedia.org/wiki/%C4%B0rsiyy%C9%99t
+practice.csv,289,anlaşılan məna halında vermək imkanı yaradan açarı,Leonid Batkin,https://az.wikipedia.org/wiki/Leonid%20Batkin
+practice.csv,290,mübarizəni davam etdirmək daha mümkün deyildi,Məmməd Məmmədyarov,https://az.wikipedia.org/wiki/M%C9%99mm%C9%99d%20M%C9%99mm%C9%99dyarov
+practice.csv,291,bunu hazırlamaq yarım və bir neçə sutka vaxt tələb olunur,Jur,https://az.wikipedia.org/wiki/Jur
+practice.csv,292,əfqanıstanda çayların qidalanma mənbəyinin buzlaqlar olduğu güman edilirdi,Əfqanıstanın daxili suları,https://az.wikipedia.org/wiki/%C6%8Ffqan%C4%B1stan%C4%B1n%20daxili%20sular%C4%B1
+practice.csv,293,hüceyrə bütün canlı formalarının ən kiçik vahididir,Xromosom,https://az.wikipedia.org/wiki/Xromosom
+practice.csv,294,əsərləri bir sıra xarici dillərə tərcümə olunmuşdur,Zeynal Xəlil,https://az.wikipedia.org/wiki/Zeynal%20X%C9%99lil
+practice.csv,295,burada işlədiyi müddətdə bir qadınla tanış olur,Sidney Reyli,https://az.wikipedia.org/wiki/Sidney%20Reyli
+practice.csv,296,valyuta işarəsi və ya simvolu pul vahidi adının qısa işarə olunması,Valyuta işarələri,https://az.wikipedia.org/wiki/Valyuta%20i%C5%9Far%C9%99l%C9%99ri
+practice.csv,297,mağazanın gəlirləri bir neçə dəfə azalır,Konrad Hilton,https://az.wikipedia.org/wiki/Konrad%20Hilton
+practice.csv,298,qədim dövr və orta əsrlər yapon ədəbiyyatı,Oqtay Cəlilbəyli,https://az.wikipedia.org/wiki/Oqtay%20C%C9%99lilb%C9%99yli
+practice.csv,299,hazırda bu iki növ bölgədən yoxa çıxmışdır,Qulan,https://az.wikipedia.org/wiki/Qulan
+practice.csv,300,bu müəyyən yerdə küləyin gücünün qiymətləndirilməsi deməkdir və hündürlükdən asılıdır,Külək turbini,https://az.wikipedia.org/wiki/K%C3%BCl%C9%99k%20turbini
+practice.csv,301,burada macar və latın dillərini sənət tarixini öyrənir,Nemeş Aqnes,https://az.wikipedia.org/wiki/Neme%C5%9F%20Aqnes
+practice.csv,302,ümumi termini və sabit ədədi olan ardıcıllıq dur,0.(9),https://az.wikipedia.org/wiki/0.%289%29
+practice.csv,303,axı digər qadınlara da kömək etmək lazımdır,Mina xanım Mirzəyeva,https://az.wikipedia.org/wiki/Mina%20xan%C4%B1m%20Mirz%C9%99yeva
+practice.csv,304,buna qarşı etiraz etmək demək olar ki mümkünsüzdür,Qloballaşma,https://az.wikipedia.org/wiki/Qloballa%C5%9Fma
+practice.csv,305,bütün sistematik müşahidəçilər üçün daha açıqdır,Təkamül iqtisadiyyatı,https://az.wikipedia.org/wiki/T%C9%99kam%C3%BCl%20iqtisadiyyat%C4%B1
+practice.csv,306,heyvanlar ənənəvi olaraq rəngli zolaqlar şəklində boyanır,Filiminovo oyuncaqları,https://az.wikipedia.org/wiki/Filiminovo%20oyuncaqlar%C4%B1
+practice.csv,307,bu komitələr ildə bir neçə dəfə iş yerlərində araşdırmalar aparır,Keniya Həmkarlar İttifaqları Mərkəzi,https://az.wikipedia.org/wiki/Keniya%20H%C9%99mkarlar%20%C4%B0ttifaqlar%C4%B1%20M%C9%99rk%C9%99zi
+practice.csv,308,şimalı rütubətli olub zəngin bitki örtüyünə malikdir,Martinika,https://az.wikipedia.org/wiki/Martinika
+practice.csv,309,bu səfər ölkələrin ikitərəfli münasibətlərini yeni səviyyəyə qaldırır,İsrail–Özbəkistan münasibətləri,https://az.wikipedia.org/wiki/%C4%B0srail%E2%80%93%C3%96zb%C9%99kistan%20m%C3%BCnasib%C9%99tl%C9%99ri
+practice.csv,310,həndəsi naxışlar iki qrupa bölünür sadə və mürəkkəb,Azərbaycanda simvol və ornamentlər,https://az.wikipedia.org/wiki/Az%C9%99rbaycanda%20simvol%20v%C9%99%20ornamentl%C9%99r
+practice.csv,311,ekoloji mədəniyyətin formalaşmasında əsas vasitələrdən biri məqsədyönlü ekoloji təhsildir,Ekoloji təhsil,https://az.wikipedia.org/wiki/Ekoloji%20t%C9%99hsil
+practice.csv,312,ədəbiyyat nəzəriyyəsi inkişaf mərhələləri və problemləri,Nizami Gəncəvi adına Ədəbiyyat İnstitutu,https://az.wikipedia.org/wiki/Nizami%20G%C9%99nc%C9%99vi%20ad%C4%B1na%20%C6%8Fd%C9%99biyyat%20%C4%B0nstitutu
+practice.csv,313,şirin sulu bulaqları və təbii bitki örtüyü var,İçəri Müşlan,https://az.wikipedia.org/wiki/%C4%B0%C3%A7%C9%99ri%20M%C3%BC%C5%9Flan
+practice.csv,314,bununla da komandanın işləri də yenidən qaydasına düşdü,Bazel FK,https://az.wikipedia.org/wiki/Bazel%20FK
+practice.csv,315,torpaq sahəsi üzərində hüququ əldə edən şəxs barədə məlumat,Torpaq kadastrı,https://az.wikipedia.org/wiki/Torpaq%20kadastr%C4%B1
+practice.csv,316,gücləri məkan zaman yeraltı dünya və qaranlıq ilə əlaqələndirilir,Seylor Pluton,https://az.wikipedia.org/wiki/Seylor%20Pluton
+practice.csv,317,bu isə adı digər ərazilərdən seçilməsinə səbəb olur,Muhu,https://az.wikipedia.org/wiki/Muhu
+practice.csv,318,adının haradan gəldiyi qəti olaraq bilinmir,Yoros qalası,https://az.wikipedia.org/wiki/Yoros%20qalas%C4%B1
+practice.csv,319,rusiyanın iqlimi bir neçə həlledici amillərin təsiri altında formalaşmışdı,Rusiyanın iqlimi,https://az.wikipedia.org/wiki/Rusiyan%C4%B1n%20iqlimi
+practice.csv,320,ifrazat sistemi funksiyasını bir cüt böyrək yerinə yetirir,Sepiya,https://az.wikipedia.org/wiki/Sepiya
+practice.csv,321,sən mənə qadağan etdin mən isə asi oldum,Ömər ibn Əbdüləziz,https://az.wikipedia.org/wiki/%C3%96m%C9%99r%20ibn%20%C6%8Fbd%C3%BCl%C9%99ziz
+practice.csv,322,xarici dövlətlərlə və beynəlxalq təşkilatlarla danışıqlar aparır,Xarici İşlər Nazirliyi (Azərbaycan),https://az.wikipedia.org/wiki/Xarici%20%C4%B0%C5%9Fl%C9%99r%20Nazirliyi%20%28Az%C9%99rbaycan%29
+practice.csv,323,müxtəlif metodlarla ətrafda yerləşən ağacların yaşı müəyyən edilmişdir,Çeko gölü,https://az.wikipedia.org/wiki/%C3%87eko%20g%C3%B6l%C3%BC
+practice.csv,324,bu ümumiyyətlə post sənaye iqtisadi sistemi üçün xarakterikdir,Bilik iqtisadiyyatı,https://az.wikipedia.org/wiki/Bilik%20iqtisadiyyat%C4%B1
+practice.csv,325,əsas girişi ilə yanaşı bir də su girişi mövcuddur,Spannagel mağarası,https://az.wikipedia.org/wiki/Spannagel%20ma%C4%9Faras%C4%B1
+practice.csv,326,müxtəlif tətbiq sahələri və üsulları bir neçə yerə təsnif edilə bilər,Spektroskopiya,https://az.wikipedia.org/wiki/Spektroskopiya
+practice.csv,327,birdən birə içinə doğulduğu kimi danışma və etmə,Əsin,https://az.wikipedia.org/wiki/%C6%8Fsin
+practice.csv,328,informasiya cəmiyyəti və ya bilik cəmiyyəti,Bilik iqtisadiyyatı,https://az.wikipedia.org/wiki/Bilik%20iqtisadiyyat%C4%B1
+practice.csv,329,hər ilin iyul ayı duz yığımı mövsümü imiş,Əmircan (Suraxanı),https://az.wikipedia.org/wiki/%C6%8Fmircan%20%28Suraxan%C4%B1%29
+practice.csv,330,rəsulzadə fəxri sədr adını qəbul edərək ömrünün sonuna qədər daşımışdır,Azərbaycan Kültür Dərnəyi,https://az.wikipedia.org/wiki/Az%C9%99rbaycan%20K%C3%BClt%C3%BCr%20D%C9%99rn%C9%99yi
+practice.csv,331,əxlaq fəlsəfəsi ilk yaranan fəlsəfə qollarından biridir,Əxlaq fəlsəfəsi,https://az.wikipedia.org/wiki/%C6%8Fxlaq%20f%C9%99ls%C9%99f%C9%99si
+practice.csv,332,bu uğur onun gələcək fəaliyyəti üçün böyük stimul oldu,Deləfruz Bağırova,https://az.wikipedia.org/wiki/Del%C9%99fruz%20Ba%C4%9F%C4%B1rova
+practice.csv,333,təhlükəsizlik texnikası yanğın təhlükəsizliyi əməyin mühafizəsi və mülki müdafiə şöbəsi,Təcrübə-Sənaye Zavodu (Azərbaycan),https://az.wikipedia.org/wiki/T%C9%99cr%C3%BCb%C9%99-S%C9%99naye%20Zavodu%20%28Az%C9%99rbaycan%29
+practice.csv,334,boya maddələrinin alınmasında aralıq məhsul kimi,Trinitrofenol,https://az.wikipedia.org/wiki/Trinitrofenol
+practice.csv,335,hazırda isə yaşayış binası kimi istifadə edilir,Lakierovların binası,https://az.wikipedia.org/wiki/Lakierovlar%C4%B1n%20binas%C4%B1
+practice.csv,336,amma təəssüf ki dünyaya gəlmiş xəstə uşağın tam müalicəsi yoxdur,İrsiyyət,https://az.wikipedia.org/wiki/%C4%B0rsiyy%C9%99t
+practice.csv,337,çünki bu siyasi mədəni və iqtisadi faktorların bir araya gəlməsi ilə yaranmışdır,Qloballaşma,https://az.wikipedia.org/wiki/Qloballa%C5%9Fma
+practice.csv,338,komanda vəzifələri boyunca daim fərqli və müxtəlif insan hekayələri ilə qarşılaşır,"Arxa küçələr (teleserial, 2006)",https://az.wikipedia.org/wiki/Arxa%20k%C3%BC%C3%A7%C9%99l%C9%99r%20%28teleserial%2C%202006%29
+practice.csv,339,adətən dördüncü hakim aşağıdakı işləri görməkdə kömək edir,Hakimin köməkçiləri (futbol),https://az.wikipedia.org/wiki/Hakimin%20k%C3%B6m%C9%99k%C3%A7il%C9%99ri%20%28futbol%29
+practice.csv,340,yağıntının əksər hissəsi yaz və payız aylarında düşür,Qaraağac silsiləsi,https://az.wikipedia.org/wiki/Qaraa%C4%9Fac%20silsil%C9%99si
+practice.csv,341,azərbaycanın ərazisindən axan digər əsas çaylar bunlardır,Dayazlıq,https://az.wikipedia.org/wiki/Dayazl%C4%B1q
+practice.csv,342,bir nəfərlik otaqlarda adətən yuxarı kurs tələbələri qalmağa üstünlük verirlər,Dartmut Kolleci,https://az.wikipedia.org/wiki/Dartmut%20Kolleci
+practice.csv,343,mayor rütbəsində könüllülər üzərində komandir vəzifəsinə təyin olunmuşdur,Daşdəmir Paşayev,https://az.wikipedia.org/wiki/Da%C5%9Fd%C9%99mir%20Pa%C5%9Fayev
+practice.csv,344,hazırlanır bəziləri isə dərman kimi istifadə edilir,Giləmeyvə bitkilər,https://az.wikipedia.org/wiki/Gil%C9%99meyv%C9%99%20bitkil%C9%99r
+practice.csv,345,həmin zamanlarda şəhərdə yüzə qədər belə araba var idi,Poxlu dərə,https://az.wikipedia.org/wiki/Poxlu%20d%C9%99r%C9%99
+practice.csv,346,kənd təsərrüfatı və sənaye sahəsində qazandıqları uğurlara görə,"""Tərəqqi"" medalı",https://az.wikipedia.org/wiki/%22T%C9%99r%C9%99qqi%22%20medal%C4%B1
+practice.csv,347,onlar mağazanı qarət edəndə mağaza sahibi olan yaşlı adam onlara müqavimət göstərir,"Qadağan olunmuş krallıq (film, 2008)",https://az.wikipedia.org/wiki/Qada%C4%9Fan%20olunmu%C5%9F%20krall%C4%B1q%20%28film%2C%202008%29
+practice.csv,348,birinci mərtəbə ilə ikinci mərtəbə arasında səliqə ilə düzəldilmiş daş pilləkən mövcuddur,Diribaba türbəsi,https://az.wikipedia.org/wiki/Diribaba%20t%C3%BCrb%C9%99si
+practice.csv,349,hər həftə bir ziyarət və bir bağlama hüququ,1981-ci il irland aclıq aksiyası,https://az.wikipedia.org/wiki/1981-ci%20il%20irland%20acl%C4%B1q%20aksiyas%C4%B1
+practice.csv,350,sıldırım qaya və yarğan olan açıq sahələrdə yaşayır,Leşcil ağ kərkəs,https://az.wikipedia.org/wiki/Le%C5%9Fcil%20a%C4%9F%20k%C9%99rk%C9%99s
+practice.csv,351,onun başqa əsərləri və fikirləri haqqında məlumatı müxtəlif mənbələrdən almaq mümkündür,Levkipp,https://az.wikipedia.org/wiki/Levkipp
+practice.csv,352,asiya nədən söhbət etdiklərini bilmək üçün onlara yaxınlaşdı,Asiya (Fironun arvadı),https://az.wikipedia.org/wiki/Asiya%20%28Fironun%20arvad%C4%B1%29
+practice.csv,353,tor ilanın başını kəsib onu əlinə götürür və doqquz addım geri çəkilir,Tor (mifologiya),https://az.wikipedia.org/wiki/Tor%20%28mifologiya%29
+practice.csv,354,bu hərəkətlərə görə heyvanın əhvalı haqqında fikir söyləmək olar,Bəbir,https://az.wikipedia.org/wiki/B%C9%99bir
+practice.csv,355,suyun çirklənməsi səbəbindən ənənəvi çimərliklər yavaş yavaş yox olur,İstanbul,https://az.wikipedia.org/wiki/%C4%B0stanbul
+practice.csv,356,üçüncü istiqamət isə informasiya iqtisadiyyatının hərəkətverici qüvvəsi sayılır,İnformasiya iqtisadiyyatı,https://az.wikipedia.org/wiki/%C4%B0nformasiya%20iqtisadiyyat%C4%B1
+practice.csv,357,iki ay oxuduqdan sonra onu ordu sıralarına apardılar,Cümşüd İbrahimli,https://az.wikipedia.org/wiki/C%C3%BCm%C5%9F%C3%BCd%20%C4%B0brahimli
+practice.csv,358,sahə su ehtiyatları ilə təmin edilmişdir,Lukovskaya (Şimali Osetiya),https://az.wikipedia.org/wiki/Lukovskaya%20%28%C5%9Eimali%20Osetiya%29
+practice.csv,359,qeyd etmək lazımdır ki qurğunun emal etdiyi su olduqca baha başa gəlirdi,Bakı–Şollar su kəməri,https://az.wikipedia.org/wiki/Bak%C4%B1%E2%80%93%C5%9Eollar%20su%20k%C9%99m%C9%99ri
+practice.csv,360,idarəetmə hüququ burada kral və şəhər sakinləri arasında bölünürdü,Paris orta əsrlərdə,https://az.wikipedia.org/wiki/Paris%20orta%20%C9%99srl%C9%99rd%C9%99
+practice.csv,361,yayı quraq keçən mülayim isti iqlimin olması ilə səciyyələnir,Sündü,https://az.wikipedia.org/wiki/S%C3%BCnd%C3%BC
+practice.csv,362,məlumat kitabının əsas hissəsini predmet göstəricisi təşkil edir,ABŞ Milli Biblioqrafiyası,https://az.wikipedia.org/wiki/AB%C5%9E%20Milli%20Biblioqrafiyas%C4%B1
+practice.csv,363,yalnız ucqar dağ rayonlarında hələ də icma münasibətləri saxlanılırdı,Gürcüstan tarixi,https://az.wikipedia.org/wiki/G%C3%BCrc%C3%BCstan%20tarixi
+practice.csv,364,daha sonra cəmiyyəti tənqid edən romanlar yazmışdır,Yens Byornebu,https://az.wikipedia.org/wiki/Yens%20Byornebu
+practice.csv,365,yay aylarında bir çox kiçik göllər tamamilə quruyur,Su ehtiyatlarının çirklənməsi,https://az.wikipedia.org/wiki/Su%20ehtiyatlar%C4%B1n%C4%B1n%20%C3%A7irkl%C9%99nm%C9%99si
+practice.csv,366,qahirə ziyarəti zamanı birləşmə prosesinin getdiyini bildirdi,Altıgünlük müharibə,https://az.wikipedia.org/wiki/Alt%C4%B1g%C3%BCnl%C3%BCk%20m%C3%BCharib%C9%99
+practice.csv,367,belə zədələnmiş bitki yenidən çoxlu cavan yarpaqlar əmələ gətirir,Tərə taxtabitisi,https://az.wikipedia.org/wiki/T%C9%99r%C9%99%20taxtabitisi
+practice.csv,368,bunun üçün də hisslərinə hakim olmağı bacarırlar,Yaşıl,https://az.wikipedia.org/wiki/Ya%C5%9F%C4%B1l
+practice.csv,369,sol üst küncdə üç cizgi uzunluğunda qırmızı fonda dördbucaq vardır,Abxaziya bayrağı,https://az.wikipedia.org/wiki/Abxaziya%20bayra%C4%9F%C4%B1
+practice.csv,370,ölkənin cənubunda daha çox müasir alətlərlə edilən əkinçilik,Braziliya,https://az.wikipedia.org/wiki/Braziliya
+practice.csv,371,sulfat turşusunun iştirakı ilə dərhal parçalanır,Tiosulfat turşusu,https://az.wikipedia.org/wiki/Tiosulfat%20tur%C5%9Fusu
+practice.csv,372,hazırlıq komitəsi işçi orqan idi və eyni zamanda hakimiyyət səlahiyyətlərinə malik idi,Syanqan rayonu,https://az.wikipedia.org/wiki/Syanqan%20rayonu
+practice.csv,373,bazarda əmtəə əmtəə mübadiləsi hökm sürüb,Qloballaşma,https://az.wikipedia.org/wiki/Qloballa%C5%9Fma
+practice.csv,374,ancaq bu erkən axtarış heç bir nəticə vermir,Aya-kaka döyüşü,https://az.wikipedia.org/wiki/Aya-kaka%20d%C3%B6y%C3%BC%C5%9F%C3%BC
+practice.csv,375,bunun cavabı insanların öz sərvətlərini harada saxlamaqla bağlı qərarları ilə bağlıdır,LM əyrisi,https://az.wikipedia.org/wiki/LM%20%C9%99yrisi
+practice.csv,376,dünya zaman və məkan cəhətdən yaxınlaşır,Qloballaşma,https://az.wikipedia.org/wiki/Qloballa%C5%9Fma
+practice.csv,377,bütün pəncərələr bir birindən fərqli möhtəşəm pərdələrlə örtülmüşdür,Dolmabağça sarayı,https://az.wikipedia.org/wiki/Dolmaba%C4%9F%C3%A7a%20saray%C4%B1
+practice.csv,378,bir çox filmlərdə aktyor kimi çəkilmişdir,Fərid əl-Ətrəş,https://az.wikipedia.org/wiki/F%C9%99rid%20%C9%99l-%C6%8Ftr%C9%99%C5%9F
+practice.csv,379,antik dövrdə dekorativ sənətdə geniş yayılmışdı,Anqob,https://az.wikipedia.org/wiki/Anqob
+practice.csv,380,yalnız onun qardaşı haqqında məlumat verilir,Monik (personaj),https://az.wikipedia.org/wiki/Monik%20%28personaj%29
+practice.csv,381,həyatı boyunca da onu hər bir təhlükədən qorumağa çalışmışdır,Şahzadə Bəyazid (I Süleymanın oğlu),https://az.wikipedia.org/wiki/%C5%9Eahzad%C9%99%20B%C9%99yazid%20%28I%20S%C3%BCleyman%C4%B1n%20o%C4%9Flu%29
+practice.csv,382,bundan sonra onun artıq təklif etdiyi yeni layihə təsdiq edilmişdir,Zvinger (Drezden),https://az.wikipedia.org/wiki/Zvinger%20%28Drezden%29
+practice.csv,383,təbii düşmənləri və xəstəlikləri məlum deyil,Xəzər parandrası,https://az.wikipedia.org/wiki/X%C9%99z%C9%99r%20parandras%C4%B1
+practice.csv,384,abş nin belə inkişafını həm daxili həm də xarici amillər müəyyən edirdi,ABŞ İkinci Dünya müharibəsində,https://az.wikipedia.org/wiki/AB%C5%9E%20%C4%B0kinci%20D%C3%BCnya%20m%C3%BCharib%C9%99sind%C9%99
+practice.csv,385,yüngül zərbələr tez olsalar da zərər dərəcələri az olur,Assassin's Creed Origins,https://az.wikipedia.org/wiki/Assassin%27s%20Creed%20Origins
+practice.csv,386,bununla da gələcəkdə insanın mövcudluğu və inkişafı mümükündür,Ekoloji təhsil,https://az.wikipedia.org/wiki/Ekoloji%20t%C9%99hsil
+practice.csv,387,çünki ətrafa ayaq uydurmaq düşüncəsi içində olurlar,Aleksitimiya,https://az.wikipedia.org/wiki/Aleksitimiya
+practice.csv,388,dörd hekayə kolleksiyası və iki roman yazmışdır,Tobias Volf,https://az.wikipedia.org/wiki/Tobias%20Volf
+practice.csv,389,beləcə məkanın işıqlandırma sistemi təmin edilmişdir,İsmayıl Samani türbəsi,https://az.wikipedia.org/wiki/%C4%B0smay%C4%B1l%20Samani%20t%C3%BCrb%C9%99si
+practice.csv,390,maksimum yağıntı may ayında minimum yağıntı isə yanvar ayında müşahidə olunur,Kuyucuk gölü,https://az.wikipedia.org/wiki/Kuyucuk%20g%C3%B6l%C3%BC
+practice.csv,391,belə ki toxum atmaqdan öncə bitkilər gül açır,Alkmeon (Krotonalı),https://az.wikipedia.org/wiki/Alkmeon%20%28Krotonal%C4%B1%29
+practice.csv,392,çay boyunca qızıl toplama ümumi hallardan biri idi,Anqo çayı,https://az.wikipedia.org/wiki/Anqo%20%C3%A7ay%C4%B1
+practice.csv,393,yağıntı olmadıqda çayların su sərfi fasiləsiz olaraq azalır,Naxçıvan Muxtar Respublikası coğrafiyası,https://az.wikipedia.org/wiki/Nax%C3%A7%C4%B1van%20Muxtar%20Respublikas%C4%B1%20co%C4%9Frafiyas%C4%B1
+practice.csv,394,bundan əlavə binada iki kiçik mühazirə zalları da var,Budapeşt Metropolitan Universiteti,https://az.wikipedia.org/wiki/Budape%C5%9Ft%20Metropolitan%20Universiteti
+practice.csv,395,onun ürəyi istədiyi hər şeylə istədiyi qədər təmin olunur,Budda,https://az.wikipedia.org/wiki/Budda
+practice.csv,396,tünd şabalıdı və şabalıdı torpaqları ilə təmsil olunur,Blaqodarnenski rayonu,https://az.wikipedia.org/wiki/Blaqodarnenski%20rayonu
+practice.csv,397,nəticədə əhali qorxaraq şəhəri təslim etdi,Qəndaharın mühasirəsi (1737-1738),https://az.wikipedia.org/wiki/Q%C9%99ndahar%C4%B1n%20m%C3%BChasir%C9%99si%20%281737-1738%29
+practice.csv,398,ona saysız hesabsız sui qəsd cəhdləri olub,Fidel Kastro,https://az.wikipedia.org/wiki/Fidel%20Kastro
+practice.csv,399,bu yerli əhali arasında bir adətə çevrilmişdir,Qaraqaya SES,https://az.wikipedia.org/wiki/Qaraqaya%20SES
+practice.csv,400,dövlət sosialist mülkiyyəti qoruyur və onun böyüməsi üçün şərait yaradır,Özbəkistan SSR Konstitusiyası (1978),https://az.wikipedia.org/wiki/%C3%96zb%C9%99kistan%20SSR%20Konstitusiyas%C4%B1%20%281978%29
+baseline_block.csv,1/1,uotson belə hesab edirdi ki insanın davranışı hər hansı bir təsir nəticəsində mümkündür,Biheviorizm,https://az.wikipedia.org/wiki/Biheviorizm
+baseline_block.csv,1/2,qapının iki tayı da dəmirdən hazırlanmışdır,Dolmabağça sarayı,https://az.wikipedia.org/wiki/Dolmaba%C4%9F%C3%A7a%20saray%C4%B1
+baseline_block.csv,1/3,bu sənətkarlar tarix və ədəbiyyata gözəl bələd idilər,Miniatür sənəti,https://az.wikipedia.org/wiki/Miniat%C3%BCr%20s%C9%99n%C9%99ti
+baseline_block.csv,1/4,tomas axşam vaxtı kreslonun üzərində yatır,Nosferatu: Qorxu simfoniyası,https://az.wikipedia.org/wiki/Nosferatu%3A%20Qorxu%20simfoniyas%C4%B1
+baseline_block.csv,1/5,bu zalda və mətbuatda böyük səs küy yaratdı,Riki Martin,https://az.wikipedia.org/wiki/Riki%20Martin
+baseline_block.csv,1/6,iş dalınca hər biri durub bir şey edirlər,Həsənəli xan Qaradaği,https://az.wikipedia.org/wiki/H%C9%99s%C9%99n%C9%99li%20xan%20Qarada%C4%9Fi
+baseline_block.csv,1/7,məməlilərdə kök hüceyrələrinin iki növü mövcuddur,Kök hüceyrələr,https://az.wikipedia.org/wiki/K%C3%B6k%20h%C3%BCceyr%C9%99l%C9%99r
+baseline_block.csv,1/8,şuşanın içməli su təchizatı sisteminin yenidən qurulmasına başlanılıb,2021-ci ildə Azərbaycan,https://az.wikipedia.org/wiki/2021-ci%20ild%C9%99%20Az%C9%99rbaycan
+baseline_block.csv,1/9,bu planet çoxlu elmi tədqiqatın diqqət mərkəzindədir,Marsın kolonizasiyası,https://az.wikipedia.org/wiki/Mars%C4%B1n%20kolonizasiyas%C4%B1
+baseline_block.csv,1/10,üçüncü say maddi səbəblərə görə çıxa bilmədi,Fernando Pessoa,https://az.wikipedia.org/wiki/Fernando%20Pessoa
+baseline_block.csv,1/11,bu tip süxurlar çox az qalınlığa malikdirlər,Spannagel mağarası,https://az.wikipedia.org/wiki/Spannagel%20ma%C4%9Faras%C4%B1
+baseline_block.csv,1/12,dağın antik dövrdə hansı adı daşıdığı tam məlum deyil,Ayıdağ (Krım),https://az.wikipedia.org/wiki/Ay%C4%B1da%C4%9F%20%28Kr%C4%B1m%29
+baseline_block.csv,1/13,çərçivə gümüşdən hazırlanıb qızıl suyuna çəkilmişdir,"""Heydər Əliyev"" ordeni",https://az.wikipedia.org/wiki/%22Heyd%C9%99r%20%C6%8Fliyev%22%20ordeni
+baseline_block.csv,2/14,bu model baza sözlərinin əsasında cümlə qurmağa imkan verir,Formal qrammatika,https://az.wikipedia.org/wiki/Formal%20qrammatika
+baseline_block.csv,2/15,çünki nəql infrastrukturu hərbi əməliyyatların getdiyi ərazilərdən keçirdi,Azərbaycanda neft sənayesi,https://az.wikipedia.org/wiki/Az%C9%99rbaycanda%20neft%20s%C9%99nayesi
+baseline_block.csv,2/16,məmmədov bir çox ixtisas kurs proqramlarını çap etmişdir,Nadir Məmmədov,https://az.wikipedia.org/wiki/Nadir%20M%C9%99mm%C9%99dov
+baseline_block.csv,2/17,bu hadisələrin mühitində insanın faciəli taleyi durur,"Ovod (film, 1955)",https://az.wikipedia.org/wiki/Ovod%20%28film%2C%201955%29
+baseline_block.csv,2/18,tibbi informasiyanın daşınması və yayılması tarixində yeni mərhələdir,Səhiyyə TV,https://az.wikipedia.org/wiki/S%C9%99hiyy%C9%99%20TV
+baseline_block.csv,2/19,sabun ali karbon turşularının natrium və kalium duzlarıdır,Sabun,https://az.wikipedia.org/wiki/Sabun
+baseline_block.csv,2/20,təbəqənin tərkibində tək tək qaya qalıqları qeydə alınmışdır,Buzeyir mağarası (Lerik),https://az.wikipedia.org/wiki/Buzeyir%20ma%C4%9Faras%C4%B1%20%28Lerik%29
+baseline_block.csv,2/21,şüşə və metal üstündə oyma işini görürdü,İlyas Borağanski,https://az.wikipedia.org/wiki/%C4%B0lyas%20Bora%C4%9Fanski
+baseline_block.csv,2/22,onlara yazıb bildirdi ki tezliklə hərəkət edərək fürsəti itirmədən buraya gəlsinlər,Kazım xan Qaradağlı,https://az.wikipedia.org/wiki/Kaz%C4%B1m%20xan%20Qarada%C4%9Fl%C4%B1
+baseline_block.csv,2/23,bu kitab məxfi sənədlərə giriş olmadan yazılmışdır,Petrov işi,https://az.wikipedia.org/wiki/Petrov%20i%C5%9Fi
+baseline_block.csv,2/24,ölkə etnik və dil baxımından müxtəlifdir,Pakistan,https://az.wikipedia.org/wiki/Pakistan
+baseline_block.csv,2/25,bundan əlavə kredit müqaviləsi kreditin məqsədli istifadəsini də nəzərdə tuta bilər,Təşkilatın maliyyələşdirilməsi üsulları,https://az.wikipedia.org/wiki/T%C9%99%C5%9Fkilat%C4%B1n%20maliyy%C9%99l%C9%99%C5%9Fdirilm%C9%99si%20%C3%BCsullar%C4%B1

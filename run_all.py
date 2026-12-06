@@ -13,7 +13,7 @@ import time
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 STEPS = ["analysis", "kcurve", "sensitivity", "bootstrap", "measured_cost",
-         "sa_measured", "sa_model", "kswap_optimal", "robustness", "pusud_original", "learning_burden", "pareto", "trigram_metrics", "dhakal_cost", "reviewer_checks", "plots", "make_stimuli", "make_baseline_block", "make_keyboards",
+         "sa_measured", "sa_model", "kswap_optimal", "robustness", "pusud_original", "learning_burden", "pareto", "trigram_metrics", "dhakal_cost", "reviewer_checks", "plots", "make_stimuli", "make_baseline_block", "stimuli_attribution", "make_keyboards",
          "make_typing_test", "power_analysis", "power_sim", "study_design_checks", "tests/test_lmm", "tests/test_analyze_study", "paper/ijie/build_ijie",
          "tests/check_paper_numbers"]
 

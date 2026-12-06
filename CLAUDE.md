@@ -1,6 +1,7 @@
 # Azərbaycan klaviatura düzülüşü — məqalə layihəsi
 
 > Bu fayl VS Code-dakı Claude üçün kontekstdir. Layihə qovluğunun kökünə `CLAUDE.md` adı ilə qoy.
+> `AGENTS.md` (Codex üçün) bu faylın nüsxəsidir: CLAUDE.md dəyişəndə onu da yeniləyin.
 > Müəllif: Nihat Garibli (BDU, AI Researcher). Ünsiyyət dili: **Azərbaycan dili**.
 
 ## Məqsəd
