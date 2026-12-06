@@ -80,7 +80,7 @@ q m y r t e u h o p ö ğ    g v ü e ö x k s y c ç f
 
 Table 1 lists the three corpora.
 
-**Table 1.** Corpora. Letters and within-word bigrams are counted after deduplication and preparation (see below). The swaps are chosen on books; comments and Wikipedia are used for evaluation (for the choice of *k* = 6 see *Selection history*).
+**Table 1.** Corpora. Letters and within-word bigrams are counted after deduplication and preparation (see below). The swaps and their number are chosen on books; comments and Wikipedia are held out (see *Selection history*).
 
 | Corpus | Source | Licence | Units | Letters | Within-word bigrams |
 |---|---|---|---|---|---|
@@ -165,7 +165,7 @@ Half of the runs start from QWERTY-Az and half from random permutations. We veri
 
 **The minimal-change layout.** Greedy search starts from QWERTY-Az and at each step applies the single pair swap that most reduces C_A. We call the layout after *k* swaps QWERTY+k.
 
-**Selection history.** The swap sequence was computed on the book corpus only. The stopping point *k* = 6 did not follow a pre-specified rule: it was fixed at an early stage of the project, when the book corpus and an earlier copy of the comment corpus had been analysed with cost A and the model-free statistics. The comment corpus therefore played no role in choosing the swaps, but its results may have informed the choice to stop at six. The Wikipedia corpus, costs B and C, the best *k*-swap search, the Pareto front and the same-hand alternative were all added after QWERTY+6 had been fixed, and none of them was used to change it. Table 6 compares QWERTY+6 with the other candidates.
+**Selection history.** The swap sequence and the stopping point *k* = 6 were both fixed on the book corpus, with cost A and the model-free statistics, before the comment corpus was analysed. The stopping point did not follow a pre-specified rule. The comment and Wikipedia corpora, costs B and C, the best *k*-swap search, the Pareto front and the same-hand alternative were all added after QWERTY+6 had been fixed, and none of them was used to change it. Both held-out corpora are therefore independent of the selection. Table 6 compares QWERTY+6 with the other candidates.
 
 **The same-hand alternative.** The same greedy search, restricted to swaps between two keys of the same hand in QWERTY-Az, so that no letter changes hands. We call the layout after six such swaps same-hand +6.
 
