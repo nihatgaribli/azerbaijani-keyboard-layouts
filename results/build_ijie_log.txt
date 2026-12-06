@@ -1,0 +1,12 @@
+manuscript.pdf: 30 səhifə; istinad olunan mənbə: 34; overfull hbox: 0; xəbərdarlıq: 15
+   Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+   Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+   Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+   Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+   LaTeX Font Warning: Font shape `OT1/cmr/m/n' in size <> not available
+   LaTeX Font Warning: Font shape `OT1/cmr/m/n' in size <0.7> not available
+   LaTeX Font Warning: Font shape `OT1/cmr/m/n' in size <0.5> not available
+   LaTeX Font Warning: Font shape `OML/cmm/m/it' in size <> not available
+   LaTeX Font Warning: Font shape `OML/cmm/m/it' in size <0.7> not available
+   LaTeX Font Warning: Font shape `OML/cmm/m/it' in size <0.5> not available
+references.bib-də istinad olunmayan: mackenzie2003, soukoreff2003

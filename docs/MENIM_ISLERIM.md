@@ -150,7 +150,7 @@ PLOS ONE-da nəşr haqqı (APC) var, siz isə ödənişsiz jurnal istədiniz. On
 2. ~~**Repozitoriyanı açın.**~~ Edildi (06.12.2026): repo public-dir, v0.6 Zenodo-da arxivləşdirilib: https://doi.org/10.5281/zenodo.24887171 (bütün versiyalar: 10.5281/zenodo.24887170). Draft, README və CITATION.cff yenilənib. Gələcəkdə yeni GitHub release yaradılanda Zenodo avtomatik yeni versiya DOI-si verəcək.
 3. **Bəyanatları yoxlayın.** Draft-dakı "Declarations" (maraq toqquşması, maliyyə, data, generativ süni intellekt) və "Use of AI tools" bölmələrindəki TODO-ları təsdiqləyin.
 4. **Cover letter.** `paper/ijie/cover_letter.md`: tarixi yazın, oxuyun, PDF-ə çevirin.
-5. ~~**Aykac-a yazın**~~ Göndərildi (06.12.2026). Ekşioğlu-ya da (İşeri cədvəllərinin repoda saxlanması üçün icazə + 10 uyğunsuz xana) göndərildi. Cavabları gözləyirik: Aykac-ın istədiyi istinadı və Ekşioğlu-nun cavabını Claude-a göstərin.
+5. ~~**Aykaç-a yazın**~~ Göndərildi (06.12.2026); Aykaç cavab verdi, istədiyi istinad (IEEE Access 2026) əlavə olundu. İstəsəniz göndərişdən sonra əlyazmanı ona göndərə bilərsiniz (oxumağı təklif edib). Ekşioğlu-ya da (İşeri cədvəllərinin repoda saxlanması üçün icazə + 10 uyğunsuz xana) göndərildi. Ekşioğlu-nun cavabını gözləyirik; gələndə Claude-a göstərin.
 6. **Göndərin.** Elsevier Editorial Manager: `manuscript.pdf`, `highlights.txt`, cover letter; ORCID. Ətraflısı: `paper/ijie/submission_notes.md`.
 7. **İstəyə görə:** preprint-i arXiv-ə qoyun (pulsuzdur, görünürlüyü artırır). Elsevier buna icazə verir, amma jurnalın paylaşma qaydasını yoxlayın.
 
@@ -160,6 +160,6 @@ Elsevier generativ süni intellekt istifadəsinin ayrıca bəyanatını istəyir
 
 ### 15. Son yoxlama
 
-- **Aykac-a məktub göndərilib (06.12.2026).** Cavab gələndə istədiyi istinadı Claude-a göstərin; o, draft-da və `references.bib`-də dəyişəcək. Göndərişə qədər cavab gəlməsə, repozitoriyaya olan indiki istinad qalır.
+- **Aykaç cavab verdi (06.12.2026).** İstifadə uyğundur; istədiyi istinad (Aykaç, Ozkan, Samet 2026, IEEE Access) draft-a və `references.bib`-ə əlavə olundu, ad "Aykaç" yazılır.
 - Göndərməzdən əvvəl `python -X utf8 run_all.py` əmrini işə salın (~5 saat, əsasən `power_sim.py` və `study_design_checks.py`). Son addım (`tests/check_paper_numbers.py`) məqalədəki rəqəmləri `results/` qovluğundakı fayllarla avtomatik tutuşdurur. Hamısı "OK" olmalıdır.
 - Mətni əl ilə dəyişmisinizsə və yeni rəqəm əlavə etmisinizsə, Claude-dan həmin rəqəmi yoxlayıcıya da əlavə etməsini istəyin.

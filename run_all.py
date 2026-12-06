@@ -3,6 +3,7 @@
 
 İstifadə: python run_all.py            (data_prep daxil deyil; korpuslar data/-da olmalıdır)
           python run_all.py --prep     (əvvəlcə data_prep.py)
+          python run_all.py --from X   (X addımından davam et, məs. power_sim)
 Təxmini müddət: ~5 saat (16 nüvədə, 06.12.2026-da ölçülüb; power_sim ~2 saat 43 dəq, study_design_checks ~1 saat 56 dəq, kswap_optimal ~11, sa_model ~4,5, sa_measured ~3,4, pareto ~3,2 dəq).
 Son addım tests/check_paper_numbers.py məqalədəki rəqəmləri yeni nəticələrlə tutuşdurur.
 """
@@ -38,6 +39,9 @@ def software_versions():
 def main():
     software_versions()
     steps = (["data_prep"] if "--prep" in sys.argv else []) + STEPS
+    if "--from" in sys.argv:   # yarımçıq qalmış işləməni davam etdirmək üçün: python run_all.py --from power_sim
+        start = sys.argv[sys.argv.index("--from") + 1]
+        steps = steps[steps.index(start):]
     for name in steps:
         t = time.time()
         log = os.path.join(ROOT, "results", f"{os.path.basename(name)}_log.txt")

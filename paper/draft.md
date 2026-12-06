@@ -85,10 +85,10 @@ Table 1 lists the three corpora.
 | Corpus | Source | Licence | Units | Letters | Within-word bigrams |
 |---|---|---|---|---|---|
 | Books | Zeynalov (2021), spell-checker corpus, 47 books in 6 domains | GPL-3.0 | 172,286 sentences | 8,224,363 | 6,894,837 |
-| Comments | Aykac (2025), sentiment-labelled social-media and e-commerce comments | MIT | 55,662 comments | 3,894,408 | 3,232,280 |
+| Comments | Aykaç (2025), sentiment-labelled social-media and e-commerce comments | MIT | 55,662 comments | 3,894,408 | 3,232,280 |
 | Wikipedia | Wikimedia Foundation (2023), Azerbaijani Wikipedia, 2023-11-01 dump | CC BY-SA 4.0 | 3,357 articles | 10,000,730 | 8,484,458 |
 
-**Provenance.** Every download is pinned to a fixed commit or revision and verified by its SHA-256 hash (`data_prep.py`). The comment corpus is read directly from the original spreadsheet (Aykac, 2025).
+**Provenance.** Every download is pinned to a fixed commit or revision and verified by its SHA-256 hash (`data_prep.py`). The comment corpus is read directly from the original spreadsheet (Aykaç, 2025); the data set was prepared as part of the sentiment-analysis research reported by Aykaç et al. (2026).
 
 **Duplicates.** Each corpus keeps only the first occurrence of an exactly repeated unit (book sentence, comment, or Wikipedia line). In the book corpus, 22,082 of 194,368 lines (11.4%; 7.7% of characters) were repeats, mostly download watermarks, author names and running page headers; the comments lost 11 lines and Wikipedia 413. All results use the deduplicated corpora. The user-study stimuli were selected earlier from the original files and are unchanged (see *Next step: a user study*).
 
@@ -96,7 +96,7 @@ Table 1 lists the three corpora.
 
 **Wikipedia sample.** We drew articles of at least 1,000 characters, excluding disambiguation pages, in random order (seed 42) until 10 M letters were reached. Reference sections and lines shorter than 40 characters were removed.
 
-**The `ə` share by register.** It differs between registers: 9.93% in books, 8.96% in Wikipedia, and 7.56% in comments. Informal writers often substitute *e* or *a* for *ə*.
+**The `ə` share by register.** It differs between registers: 9.93% in books, 8.96% in Wikipedia, and 7.56% in comments. Azerbaijani social-media text often lacks diacritics or uses ASCII approximations (Aykaç et al., 2026), for example *e* for *ə*.
 
 **Train/test separation.** All design decisions (the swaps and the optimised layouts) use the book corpus only. Comments and Wikipedia are held-out test corpora.
 
@@ -150,7 +150,7 @@ Cost B rests on seven participants. As a third, much larger source we use the 13
 
 **Sparse cells.** English rarely uses some of the positions that carry Azerbaijani letters in QWERTY-Az ([, ], ;, ', comma, period). 369 of the 1,024 cells have fewer than 100 observations. We fill them with a log-linear model fitted to the well-observed cells, with an effect for each first key and each second key, and indicators for the same hand, the same finger, the same key, and same-hand row and column distance. Its median absolute error on the observed cells is 19.9 ms (Spearman ρ = 0.684). We report the share of each layout's bigram mass that falls on filled cells, and we repeat the analysis with four other filling rules: the median of the observed cells, the mean of cells with the same hand, finger and row-distance pattern, and linear predictions from cost A and from cost B.
 
-**English typing practice.** In these data, key pairs that are frequent in English are typed faster. When the logarithm of each cell's count is added to the model above, a tenfold higher count multiplies the inter-key time by 0.824 (95% CI [0.809, 0.840]), with the key effects and the geometric covariates held fixed. Raw C therefore rewards layouts that place frequent Azerbaijani bigrams on key pairs that are frequent in English, such as QWERTY-Az. We report two versions. **Raw C** uses the observed medians and describes typing at the moment of switching, by people trained on English QWERTY. **Practice-adjusted C** predicts every cell from the model with the count term fixed at the median count, and approximates the motor cost at equal practice, as after long use of any layout. The adjustment was added after we saw the raw results; we report both. As a model-free check, we split the observed cells into ten strata of English frequency, divide each cell's median by the median of its stratum, and average this ratio over the bigrams that fall on observed cells, without any filling.
+**English typing practice.** In these data, key pairs that are frequent in English are typed faster. When the logarithm of each cell's count is added to the model above, a tenfold higher count multiplies the inter-key time by 0.824 (95% CI [0.809, 0.840]), with the key effects and the geometric covariates held fixed. Klein (2026) likewise found that frequent English letter pairs are typed faster, and controlled for frequency for this reason. Raw C therefore rewards layouts that place frequent Azerbaijani bigrams on key pairs that are frequent in English, such as QWERTY-Az. We report two versions. **Raw C** uses the observed medians and describes typing at the moment of switching, by people trained on English QWERTY. **Practice-adjusted C** predicts every cell from the model with the count term fixed at the median count, and approximates the motor cost at equal practice, as after long use of any layout. The adjustment was added after we saw the raw results; we report both. As a model-free check, we split the observed cells into ten strata of English frequency, divide each cell's median by the median of its stratum, and average this ratio over the bigrams that fall on observed cells, without any filling.
 
 ### Optimisation, minimal-change layouts and the Pareto front
 
@@ -189,7 +189,7 @@ We estimate 95% percentile bootstrap confidence intervals (2,000 resamples, seed
 
 ### Use of AI tools
 
-[TODO: the author must check this statement and confirm it is accurate.] The analysis code, the manuscript text and the supporting documents were written with the help of Claude (Anthropic), an AI assistant, working under the author's direction; Claude was also used to simulate peer reviews of earlier drafts. The author chose the research questions and made the design decisions reported here, checked the code and the text, and takes full responsibility for the content. Every number in the paper is produced by the released code and checked automatically against its output files.
+The author used Claude (Anthropic), an AI assistant, to help write and debug the analysis code, to edit the text, and to obtain critical feedback on drafts. The research questions, the study design and the interpretation of the results are the author's, and the author checked the code and the text and takes full responsibility for the content. Every number in the paper is produced by the released code and checked automatically against its output files.
 
 ## Results
 
@@ -214,7 +214,7 @@ Table 2 compares the four main layouts on the book corpus.
 | Cost A | 2.29 | 1.80 | 1.44 | 1.16 |
 | Cost B (ms) | 170.4 | 161.6 | 153.8 | 146.8 |
 
-Further metrics on books (`results/layout_metrics_extra.csv`) point the same way. The eight home positions of the fingers carry 31.76% of keystrokes in QWERTY-Az, 44.71% in PÜŞUD, 48.44% in QWERTY+6 and 58.61% in Optimal. Lateral stretch bigrams (an index finger on a centre column paired with the middle finger of the same hand, two or more columns apart) fall from 5.30% to 1.34% with QWERTY+6 (PÜŞUD 2.51%). Weighting each same-finger bigram by the distance the finger travels (percentage points × key widths) gives 10.62 for QWERTY-Az, 17.38 for PÜŞUD and 5.35 for QWERTY+6. PÜŞUD concentrates 26.76% of keystrokes on the two centre columns, which need a lateral index-finger movement, against 19.07% for QWERTY+6.
+Further metrics on books (`results/layout_metrics_extra.csv`) point the same way. The eight home positions of the fingers carry 31.76% of keystrokes in QWERTY-Az, 44.71% in PÜŞUD, 48.44% in QWERTY+6 and 58.61% in Optimal. Lateral stretch bigrams (an index finger on a centre column paired with the middle finger of the same hand, two or more columns apart) fall from 5.30% to 1.34% with QWERTY+6 (PÜŞUD 2.51%). Weighting each same-finger bigram by the distance the finger travels (percentage points × key widths) gives 10.62 for QWERTY-Az, 17.38 for PÜŞUD and 5.35 for QWERTY+6. PÜŞUD concentrates 26.76% of keystrokes on the two centre columns, which need a lateral index-finger movement, against 19.07% for QWERTY+6; typists prefer keys within the eight finger columns to such lateral stretches (Klein, 2026).
 
 QWERTY-Az has a low home-row share, a high little-finger load, frequent row jumps, and alternates hands on only half of the bigrams. The optimised layout shows how much better a layout can be on all of these at once. The remaining sections ask how much of this difference a few swaps recover, at what relearning cost, and how the result compares with PÜŞUD.
 
@@ -344,7 +344,7 @@ Table 6 reports the mean inter-key time under cost B on all three corpora.
 
 **Ranking and effect size.** The ranking is identical in every corpus and under the B′ variant. QWERTY+6 is 7.1–8.1 ms faster per keystroke than PÜŞUD, i.e. 4.4–5.0% of PÜŞUD's mean inter-key time. The paired 95% CIs are narrow (books: −7.75 ms [−7.78, −7.71]).
 
-**Where the margin comes from.** In Table 6 of İşeri and Ekşioğlu (2015), only the same-hand cells were measured; the alternation cells were derived from Salthouse (1984). We split PÜŞUD − QWERTY+6 into the two cell types (`results/cost_b_alternation.csv`). On books, the measured same-hand cells contribute +37.5 ms and the derived alternation cells −29.8 ms, because QWERTY+6 has 20.5 percentage points more bigram mass on alternation cells. The margin would vanish only if every alternation cell were 37.8 ms (books), 32.3 ms (comments) or 43.2 ms (Wikipedia) slower, or 1.21–1.30 times its value. The mean alternation cell would then cost at least as much as the mean same-hand cell (159.1 against 192.9 ms before the change), which contradicts the usual finding that hand alternation is fast.
+**Where the margin comes from.** In Table 6 of İşeri and Ekşioğlu (2015), only the same-hand cells were measured; the alternation cells were derived from Salthouse (1984). We split PÜŞUD − QWERTY+6 into the two cell types (`results/cost_b_alternation.csv`). On books, the measured same-hand cells contribute +37.5 ms and the derived alternation cells −29.8 ms, because QWERTY+6 has 20.5 percentage points more bigram mass on alternation cells. The margin would vanish only if every alternation cell were 37.8 ms (books), 32.3 ms (comments) or 43.2 ms (Wikipedia) slower, or 1.21–1.30 times its value. The mean alternation cell would then cost at least as much as the mean same-hand cell (159.1 against 192.9 ms before the change), which contradicts the usual finding that hand alternation is fast. The size of the alternation benefit is, however, the weakest part of cost B: in the 136M Keystrokes data, bigrams typed with alternating hands were only 5–20 ms faster than one-hand bigrams, against 30–60 ms in the typewriting studies from which the alternation cells were derived (Dhakal et al., 2018). Cost B may therefore overstate the benefit of alternation, and with it part of QWERTY+6's margin; a reversal would still require alternation to be slower than one-hand typing.
 
 **Agreement between the two optima.** The layout optimised for cost A ranks second under cost B. The layout optimised for cost B scores 1.296 under cost A (books), between the cost-A optimum (1.155) and QWERTY+6 (1.445). The two cost models therefore agree on the layouts compared here. Across random layouts, however, the agreement is only moderate (see *Sensitivity to penalty weights and model uncertainty*).
 
@@ -456,11 +456,12 @@ The simulations predict lower typing effort, not faster typing by people who alr
 
 ### Limitations
 
-- **Cost models.** Cost A is not calibrated on Azerbaijani typists. Cost B transfers measurements from seven participants in Turkey, ignores stroke direction, and derives its alternating-hand costs rather than measuring them. Cost C uses English typing; it fills sparse cells with a model, and its practice adjustment was added after we saw the raw results. Over random layouts the models correlate only moderately (A–B: ρ = 0.55–0.69) or weakly (C: ρ = 0.28–0.53). They agree on the ranking of QWERTY+6 and PÜŞUD under A, B and practice-adjusted C, but not under raw C. The model-independent statistics (rows, SFB, alternation, trigrams) do not depend on any of them.
+- **Cost models.** Cost A is not calibrated on Azerbaijani typists. Cost B transfers measurements from seven participants in Turkey, ignores stroke direction, as Klein (2026) also notes, and derives its alternating-hand costs from typewriting data rather than measuring them; modern typists gain less from alternation (Dhakal et al., 2018). Cost C uses English typing; it fills sparse cells with a model, and its practice adjustment was added after we saw the raw results. Over random layouts the models correlate only moderately (A–B: ρ = 0.55–0.69) or weakly (C: ρ = 0.28–0.53). They agree on the ranking of QWERTY+6 and PÜŞUD under A, B and practice-adjusted C, but not under raw C. The model-independent statistics (rows, SFB, alternation, trigrams) do not depend on any of them.
 - **Skipgrams.** QWERTY+6 has the highest same-finger skipgram rate of the layouts studied. In English typing data same-finger skipgrams cost no extra time, but their effect on comfort and strain is not measured here.
+- **Time is not comfort.** Costs B and C measure time, and cost A approximates effort. Typing time is an imperfect proxy for comfort: in paired preference tests, typists preferred the faster of two key pairs in only 66.9% of choices (Klein, 2026).
 - **Relearning burden.** Our burden measures (relocated share, change of finger or hand, displacement, swap count) are plausible proxies, not measured learning costs, and they rank layouts differently (see *Relearning burden*).
 - **Scope.** Only the 32 letters are modelled. Digits, punctuation, Shift, and space are not. The analysis assumes touch typing; it says nothing about two-finger or mobile typing.
-- **Corpora.** The book corpus has lost its book identifiers, so bootstrap units are sentences. Capital *I* is mapped to *ı* by Azerbaijani case rules, but in comments it often stands for *İ* typed on an English keyboard; mapping it to *i* instead changes no metric by more than 0.09 points. Register differences may partly reflect current keyboard habits rather than language alone: informal writers often type *e* or *a* for *ə*, which is on an awkward key in QWERTY-Az.
+- **Corpora.** The book corpus has lost its book identifiers, so bootstrap units are sentences. Capital *I* is mapped to *ı* by Azerbaijani case rules, but in comments it often stands for *İ* typed on an English keyboard; mapping it to *i* instead changes no metric by more than 0.09 points. Register differences may partly reflect current keyboard habits rather than language alone: informal writers often drop diacritics (Aykaç et al., 2026), and *ə* is on an awkward key in QWERTY-Az.
 - **Adoption and interference.** No user study has been conducted yet. Typing speed after relearning, and the adoption barrier itself, remain open. Typists who switch between QWERTY+6 and QWERTY-Az on shared computers may suffer interference on exactly the 12 moved keys; two near-identical layouts may be harder to keep apart than two very different ones, because learning new responses to the same stimuli produces the strongest interference (Osgood, 1949). The planned re-test on QWERTY-Az after training measures part of this cost. Physical keyboards remain the norm in offices, education, and administration, but much everyday text is typed on phones, which this study does not cover.
 
 ## Conclusions
@@ -475,23 +476,27 @@ Nihat Garibli: Conceptualization, Data curation, Formal analysis, Investigation,
 
 ### Declaration of competing interest
 
-[TODO: confirm] The author declares no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+The author declares no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
 
 ### Funding
 
-[TODO: confirm] This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
 
 ### Data availability
 
 Code and results are available at https://github.com/nihatgaribli/azerbaijani-keyboard-layouts and archived at Zenodo (version 0.6, https://doi.org/10.5281/zenodo.24887171); the corpora are rebuilt from pinned public sources by `data_prep.py`; the sources and licences of the corpora and the access conditions of the 136M Keystrokes data are given under *Software and reproducibility*.
 
-### Declaration of generative AI and AI-assisted technologies in the writing process
+### Declaration of generative AI and AI-assisted technologies in the manuscript preparation process
 
-[TODO: the author must check this statement.] During the preparation of this work the author used Claude (Anthropic) to write analysis code and to draft and edit the text (see *Use of AI tools*). After using this tool, the author reviewed and edited the content as needed and takes full responsibility for the content of the publication.
+During the preparation of this work the author used Claude (Anthropic) to help write and debug analysis code and to edit the text (see *Use of AI tools*). After using this tool, the author reviewed and edited the content as needed and takes full responsibility for the content of the published article.
 
 ## Appendices
 
 ### Appendix A. Base effort per key (cost model A)
+
+Table A.1 lists the base effort *b(p)* of each letter key.
+
+**Table A.1.** Base effort per key in cost model A, by row and by column from left to right. Lower values are easier to reach.
 
 | Row | Values by column (left to right) |
 |---|---|
@@ -510,10 +515,11 @@ q ü e f g y ç i o p ö ğ
 
 ## References
 
-[TODO: format to the target venue's style. Bibliographic details were checked against Crossref, publisher or catalogue pages on 3–6 November 2026; full texts were not read for Wagner et al. (2003), Deshwal & Deb (2006), Nivasch & Azaria (2023), Klein (2026), David (1985) and Dhakal et al. (2018). References added on 6 December 2026 were checked against Crossref, and their content against the abstracts in OpenAlex (Bi & Zhai 2016, Dunlop & Levine 2012, Karrenbauer & Oulasvirta 2014, Feit et al. 2016, Liebowitz & Margolis 1990) or the project page norme-azerty.fr (Feit et al. 2021); Noyes (1983) and Osgood (1949) are cited for their well-known main points without access to the text.]
+[Note: in the journal version the references are formatted by BibTeX from `paper/latex/references.bib`. Bibliographic details were checked against Crossref, publisher or catalogue pages on 3–6 November 2026; full texts were not read for Wagner et al. (2003), Deshwal & Deb (2006), Nivasch & Azaria (2023) and David (1985). The full texts of Dhakal et al. (2018), Klein (2026) and Aykaç et al. (2026, Section III-E) were read on 6 December 2026. References added on 6 December 2026 were checked against Crossref, and their content against the abstracts in OpenAlex (Bi & Zhai 2016, Dunlop & Levine 2012, Karrenbauer & Oulasvirta 2014, Feit et al. 2016, Liebowitz & Margolis 1990) or the project page norme-azerty.fr (Feit et al. 2021); Noyes (1983) and Osgood (1949) are cited for their well-known main points without access to the text.]
 
 - Abbasov, A. M., Hajiyev, A. H., & Afandiyev, G. J. (2009). Statistical approach for an optimal placement of the letters of different alphabets on a computer keyboard. *Applied and Computational Mathematics*, 8(1), 36–41.
-- Aykac, Y. E. (2025). *Azerbaijani sentiment-labeled comment dataset* [Data set]. GitHub, commit 777fc5a. MIT licence. https://github.com/evrenaykac/SentimentLabeledComments
+- Aykaç, Y. E. (2025). *Azerbaijani sentiment-labeled comment dataset* [Data set]. GitHub, commit 777fc5a. MIT licence. https://github.com/evrenaykac/SentimentLabeledComments
+- Aykaç, Y. E., Ozkan, M., & Samet, R. (2026). Morpheme-aware hybrid sentiment analysis for Azerbaijani: A lexicon–embedding fusion with domain adaptation. *IEEE Access*, 14, 18828–18856. https://doi.org/10.1109/ACCESS.2026.3659042
 - AzStand (2023). *AZS standartları kataloqu* [Catalogue of AZS standards], entry AZS 495-2010. Azerbaijan Institute of Standardization. https://azstand.gov.az/upload/files/AZS%20-KATALOQ%202023(1).pdf
 - Bi, X., & Zhai, S. (2016). IJQwerty: What difference does one key change make? Gesture typing keyboard optimization bounded by one key position change from Qwerty. *Proc. CHI 2016*, 49–58. https://doi.org/10.1145/2858036.2858421
 - Bi, X., Smith, B. A., & Zhai, S. (2010). Quasi-QWERTY soft keyboard optimization. *Proc. CHI 2010*, 283–286. https://doi.org/10.1145/1753326.1753367

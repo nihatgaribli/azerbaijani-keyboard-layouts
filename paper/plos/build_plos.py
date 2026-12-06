@@ -34,12 +34,12 @@ CITE = {
     ("İşeri", "2015"): "iseri2015", ("Klein", "2026"): "klein2026", ("Krzywinski", "2005"): "carpalx",
     ("Lawler", "1963"): "lawler1963", ("Malas", "2008"): "malas2008", ("Milli.az", "2013"): "milli2013",
     ("Nivasch", "2023"): "nivasch2023", ("Onsorodi", "2020"): "onsorodi2020", ("Oxu.az", "2013"): "oxu2013",
-    ("Salthouse", "1984"): "salthouse1984", ("Wagner", "2003"): "wagner2003", ("Foundation", "2023"): "corpus_wiki",
-    ("Wikimedia", "2023"): "corpus_wiki", ("Yılmaz", "2016"): "yilmaz2016", ("Zeynalov", "2021"): "corpus_books",
+    ("Salthouse", "1984"): "salthouse1984", ("Wagner", "2003"): "wagner2003", ("Wikimedia", "2023"): "corpus_wiki", ("Yılmaz", "2016"): "yilmaz2016", ("Zeynalov", "2021"): "corpus_books",
     ("MacKenzie", "2003"): "mackenzie2003", ("Soukoreff", "2003"): "soukoreff2003",
     ("Bi", "2016"): "bi2016", ("Dunlop", "2012"): "dunlop2012", ("Feit", "2016"): "feit2016",
     ("Karrenbauer", "2014"): "karrenbauer2014", ("Liebowitz", "1990"): "liebowitz1990",
     ("Noyes", "1983"): "noyes1983", ("Osgood", "1949"): "osgood1949",
+    ("Aykaç", "2025"): "corpus_comments", ("Aykaç", "2026"): "aykac2026",
 }
 NAMES = sorted({n for n, _ in CITE}, key=len, reverse=True)
 
@@ -124,6 +124,8 @@ def fix_table_widths(block):
         return round(sum(1.5 if c.isupper() or c in "+%" else 1 for c in t))
     w = [max(max((tw(t) for t in r[j].replace("*", "").split()), default=1) for r in rows if j < len(r)) + 2
          for j in range(ncol)]
+    # birinci sütun (düzülüş adları) qısa xanalarda bütöv sığsın: 'Optimal (cost A)' iki sətrə bölünməsin
+    w[0] = max(w[0], min(20, max(tw(r[0].replace("*", "")) for r in rows) + 2))
     aligns = [c.strip() for c in lines[1].strip().strip("|").split("|")]
     sep = "|" + "|".join((":" if a.startswith(":") else "") + "-" * w[j] + (":" if a.endswith(":") and len(a) > 1 else "")
                          for j, a in enumerate(aligns)) + "|"
@@ -317,8 +319,8 @@ def latex_escape(t):
 UNICODE = r"""
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\DeclareUnicodeCharacter{0259}{\rotatebox[origin=c]{180}{e}}
-\DeclareUnicodeCharacter{018F}{\rotatebox[origin=c]{180}{E}}
+\DeclareUnicodeCharacter{0259}{\ifdim\fontdimen1\font>0pt\kern.1em\relax\fi\rotatebox[origin=c]{180}{e}\ifdim\fontdimen1\font>0pt\kern-.1em\relax\fi}
+\DeclareUnicodeCharacter{018F}{\ifdim\fontdimen1\font>0pt\kern.1em\relax\fi\resizebox*{!}{\fontcharht\font`\E}{\rotatebox[origin=c]{180}{e}}\ifdim\fontdimen1\font>0pt\kern-.1em\relax\fi}
 \DeclareUnicodeCharacter{2194}{\ensuremath{\leftrightarrow}}
 \DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
 \DeclareUnicodeCharacter{2212}{\ensuremath{-}}

@@ -78,7 +78,7 @@ Participant data (`data/study/`) is excluded from the repository.
 | Data | Source | Licence |
 |---|---|---|
 | Book corpus (`data/book.txt`) | NijatZeynalov/norvig-s-spell-checker-algorithm-for-azerbaijani-language | GPL-3.0 |
-| Comments (`data/comments.txt`) | evrenaykac/SentimentLabeledComments (Aykac, 2025), original `.xlsx` | MIT |
+| Comments (`data/comments.txt`) | evrenaykac/SentimentLabeledComments (Aykaç, 2025; see also Aykaç et al., 2026, IEEE Access, doi:10.1109/ACCESS.2026.3659042), original `.xlsx` | MIT |
 | Wikipedia sample (`data/wiki.txt`, `docs/stimuli/`, `study/typing_test.html`) | wikimedia/wikipedia `20231101.az`; source article of each sentence in `docs/stimuli/sources.csv` | CC BY-SA 4.0 (see `docs/stimuli/README.md`) |
 | Digraph costs (`data/iseri2015_*.txt`) | Transcribed from İşeri & Ekşioğlu (2015), *Int. J. Industrial Ergonomics* 48, 127–138 | Cite the original paper |
 | KBDAZEL definition (`data/raw/KBDAZEL_kbdlayout.info.klc`) | kbdlayout.info export of Windows `kbdazel.dll` | © Microsoft; used as reference |

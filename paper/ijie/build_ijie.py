@@ -39,7 +39,7 @@ BIB = os.path.join(ROOT, "paper", "latex", "references.bib")
 FIGSRC = os.path.join(ROOT, "results", "figures")
 JOURNAL = "International Journal of Industrial Ergonomics"
 UNNUMBERED = {"Declarations"}
-NAME_SPAN = re.compile(r"^[\wİıəçşöüğÇŞÖÜĞ.\-’']+(?: et al\.| (?:and|&) [\wİıəçşöüğÇŞÖÜĞ.\-]+|, [\w]+,? and [\w]+)? $")
+NAME_SPAN = re.compile(r"^[\wİıəçşöüğÇŞÖÜĞ.\-’']+(?: et al\.| (?:and|&) [\wİıəçşöüğÇŞÖÜĞ.\-]+|, [\w]+,? and [\w]+| Foundation)? $")
 
 
 def convert_citations_authoryear(md):
@@ -79,6 +79,70 @@ def convert_citations_authoryear(md):
     return md, used, [x for x in left if "@" not in x]
 
 
+def table_fonts(tex):
+    """Cədvəlləri kiçik şriftlə qrupa salır: 9+ sütunlu cədvəllər \\scriptsize və dar sütun aralığı ilə, qalanları
+    \\footnotesize ilə. p{} xanalarının əvvəlinə \\hspace{0pt} qoyulur ki, TeX ilk sözü də hecalara bölə bilsin
+    (yoxsa 'Displacement' kimi başlıqlar qonşu sütuna daşır)."""
+    def wrap(m):
+        block = m.group(0)
+        simple = re.match(r"\\begin\{longtable\}\[\]\{@\{\}([lcr]+)@\{\}\}", block)
+        ncol = len(simple.group(1)) if simple else block.count(r"\arraybackslash}p{")
+        block = block.replace(r"\raggedright\arraybackslash}p{", r"\raggedright\arraybackslash\hspace{0pt}}p{")
+        size = "\\scriptsize\\setlength{\\tabcolsep}{3pt}" if ncol >= 9 else "\\footnotesize"
+        return "\\begingroup" + size + "\n" + block + "\n\\endgroup"
+    return re.sub(r"\\begin\{longtable\}.*?\\end\{longtable\}", wrap, tex, flags=re.S)
+
+
+def table_captions(text):
+    """'**Table N.** başlıq' paraqrafı + pipe cədvəl → pandoc cədvəl başlığı (Table: ...). N: 1, 2, … və ya A.1."""
+    blocks, out, i = text.split("\n\n"), [], 0
+    while i < len(blocks):
+        m = re.match(r"\*\*Table ((?:[A-Z]\.)?\d+)\.\*\* (.+)", blocks[i], re.S)
+        if m and i + 1 < len(blocks) and blocks[i + 1].lstrip().startswith("|"):
+            first, _, rest = m.group(2).strip().partition(". ")
+            out.append(fix_table_widths(blocks[i + 1]) + "\n\nTable: **" + first.rstrip(".") + ".** " + rest)
+            i += 2
+            continue
+        out.append(blocks[i])
+        i += 1
+    return "\n\n".join(out)
+
+
+def section_refs(body):
+    """Elsevier: bölmələr nömrələnir və istinadlar nömrə ilə verilir. draft.md bölmələrə adla istinad edir
+    ("see *Six swaps*"); burada hər başlığa \\label verilir və kursiv başlıq adları "Section N" olur.
+    Qısa ad (iki nöqtədən əvvəlki hissə) də qəbul olunur; eyni adlı iki bölmə varsa (Cost model B/C metod və
+    nəticələrdə), "in Materials and methods" / "in the Results" qeydi və ya istinadın yeri seçimi müəyyən edir."""
+    lines, heads, top = body.split("\n"), [], None
+    for i, ln in enumerate(lines):
+        m = re.match(r"^(#{2,4}) (.+)$", ln)
+        if m:
+            if len(m.group(1)) == 2:
+                top = m.group(2)
+            lab = f"sec:{len(heads) + 1}"
+            heads.append((m.group(2), top, lab, i))
+            lines[i] = f"{ln} {{#{lab}}}"
+    body = "\n".join(lines)
+
+    def candidates(name):
+        return [h for h in heads if h[0] == name or h[0].split(":")[0] == name]
+
+    def rep(m):
+        name, where = m.group(1), m.group(2)
+        cs = candidates(name)
+        if not cs:
+            return m.group(0)
+        if len(cs) > 1:
+            want = "Materials and methods" if where and "methods" in where else "Results" if where else None
+            if want is None:
+                pos_line = body[:m.start()].count("\n")
+                cur = [h[1] for h in heads if h[3] <= pos_line][-1:]
+                want = "Results" if cur and cur[0] in ("Results", "Discussion", "Conclusions") else "Materials and methods"
+            cs = [h for h in cs if h[1] == want] or cs
+        return f"Section\\ \\ref{{{cs[0][2]}}}"
+    return re.sub(r"\*([A-Z][^*\n]{2,70}?)\*( in Materials and methods| in the Results)?", rep, body)
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     md = open(DRAFT, encoding="utf-8").read()
@@ -93,34 +157,30 @@ def main():
     figs = {int(m.group(1)): (m.group(2), m.group(3)) for m in re.finditer(r"^(\d)\. `(\w+)` — (.+)$", caps, re.M)}
     assert sorted(figs) == [1, 2, 3, 4, 5], figs
 
-    for a, b in EQS.items():
+    # Elsevier: tənliklər ayrıca və ardıcıl nömrələnir
+    eqs = {}
+    for k, (a, b) in enumerate(EQS.items()):
         assert body.count(a) == 1, a
-        body = body.replace(a, b)
+        eqs[f"@@EQ{k}@@"] = "```{=latex}\n\\begin{equation}\n" + b.strip("$") + "\n\\end{equation}\n```"
+        body = body.replace(a, f"@@EQ{k}@@")   # aşağıdakı mətn çevirmələri tənliklərə toxunmasın
+    body = section_refs(body)
     body = body.replace("(@, ₼)", "(@ and the manat sign)")
     body = body.replace("*n*_min", "$n_\\text{min}$")
     body = re.sub(r"(?<![\w$`])([CT])_([ABC])\b", r"$\1_\2$", body)
     body = italic_math(body)
     body, used, left = convert_citations_authoryear(body)
     assert not left, f"çevrilməmiş istinadlar: {left}"
+    for ph, eq in eqs.items():
+        body = body.replace(ph, eq)
 
-    blocks = body.split("\n\n")
-    out, i = [], 0
-    while i < len(blocks):
-        m = re.match(r"\*\*Table (\d+)\.\*\* (.+)", blocks[i], re.S)
-        if m and i + 1 < len(blocks) and blocks[i + 1].lstrip().startswith("|"):
-            first, _, rest = m.group(2).strip().partition(". ")
-            out.append(fix_table_widths(blocks[i + 1]) + "\n\nTable: **" + first.rstrip(".") + ".** " + rest)
-            i += 2
-            continue
-        out.append(blocks[i])
-        i += 1
+    out = table_captions(body).split("\n\n")
     placed, blocks, out = set(), out, []
     for b in blocks:
         out.append(b)
         for n in sorted(figs):
             if n not in placed and re.search(rf"\bFig {n}\b(?! of their paper)", b) and not b.startswith("#"):
                 cap = pandoc(figs[n][1]).strip()
-                out.append("```{=latex}\n\\begin{figure}[!htbp]\n\\centering\n\\includegraphics[width=\\linewidth,height=0.55\\textheight,keepaspectratio]{figures/Fig"
+                out.append("```{=latex}\n\\begin{figure}[!htbp]\n\\centering\n\\includegraphics[width=\\linewidth,height=0.55\\textheight,keepaspectratio]{figures/Figure_"
                            + str(n) + ".pdf}\n\\caption{" + cap + "}\n\\label{fig" + str(n) + "}\n\\end{figure}\n```")
                 placed.add(n)
     assert placed == set(figs), placed
@@ -131,13 +191,12 @@ def main():
     k = body_tex.find("\\section*{Declarations}")
     if k >= 0:
         body_tex = body_tex[:k] + body_tex[k:].replace("\\subsection{", "\\subsection*{")
-    body_tex = body_tex.replace(r"\begin{longtable}", "\\begingroup\\footnotesize\n\\begin{longtable}").replace(
-        r"\end{longtable}", "\\end{longtable}\n\\endgroup")
+    body_tex = table_fonts(body_tex)
     # "Fig N" → mətndə Elsevier üslubu ("Fig. N")
     body_tex = re.sub(r"\bFig (\d)\b(?! of their paper)", r"Fig.~\1", body_tex)
 
-    apps = re.sub(r"^### Appendix [A-Z]\. ", "## ", apps, flags=re.M)
-    apps_tex = pandoc(apps, ("--shift-heading-level-by=-1",))
+    apps = table_captions(re.sub(r"^### Appendix [A-Z]\. ", "## ", apps, flags=re.M))
+    apps_tex = table_fonts(pandoc(apps, ("--shift-heading-level-by=-1",)))
 
     bibkeys = set(re.findall(r"^@\w+\{([^,]+),", open(BIB, encoding="utf-8").read(), re.M))
     assert not set(used) - bibkeys, set(used) - bibkeys
@@ -151,6 +210,9 @@ def main():
 {UNICODE}
 \\usepackage{{amsmath,amssymb,graphicx,longtable,booktabs,calc,array}}
 \\usepackage[hidelinks]{{hyperref}}
+\\def\\UrlBreaks{{\\do\\/\\do\\_\\do\\-\\do\\.}}
+\\setlength{{\\emergencystretch}}{{3em}}
+\\hyphenation{{QWERTY}}
 \\usepackage{{lineno}}
 \\usepackage[margin=1in]{{geometry}}
 \\newcounter{{none}}
@@ -162,7 +224,7 @@ def main():
 \\author[bsu]{{Nihat Garibli\\corref{{cor1}}}}
 \\ead{{qaribli.nihat.nemat@bsu.edu.az}}
 \\cortext[cor1]{{Corresponding author. ORCID 0009-0003-4755-6356.}}
-\\affiliation[bsu]{{organization={{Baku State University}}, city={{Baku}}, country={{Azerbaijan}}}}
+\\affiliation[bsu]{{organization={{Baku State University}}, addressline={{Academician Zahid Khalilov Street 33}}, postcode={{AZ1148}}, city={{Baku}}, country={{Azerbaijan}}}}
 \\begin{{abstract}}
 {abstract_tex}
 \\end{{abstract}}
@@ -178,19 +240,27 @@ def main():
 {body_tex}
 
 \\appendix
+\\setcounter{{table}}{{0}}\\setcounter{{figure}}{{0}}
 {apps_tex}
 
 \\bibliographystyle{{elsarticle-harv}}
 \\bibliography{{references}}
 \\end{{document}}
 """
+    # Fayl yolları (\texttt{results/x_y.csv}) sətir sonunda bölünə bilsin: "/" və "_"-dan sonra \allowbreak.
+    tex = re.sub(r"\\texttt\{([^{}]*)\}",
+                 lambda m: "\\texttt{" + m.group(1).replace("/", "/\\allowbreak{}").replace("\\_", "\\_\\allowbreak{}") + "}",
+                 tex)
     os.makedirs(os.path.join(HERE, "figures"), exist_ok=True)
     for n, (name, _) in sorted(figs.items()):
         for ext in ("pdf", "tif"):
-            shutil.copy(os.path.join(FIGSRC, f"{name}.{ext}"), os.path.join(HERE, "figures", f"Fig{n}.{ext}"))
+            shutil.copy(os.path.join(FIGSRC, f"{name}.{ext}"), os.path.join(HERE, "figures", f"Figure_{n}.{ext}"))
     open(os.path.join(HERE, "manuscript.tex"), "w", encoding="utf-8", newline="\n").write(tex)
     open(os.path.join(HERE, "highlights.txt"), "w", encoding="utf-8", newline="\n").write(
         "Highlights\n\n" + "\n".join("• " + h for h in highlights) + "\n")
+    # Elsevier: highlights ayrıca redaktə oluna bilən faylda, adında "highlights" sözü ilə
+    subprocess.run(["pandoc", "-f", "markdown", "-o", os.path.join(HERE, "highlights.docx")],
+                   input=("# Highlights\n\n" + "\n".join("- " + h for h in highlights) + "\n").encode("utf-8"), check=True)
     shutil.copy(BIB, os.path.join(HERE, "references.bib"))
 
     def run(cmd):
@@ -208,8 +278,8 @@ def main():
     warn = [ln for ln in log.splitlines() if "Warning" in ln and "Overfull" not in ln and "float specifier" not in ln]
     over = len(re.findall(r"Overfull \\hbox", log))
     with zipfile.ZipFile(os.path.join(HERE, "ijie_submission.zip"), "w", zipfile.ZIP_DEFLATED) as z:
-        for f in ["manuscript.pdf", "manuscript.tex", "references.bib", "highlights.txt"] + \
-                 [f"figures/Fig{n}.{e}" for n in sorted(figs) for e in ("pdf", "tif")]:
+        for f in ["manuscript.pdf", "manuscript.tex", "references.bib", "highlights.txt", "highlights.docx"] + \
+                 [f"figures/Figure_{n}.{e}" for n in sorted(figs) for e in ("pdf", "tif")]:
             z.write(os.path.join(HERE, f), f)
     print(f"manuscript.pdf: {pages.group(1) if pages else '?'} səhifə; istinad olunan mənbə: {len(set(used))}; "
           f"overfull hbox: {over}; xəbərdarlıq: {len(warn)}")

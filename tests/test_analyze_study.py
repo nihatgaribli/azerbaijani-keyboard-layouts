@@ -15,6 +15,7 @@ import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
+sys.path.insert(0, os.path.join(ROOT, "tests"))   # run_all.py -P ilə işlədir: simulate_study buradan import olunur
 import analyze_study as A  # noqa: E402
 
 

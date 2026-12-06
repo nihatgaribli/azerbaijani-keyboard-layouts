@@ -1,0 +1,68 @@
+Vahid testləri: OK
+
+=== Ssenari 1: SFB effekti 0.35 ===
+Fayl: 182 (iştirakçı × sessiya), iştirakçı: 26
+  XARİC: P99 sessiya 2 — düzülüş uyğunsuzluğu 51.4%
+
+WPM (iştirakçı × sessiya):
+  P01: S0 74.9  S1 41.6  S2 48.7  S3 53.3  S4 57.5  S5 62.5  S6 70.7
+  P02: S0 56.2  S1 32.7  S2 37.0  S3 41.4  S4 44.8  S5 46.9  S6 55.5
+  P03: S0 53.8  S1 31.6  S2 34.7  S3 38.7  S4 42.6  S5 45.1  S6 52.3
+  P04: S0 61.2  S1 35.0  S2 39.7  S3 44.1  S4 47.8  S5 51.2  S6 59.1
+  P05: S0 62.2  S1 36.4  S2 39.8  S3 45.4  S4 48.8  S5 53.6  S6 60.6
+  P06: S0 80.8  S1 45.0  S2 50.7  S3 57.3  S4 61.9  S5 66.6  S6 76.9
+  P07: S0 73.0  S1 41.6  S2 45.7  S3 52.5  S4 58.9  S5 63.2  S6 71.9
+  P08: S0 56.4  S1 33.1  S2 36.3  S3 41.5  S4 44.3  S5 48.1  S6 55.3
+  P09: S0 59.2  S1 34.6  S2 38.7  S3 43.4  S4 48.0  S5 50.0  S6 58.5
+  P10: S0 56.4  S1 33.4  S2 36.6  S3 41.7  S4 44.3  S5 47.9  S6 55.4
+  P11: S0 78.9  S1 44.6  S2 50.8  S3 57.3  S4 63.2  S5 66.2  S6 74.8
+  P12: S0 55.6  S1 32.5  S2 35.0  S3 39.9  S4 43.7  S5 45.8  S6 53.0
+  P13: S0 58.9  S1 33.5  S2 37.9  S3 42.8  S4 46.6  S5 49.4  S6 57.8
+  P14: S0 76.3  S1 45.1  S2 47.8  S3 55.5  S4 59.6  S5 65.3  S6 74.1
+  P15: S0 71.8  S1 40.5  S2 47.0  S3 52.0  S4 57.0  S5 60.7  S6 71.0
+  P16: S0 78.6  S1 44.0  S2 50.8  S3 55.5  S4 59.3  S5 64.6  S6 76.0
+  P17: S0 55.4  S1 31.7  S2 35.7  S3 40.4  S4 43.5  S5 46.8  S6 53.0
+  P18: S0 58.3  S1 33.0  S2 37.0  S3 42.0  S4 45.4  S5 47.8  S6 55.9
+  P19: S0 50.8  S1 29.0  S2 32.7  S3 37.3  S4 38.9  S5 42.1  S6 47.9
+  P20: S0 80.1  S1 46.0  S2 51.0  S3 57.2  S4 61.9  S5 67.1  S6 76.4
+  P21: S0 62.7  S1 36.0  S2 39.2  S3 45.6  S4 50.1  S5 52.3  S6 59.5
+  P22: S0 61.4  S1 34.9  S2 39.4  S3 43.3  S4 47.8  S5 51.5  S6 59.4
+  P23: S0 62.3  S1 36.1  S2 40.6  S3 44.9  S4 49.4  S5 51.5  S6 60.4
+  P24: S0 52.6  S1 30.4  S2 34.0  S3 38.1  S4 41.4  S5 44.7  S6 52.4
+  P25: S0 72.1  S1 42.2  S2 47.2  S3 52.6  S4 57.3  S5 60.6  S6 69.7
+  P99: S0 74.0  S1 43.8  S3 53.5  S4 58.4  S5 62.7  S6 71.5
+
+Fərziyyələr:
+  test = H1 (əsas): qarışıq model, sinif × sessiya (A − M, S5 − S0); n = 26; mərhələ = yekun; p həddi (O'Brien–Fleming) = 0.04998; 90% CI aşağı = -0.31626; qərar = dəstəklənir; orta = -0.30362; CI 2.5% = -0.31887; CI 97.5% = -0.28837; t (sd = n − 1) = -41.007; p (iki tərəfli) = 0.0; gözlənilən istiqamət = <0; istiqamət uyğundur = True; qeyd = token 65776 (məşq 18073, blok 19757), bigram 261, REML yığıldı: True; iştirakçı: kəsişmə SD 0.152, iştirakçı: sinif SD 0.001, iştirakçı: sessiya SD 0.000, iştirakçı: sinif × sessiya SD 0.000, bigram: kəsişmə SD 0.000, bigram: sessiya SD 0.006, qalıq SD 0.250
+  test = H1b (əsas): qarışıq model, sinif × sessiya (B − M, S5 − S0); n = 26; mərhələ = yekun; p həddi (O'Brien–Fleming) = 0.04998; 90% CI aşağı = 0.2647; qərar = dəstəklənir; orta = 0.28466; CI 2.5% = 0.2606; CI 97.5% = 0.30871; t (sd = n − 1) = 24.368; p (iki tərəfli) = 0.0; gözlənilən istiqamət = >0; istiqamət uyğundur = True; qeyd = token 62431 (məşq 17191, blok 18662), bigram 263, REML yığıldı: True; iştirakçı: kəsişmə SD 0.152, iştirakçı: sinif SD 0.000, iştirakçı: sessiya SD 0.000, iştirakçı: sinif × sessiya SD 0.000, bigram: kəsişmə SD 0.000, bigram: sessiya SD 0.000, qalıq SD 0.251
+  test = H1 həssaslıq: baza blokunun 2-ci hissəsi xaric: qarışıq model, sinif × sessiya (A − M, S5 − S0); n = 26; orta = -0.30623; CI 2.5% = -0.32235; CI 97.5% = -0.29012; t (sd = n − 1) = -39.131; p (iki tərəfli) = 0.0; gözlənilən istiqamət = <0; istiqamət uyğundur = True; qeyd = token 55093 (məşq 18073, blok 9074), bigram 253, REML yığıldı: True; iştirakçı: kəsişmə SD 0.151, iştirakçı: sinif SD 0.000, iştirakçı: sessiya SD 0.000, iştirakçı: sinif × sessiya SD 0.000, bigram: kəsişmə SD 0.000, bigram: sessiya SD 0.000, qalıq SD 0.251
+  test = H1 həssaslıq: yalnız test cümlələri: qarışıq model, sinif × sessiya (A − M, S5 − S0); n = 26; orta = -0.3063; CI 2.5% = -0.3296; CI 97.5% = -0.283; t (sd = n − 1) = -27.075; p (iki tərəfli) = 0.0; gözlənilən istiqamət = <0; istiqamət uyğundur = True; qeyd = token 27946 (məşq 0, blok 0), bigram 212, REML yığıldı: True; iştirakçı: kəsişmə SD 0.152, iştirakçı: sinif SD 0.000, iştirakçı: sessiya SD 0.000, iştirakçı: sinif × sessiya SD 0.000, bigram: kəsişmə SD 0.000, bigram: sessiya SD 0.000, qalıq SD 0.252
+  test = H1 həssaslıq: kovariatlar (əl alternasiyası; yerini dəyişən hərf sayı × sessiya): qarışıq model, sinif × sessiya (A − M, S5 − S0); n = 26; orta = -0.3044; CI 2.5% = -0.3195; CI 97.5% = -0.28929; t (sd = n − 1) = -41.495; p (iki tərəfli) = 0.0; gözlənilən istiqamət = <0; istiqamət uyğundur = True; qeyd = token 65776 (məşq 18073, blok 19757), bigram 261, REML yığıldı: True; iştirakçı: kəsişmə SD 0.152, iştirakçı: sinif SD 0.000, iştirakçı: sessiya SD 0.000, iştirakçı: sinif × sessiya SD 0.000, bigram: kəsişmə SD 0.000, bigram: sessiya SD 0.000, qalıq SD 0.251
+  test = H1m: Δlog(IKI_A/IKI_M), S5 − S0; n = 26; orta = -0.30249; CI 2.5% = -0.33415; CI 97.5% = -0.27082; d_z = -3.858; t = -19.674; p (iki tərəfli) = 0.0; gözlənilən istiqamət = <0; istiqamət uyğundur = True
+  test = H1m: Δlog(IKI_A/IKI_S), S5 − S0 [əlavə, tanışsızlıqla qarışıq]; n = 26; orta = -0.09325; CI 2.5% = -0.12223; CI 97.5% = -0.06426; d_z = -1.299; t = -6.626; p (iki tərəfli) = 0.0; gözlənilən istiqamət = <0; istiqamət uyğundur = True
+  test = H1bm: Δlog(IKI_B/IKI_M), S5 − S0; n = 26; orta = 0.30591; CI 2.5% = 0.26775; CI 97.5% = 0.34407; d_z = 3.238; t = 16.51; p (iki tərəfli) = 0.0; gözlənilən istiqamət = >0; istiqamət uyğundur = True
+  test = H1bm: Δlog(IKI_B/IKI_S), S5 − S0 [əlavə, tanışsızlıqla qarışıq]; n = 26; orta = 0.51515; CI 2.5% = 0.47023; CI 97.5% = 0.56007; d_z = 4.632; t = 23.618; p (iki tərəfli) = 0.0; gözlənilən istiqamət = >0; istiqamət uyğundur = True
+  test = Yorğunluq (S0, qarışıq model): sinif × hissə (blok2 − blok1); n = 26; orta = -0.00373; CI 2.5% = -0.03238; CI 97.5% = 0.02492; t (sd = n − 1) = -0.268; p (iki tərəfli) = 0.79069; qeyd = yoxlama; əsas test dəyişmir, həssaslıq analizi 2-ci hissəsiz verilir
+  test = Yorğunluq (S0, qarışıq model): sinif × hissə (blok − test); n = 26; orta = -0.01162; CI 2.5% = -0.03222; CI 97.5% = 0.00899; t (sd = n − 1) = -1.161; p (iki tərəfli) = 0.25653; qeyd = yoxlama; əsas test dəyişmir, həssaslıq analizi 2-ci hissəsiz verilir
+  test = H2: WPM meyli (S1–S5, söz/dəq/sessiya); n = 26; orta = 4.35067; CI 2.5% = 4.05762; CI 97.5% = 4.64373; d_z = 5.996; t = 30.576; p (iki tərəfli) = 0.0; gözlənilən istiqamət = >0; istiqamət uyğundur = True
+  test = H2: TER meyli (S1–S5); n = 26; orta = -0.00458; CI 2.5% = -0.00528; CI 97.5% = -0.00388; d_z = -2.64; t = -13.464; p (iki tərəfli) = 0.0; gözlənilən istiqamət = <0; istiqamət uyğundur = True
+  test = H3: WPM S6 − S0 (interferensiya, kəşfiyyat); n = 26; orta = -2.11135; CI 2.5% = -2.56393; CI 97.5% = -1.65878; d_z = -1.884; qeyd = istiqamətli proqnoz və ekvivalentlik sərhədi yoxdur; fərq və 95% CI verilir (ön qeydiyyat)
+  test = Əlavə: Spearman ρ (median IKI vs Table 6), S5; n = 26; orta = -0.0594; CI 2.5% = -0.2144; CI 97.5% = 0.092; qeyd = iştirakçılar üzrə ρ paylanması (CI sütunları — 2.5/97.5 faizlər)
+  test = Kəşfiyyat: müdaxilə səhvləri / 1000 hədəf, S0; n = 26; orta = 0.0; CI 2.5% = 0.0; CI 97.5% = 0.0; qeyd = o biri düzülüşdəki yerin basılması; S0 şans səviyyəsidir; CI sütunları iştirakçılar üzrə 2.5/97.5 faizlər
+  test = Kəşfiyyat: müdaxilə səhvləri / 1000 hədəf, S1; n = 26; orta = 56.791; CI 2.5% = 37.957; CI 97.5% = 76.479; qeyd = o biri düzülüşdəki yerin basılması; S0 şans səviyyəsidir; CI sütunları iştirakçılar üzrə 2.5/97.5 faizlər
+  test = Kəşfiyyat: müdaxilə səhvləri / 1000 hədəf, S2; n = 25; orta = 44.211; CI 2.5% = 26.18; CI 97.5% = 66.56; qeyd = o biri düzülüşdəki yerin basılması; S0 şans səviyyəsidir; CI sütunları iştirakçılar üzrə 2.5/97.5 faizlər
+  test = Kəşfiyyat: müdaxilə səhvləri / 1000 hədəf, S3; n = 26; orta = 31.279; CI 2.5% = 21.486; CI 97.5% = 42.722; qeyd = o biri düzülüşdəki yerin basılması; S0 şans səviyyəsidir; CI sütunları iştirakçılar üzrə 2.5/97.5 faizlər
+  test = Kəşfiyyat: müdaxilə səhvləri / 1000 hədəf, S4; n = 26; orta = 23.727; CI 2.5% = 13.491; CI 97.5% = 35.42; qeyd = o biri düzülüşdəki yerin basılması; S0 şans səviyyəsidir; CI sütunları iştirakçılar üzrə 2.5/97.5 faizlər
+  test = Kəşfiyyat: müdaxilə səhvləri / 1000 hədəf, S5; n = 26; orta = 18.995; CI 2.5% = 10.332; CI 97.5% = 27.245; qeyd = o biri düzülüşdəki yerin basılması; S0 şans səviyyəsidir; CI sütunları iştirakçılar üzrə 2.5/97.5 faizlər
+  test = Kəşfiyyat: müdaxilə səhvləri / 1000 hədəf, S6; n = 26; orta = 20.029; CI 2.5% = 12.426; CI 97.5% = 31.154; qeyd = o biri düzülüşdəki yerin basılması; S0 şans səviyyəsidir; CI sütunları iştirakçılar üzrə 2.5/97.5 faizlər
+
+Yazıldı: ..\..\..\AppData\Local\Temp\tmpelbn2w2w\o0.35/ (trials, participant_session, hypotheses, intrusions, excluded)
+  müdaxilə / 1000 hədəf: S0 0.0, S1 56.8, S2 44.2, S3 31.3, S4 23.7, S5 19.0, S6 20.0
+
+=== Ssenari 2: SFB effekti 0 (10 seed) ===
+  H1: orta effekt +0.0005, SE 0.0062
+  H1lmm: orta effekt -0.0000, SE 0.0019
+  H1b: orta effekt +0.0049, SE 0.0068
+  H1blmm: orta effekt +0.0043, SE 0.0051
+
+BÜTÜN TESTLƏR KEÇDİ

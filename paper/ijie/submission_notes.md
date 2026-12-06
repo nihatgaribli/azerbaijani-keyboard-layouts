@@ -1,31 +1,42 @@
 # Submission to the International Journal of Industrial Ergonomics (Elsevier)
 
-## Why this journal
+Checked against the journal's Guide for Authors and open access page (pasted by the author, 6 December 2026).
 
-- **No fee.** IJIE is a subscription (hybrid) journal: an article published under the standard subscription route is free for the author; an article processing charge applies only if open access is chosen. Do not choose open access in the submission system. [TODO: confirm on the journal's "Open access options" page, which could not be read automatically.]
-- **Fit.** The measured digraph costs used as cost model B (İşeri & Ekşioğlu, 2015) were published in IJIE, and the paper is about finger load and typing effort.
-- **Visibility without fees.** Elsevier allows posting a preprint (for example on arXiv, also free) before or during review. [TODO: confirm in the journal's sharing policy.]
-- **Risk.** Reviewers may ask for a user study. The paper says plainly that relearning has not been measured and that a study is planned.
+## Publication route: subscription (free)
 
-Fallbacks, all free under the subscription route or diamond open access: *International Journal of Human–Computer Interaction*, *Behaviour & Information Technology*, *International Journal on Artificial Intelligence Tools*, *Hittite Journal of Science and Engineering* (diamond open access, no fees, ESCI; checked on DergiPark).
+- **Subscription:** "No open access publication fee." Choose this option in the submission system.
+- **Open access:** APC USD 3510 (excl. taxes). Do **not** choose it.
+- **Self-archiving:** the accepted manuscript may be shared after a 24-month embargo; the published PDF may not be posted on ResearchGate or Academia.edu.
+- **Preprints:** allowed and not counted as prior publication. During submission the journal offers a free SSRN preprint (optional). The draft and code are already public on GitHub and Zenodo, which counts as a preprint.
 
-## Files (from `paper/ijie/`, rebuilt by `python paper/ijie/build_ijie.py`)
+## Files to upload (from `paper/ijie/`, rebuilt by `python paper/ijie/build_ijie.py`)
 
 Everything is also in `ijie_submission.zip`.
 
-- `manuscript.pdf`: the whole manuscript with embedded figures. Elsevier "Your Paper Your Way" accepts any format at first submission. [TODO: confirm that IJIE takes part.]
-- `highlights.txt`: 5 highlights, at most 85 characters each.
-- `figures/Fig1–5.pdf` and `.tif`: figure files, needed after acceptance.
-- `manuscript.tex` and `references.bib`: LaTeX source (elsarticle, author–year references), needed after acceptance.
-- `cover_letter.md`: fill in the date, then convert to PDF.
+| File | Requirement it meets |
+|---|---|
+| `manuscript.tex`, `references.bib`, `manuscript.pdf` | LaTeX source plus a PDF (PDF alone is not accepted) |
+| `figures/Figure_1.pdf` … `Figure_5.pdf` | Artwork as separate files, vector PDF with embedded fonts (TIFF versions also provided) |
+| `highlights.docx` (or `highlights.txt`) | Separate editable file with "highlights" in the name; 5 bullets, each at most 85 characters |
+| Declarations tool output (.docx) | Generate with Elsevier's declarations tool, select "I have nothing to declare", upload at "attach files" |
+| Cover letter | `cover_letter.md`: add the date, convert to PDF |
 
-## Declarations
+## What the manuscript already meets
 
-These are already in the manuscript ("Declarations"). Items marked TODO must be checked: competing interests, funding, and the generative-AI declaration.
+- Abstract 236 words (limit 250); 6 keywords (1–7); highlights 5 × ≤ 85 characters.
+- Numbered sections; cross-references by number (Section 3.1.2, …); numbered display equations.
+- Tables cited and numbered, captions above, no vertical rules; appendix table numbered A.1.
+- Figures cited and numbered, captions with title and description; text in figures Arial, at least 8 pt.
+- Author–year citations; references alphabetical with DOIs (any consistent style is accepted at submission).
+- Title page: name, affiliation with full postal address (Baku State University, Academician Zahid Khalilov Street 33, AZ1148 Baku, Azerbaijan; taken from the university's own pages), corresponding author e-mail.
+- Declarations section before the reference list: CRediT; competing interests (none); funding (the journal's standard sentence); data availability (GitHub, Zenodo DOI 10.5281/zenodo.24887171; research data Option C); "Declaration of generative AI and AI-assisted technologies in the manuscript preparation process" in the journal's wording.
+- British English throughout; no he/she.
 
-## Before submitting
+## Before submitting (author)
 
-1. Done (6 December 2026): the repository is public, and version 0.6 is archived on Zenodo (https://doi.org/10.5281/zenodo.24887171; all versions: 10.5281/zenodo.24887170).
-2. Check the TODO statements in "Declarations" and in "Use of AI tools".
-3. Email Y. E. Aykac about the citation of the comment corpus.
-4. Elsevier Editorial Manager asks for the ORCID iD, suggested reviewers (optional; choose people you know of, with no conflict of interest), and a classification.
+1. Read `manuscript.pdf` in full.
+2. Generate the declarations .docx with Elsevier's tool.
+3. Submission system: ORCID, choose **Subscription**, optional SSRN preprint, optional suggested reviewers (people you know of, with no conflict of interest).
+4. Y. E. Aykaç replied (6 December 2026): the use is fine; the citation he asked for is in the paper. He offered to read the manuscript. The reply from M. Ekşioğlu (tables) can come after submission; if Ekşioğlu objects, remove the tables from the repository.
+
+Fallback journals, all free for the author: *International Journal of Human–Computer Interaction*, *Behaviour & Information Technology*, *International Journal on Artificial Intelligence Tools*, *Hittite Journal of Science and Engineering* (diamond open access).
