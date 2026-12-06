@@ -23,7 +23,7 @@ Everything is also in `ijie_submission.zip`.
 
 ## What the manuscript already meets
 
-- Abstract 236 words (limit 250); 6 keywords (1–7); highlights 5 × ≤ 85 characters.
+- Abstract 245 words (limit 250); 6 keywords (1–7); highlights 5 × ≤ 85 characters.
 - Numbered sections; cross-references by number (Section 3.1.2, …); numbered display equations.
 - Tables cited and numbered, captions above, no vertical rules; appendix table numbered A.1.
 - Figures cited and numbered, captions with title and description; text in figures Arial, at least 8 pt.

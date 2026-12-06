@@ -1,5 +1,7 @@
-﻿ssenari,alternasiya − eyni əl (ms),alternasiya xanalarına sürüşmə (ms),indiki alternasiya − eyni əl (ms),"PÜŞUD − QÜERTY+6, kitab (ms)","PÜŞUD − QÜERTY+6, şərh (ms)","PÜŞUD − QÜERTY+6, vikipediya (ms)"
-sürətli / təlimli / təlimsiz: 20 ms üstünlük,-20.0,13.8,-33.8,4.91,4.04,5.49
-sürətli / təlimli / təlimsiz: 5 ms üstünlük,-5.0,28.8,-33.8,1.84,0.75,2.68
-yavaş: 20 ms geriləmə,20.0,53.8,-33.8,-3.28,-4.73,-1.99
-yavaş: 28 ms geriləmə,28.0,61.8,-33.8,-4.92,-6.48,-3.49
+﻿ssenari,alternasiya − eyni əl (ms),alternasiya xanalarına sürüşmə (ms),indiki alternasiya − eyni əl (ms),"PÜŞUD − QÜERTY+6, kitab (ms)","eyni əl +6 − QÜERTY+6, kitab (ms)","eyni əl +6 − PÜŞUD, kitab (ms)","PÜŞUD − QÜERTY+6, şərh (ms)","eyni əl +6 − QÜERTY+6, şərh (ms)","eyni əl +6 − PÜŞUD, şərh (ms)","PÜŞUD − QÜERTY+6, vikipediya (ms)","eyni əl +6 − QÜERTY+6, vikipediya (ms)","eyni əl +6 − PÜŞUD, vikipediya (ms)"
+sürətli / təlimli / təlimsiz: 20 ms üstünlük,-20.0,13.8,-33.8,4.91,2.41,-2.51,4.04,1.86,-2.18,5.49,2.17,-3.32
+sürətli / təlimli / təlimsiz: 5 ms üstünlük,-5.0,28.8,-33.8,1.84,-0.97,-2.81,0.75,-1.57,-2.32,2.68,-1.02,-3.71
+yavaş: 20 ms geriləmə,20.0,53.8,-33.8,-3.28,-6.61,-3.32,-4.73,-7.29,-2.57,-1.99,-6.34,-4.35
+yavaş: 28 ms geriləmə,28.0,61.8,-33.8,-4.92,-8.41,-3.49,-6.48,-9.12,-2.64,-3.49,-8.05,-4.56
+fərq yoxdur,0.0,33.8,-33.8,0.81,-2.1,-2.91,-0.35,-2.72,-2.37,1.75,-2.09,-3.83
+"bərabərləşmə (fərq = 0 olan alternasiya − eyni əl, ms)",,,,4.0,-9.3,,-1.6,-11.9,,9.3,-9.8,

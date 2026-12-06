@@ -137,7 +137,7 @@ Məqalənin hekayəsi (06.11.2026-dan, müəllifin seçimi — "B variantı"): m
 
 Qeyd: `ə`-nin payı kitabda 9,93%, Vikipediyada 8,96%, sosial şərhlərdə isə 7,56%-dir (`results/corpus_stats.csv`). İnsanlar qeyri-rəsmi yazıda xüsusi hərfləri buraxırlar, bu da məqalədə müzakirə üçün maraqlı bir mövzudur.
 
-### Rəylərdən sonrakı əlavələr (06.11–06.12.2026; 16–36-cı tapıntılar)
+### Rəylərdən sonrakı əlavələr (06.11–06.12.2026; 16–37-ci tapıntılar)
 
 16. **Məqalənin çərçivəsi (B variantı, müəllifin seçimi):** başlıq "Six Swaps: A Minimal-Change Revision of the Azerbaijani QWERTY Keyboard"; draft v0.3. İki xarici rəyin tövsiyələri tətbiq olunub: annotasiya ≤ 250 söz (244), B üçün yalnız B-optimumuna qədər fərq (60,2 / 55,9 / 60,2%), dairəvilik paraqrafı (§3.7), Yılmaz–Çiçək fərqi, David (1985), istinadlar əlifba sırası ilə, Table 2 tam (k = 1…12), MacKenzie–Soukoreff mətndə istinad edilir.
 17. **Trigram metrikləri** (`trigram_metrics.py`): QÜERTY+6-da SFS ən yüksəkdir (kitab 15,29%; QÜERTY-Az 8,70, PÜŞUD 12,07), redirect isə 14,90 → 5,36%. SFS cəzası (w = 0,25/0,5/1 × SFB cəzası) ilə də QÜERTY+6 < PÜŞUD hər korpusda.
@@ -194,6 +194,16 @@ Qeyd: `ə`-nin payı kitabda 9,93%, Vikipediyada 8,96%, sosial şərhlərdə is�
    - **B, Dhakal qrupları** (tam mətn yoxlanılıb: sürətli/təlimli/təlimsiz yazanlarda alternasiya 5–20 ms sürətli, yavaşlarda 20–28 ms yavaş): alternasiya xanaları elə sürüşdürülür ki, orta alternasiya − orta eyni əl = −20 / −5 / +20 / +28 ms (indi −33,8). QÜERTY+6 üstünlükdə 4,04–5,49 və 0,75–2,68 ms öndədir; **yavaş yazanlar ssenarisində PÜŞUD 1,99–4,73 və 3,49–6,48 ms öndədir.** Annotasiya, müzakirə və nəticələrdə şərt kimi yazıldı.
    - **QÜERTY-Az:** "əksəriyyətin istifadə etdiyi" → Windows-un Azərbaycan giriş profilinin əsas klaviaturası (Microsoft Learn, 042C:0000042C; Microsoft 2024 istinadı, cəmi 35). ABŞ QWERTY ilə 25 ortaq hərf eyni yerdədir, W-də ü.
    - İstifadəçi testi: əsas sual barmaq və əl dəyişikliklərinin birgə təsiridir, kovariatlı model həssaslıq analizidir.
+
+37. **Son beşli panel — Minor Revision (06.12.2026;** `docs/review/final_panel_2026-12-06.md`**).** 4 rəyçi Minor (69,7–73,0), əks-arqument rəyçisi kritik tapmadı. Altı konkret iddia Claude tərəfindən kodla təsdiqləndi və hamısı düzəldildi (`revision_checks.py` genişləndirildi):
+   - Faktiki səhvlər: ən çox işlənən hərf *a*-dır (10,07%), *ə* deyil (9,93%); QÜERTY+6-da sağ şəhadətdə 5 sait (e, i, u, ü, ə) + f var, 3 yox.
+   - **B şərti dəqiqləşdi:** PÜŞUD = QÜERTY+6 bərabərləşməsi alternasiya − eyni əl = +4,0 (kitab), +9,3 (viki), −1,6 ms (şərh); şərt: "alternasiya ən azı ~2 ms qənaət edərsə". **Eyni əl +6** B ssenarilərində: 20 ms üstünlükdə QÜERTY+6 1,86–2,41 ms öndə, 5 ms-də eyni əl +6 0,97–1,57 ms öndə, bərabərləşmə 9,3–11,9 ms; eyni əl +6 bütün ssenarilərdə PÜŞUD-dan yaxşıdır (2,18–4,56 ms).
+   - **Yük nəzarəti 3 düzülüş üçün** (`matched_loads.csv`, 8 zəncir: 4-ü düzülüşdən, 4-ü minimumdan; 8 SA işi): PÜŞUD yükləri — təsadüfi median 17,62% (15,44–19,92; zəncir medianları 17,46–17,86), PÜŞUD 99,65%-dən yaxşı, alt hədd 11,15% (8-dən 3 iş); QÜERTY-Az yükləri — median 7,49%, ən aşağı 0,80%; QÜERTY+6 yükləri — median 8,76%, ən aşağı 0,94%. **Nəticə:** PÜŞUD-un yükləri ~11% alt hədd qoyur və bu, onun QÜERTY-Az-dan artıq SFB-sinin təxminən yarısını izah edir; qalan 3,3 bənd yerləşmədir. "Yük, yerləşmə yox" ifadəsi çıxarıldı (highlight 4: "load sets a floor of 11%").
+   - **Yalnız milli hərflər** (7! = 5040; ingilis hərfləri yerində; Table 6): A-ən yaxşı 5 hərf, 4 dəyişmə, R 18,21%, SFB 6,84, A 2,192, B 167,03 ms; xam C-də QÜERTY+6 və PÜŞUD-dan yaxşı, B və standart C-də PÜŞUD-dan pis.
+   - **Erqonomika** (`ergonomics.csv`): QÜERTY+6 çeçələ yükünü 29,14 → 11,37% endirir, ən yüklü barmaq (sağ şəhadət) 17,98 → 26,72%; PÜŞUD sol şəhadət 30,20%; eyni əl +6 sağ orta 21,82%. Sağlamlıq iddiası yoxdur (Häger-Ross & Schieber 2000 yoxlandı: çeçələ "zəif" iddiasını dəstəkləmir, istinad edilmədi).
+   - C n_min = 500: QÜERTY-Az şərh (1,92) və vikidə (0,47 ms) QÜERTY+6-dan yaxşıdır — mətnə yazıldı. k = 6-nı heç bir meyar seçmir (xam C QÜERTY+3-ü üstün tutur) — açıq yazıldı. Model-asılı olmayan göstəricilər A xərcinin hissələridir — müstəqillik bölməsində yazıldı.
+   - Yeni istinadlar (cəmi 37): Liu, Crump & Logan 2010 (açıq PDF-in annotasiyası oxundu: "poor explicit knowledge of key locations"), Coleman 2006 (Colemak, colemak.com yoxlanıldı: 17 düymə, 2-si o biri ələ, Ctrl+Z/X/C/V yerində). Tarmak təsdiqlənmədi, istinad edilmədi.
+   - Silindi: köhnə annealing nəticəsi paraqrafı, "təkrarlar silinməzdən əvvəl" cümləsi. Əlavə: qısa yollar (Ctrl+A fiziki K-ya keçir), istifadə ssenariləri (paylaşılan kompüter, telefon, rus/ingilis), üç seçim (dəyişiklik yox / yalnız milli hərflər / 6 dəyişmə), nəticələrin başqa dillərə ümumiləşdirilməsi hipotez kimi. Annotasiya 245 söz, PDF 33 səhifə.
 
 ## Düzülüşlər (ANSI, 32 hərf yeri)
 
@@ -301,11 +311,11 @@ Hamısını işə salmaq üçün: `python -X utf8 run_all.py` (`--prep` ilə kor
 - `power_sim.py`: simulyasiya əsaslı güc analizi (20, 24, 26, 28–32-ci tapıntılar). Çıxışlar: `power_sim.csv`, `power_sim_anchor.csv`, `power_model_pred.csv`, `power_model_sim.csv`, `power_min_effect.csv`, `min_effect_basis.csv`, `power_enriched.csv` (~16 dəq), `power_h1_models.csv` və `stimulus_sampling.csv` (~58 dəq), `power_h1_predicted.csv` (29-cu tapıntı, ~15 dəq), `power_sequential.csv` və `sesoi_calibration.csv` (31–32-ci tapıntılar); bütün `power_sim.py` 24.11.2026-da ~2 saat çəkdi.
 - `lmm.py`: H1 üçün çarpaz təsadüfi effektli qarışıq model (REML, lme4 forması). `analyze_study.py` və `power_sim.py` istifadə edir; `tests/test_lmm.py` statsmodels MixedLM ilə tutuşdurur (statsmodels yalnız bu test üçün lazımdır).
 - `reviewer_checks.py`: beşli rəyin yoxlamaları (33-cü tapıntı), ~30 s. Çıxışlar: `cost_a_decomposition.csv`, `cost_a_breakeven.csv`, `greedy_rederived.csv`, `cost_b_alternation.csv`, `cost_c_extra.csv`, `gap_closed_all.csv`, `layout_metrics_extra.csv`, `sfs_top_trigrams.csv`, `sfs_summary.csv`, `qap_bounds.csv`, `class_alternation.csv`.
-- `revision_checks.py`: ikinci beşli rəyin yoxlamaları (36-cı tapıntı), ~1,5 dəq. Çıxışlar: `candidates.csv`, `continuations.csv`, `pusud_matched.csv`, `cost_b_scenarios.csv`, `us_qwerty.csv`. `run_all.py`-də `reviewer_checks`-dən sonra gəlir.
+- `revision_checks.py`: ikinci beşli rəyin və son panelin yoxlamaları (36–37-ci tapıntılar), ~3 dəq. Çıxışlar: `candidates.csv` (milli hərflər daxil), `continuations.csv`, `matched_loads.csv`, `cost_b_scenarios.csv`, `ergonomics.csv`, `us_qwerty.csv`. `run_all.py`-də `reviewer_checks`-dən sonra gəlir.
 - `study_design_checks.py`: H1-in əl alternasiyası ilə qarışıqlığı — real sıfır, SESOI və proqnoz ssenariləri, əsas və kovariatlı model (33-cü tapıntı; `power_sim.py`-dən sonra, 16 nüvədə ~1 saat 56 dəq). Çıxış: `study_design_checks.csv`.
 - `kswap_optimal.py`: ən yaxşı k-dəyişmə axtarışı (12-ci tapıntı). Təxminən 11 dəqiqə çəkir (16 nüvədə, 06.12.2026). Çıxışlar: `kswap_optimal.csv`, `kswap_best6.csv`, `kswap_optimal_layouts.txt`.
 - `analysis.py` həm də `sfb_top_bigrams.csv`-ni yazır: hər düzülüş və korpus üçün ən böyük 10 SFB bigramı. Draft §4.1-dəki `ar 1,82%` və s. buradan gəlir.
-- **`tests/check_paper_numbers.py`**: draft, LaTeX, CLAUDE.md, plan və ön qeydiyyatdakı rəqəmləri `results/` fayllarına qarşı yoxlayır (683 yoxlama, 06.12.2026). Bunlara cədvəllər sətir-sətir, mətn iddiaları və məntiqi iddialar daxildir. `run_all.py`-nin son addımıdır. **Mətndə rəqəm dəyişəndə və ya yeni rəqəm əlavə ediləndə yoxlayıcıya da əlavə et.**
+- **`tests/check_paper_numbers.py`**: draft, LaTeX, CLAUDE.md, plan və ön qeydiyyatdakı rəqəmləri `results/` fayllarına qarşı yoxlayır (707 yoxlama, 06.12.2026). Bunlara cədvəllər sətir-sətir, mətn iddiaları və məntiqi iddialar daxildir. `run_all.py`-nin son addımıdır. **Mətndə rəqəm dəyişəndə və ya yeni rəqəm əlavə ediləndə yoxlayıcıya da əlavə et.**
 
 ## Sənədlər və materiallar
 
@@ -323,7 +333,7 @@ Hamısını işə salmaq üçün: `python -X utf8 run_all.py` (`--prep` ilə kor
   - A və B bigramlarının hamısında yerini dəyişən hərf var. Ona görə müqayisə qrupu M-dir (mətnin 72,43%-i), S deyil: belə olanda tanışsızlıq effekti ayrılır.
 - `keyboards/README.md`: Windows, Linux və macOS üçün quraşdırma təlimatı.
 - `paper/draft.md`: ingiliscə məqalə, **yeganə mənbə mətn** (v0.7, hədəf IJIE; jurnaldan asılı olmayan struktur: Highlights, Declarations, Appendix A/B).
-- `paper/ijie/`: IJIE (Elsevier) versiyası. `build_ijie.py` draft.md-dən yığır (əl ilə redaktə etmə): `manuscript.tex/.pdf` (elsarticle, preprint 12pt, müəllif-il istinadları, elsarticle-harv; 31 səhifə, 35 istinad; fiqurlar mətndə; 9+ sütunlu cədvəllər `\scriptsize`; böyük Ə çevrilmiş və böyüdülmüş `e` ilə çəkilir, çünki T1 şriftində Ə yoxdur), `highlights.txt`, `highlights.docx`, `figures/Figure_1–5.pdf/.tif`, `ijie_submission.zip`; `cover_letter.md`, `submission_notes.md`. `run_all.py` onu yoxlayıcıdan əvvəl işə salır; yoxlayıcı hash ilə draft.md-nin cari halından yığıldığını yoxlayır.
+- `paper/ijie/`: IJIE (Elsevier) versiyası. `build_ijie.py` draft.md-dən yığır (əl ilə redaktə etmə): `manuscript.tex/.pdf` (elsarticle, preprint 12pt, müəllif-il istinadları, elsarticle-harv; 33 səhifə, 37 istinad; fiqurlar mətndə; 9+ sütunlu cədvəllər `\scriptsize`; böyük Ə çevrilmiş və böyüdülmüş `e` ilə çəkilir, çünki T1 şriftində Ə yoxdur), `highlights.txt`, `highlights.docx`, `figures/Figure_1–5.pdf/.tif`, `ijie_submission.zip`; `cover_letter.md`, `submission_notes.md`. `run_all.py` onu yoxlayıcıdan əvvəl işə salır; yoxlayıcı hash ilə draft.md-nin cari halından yığıldığını yoxlayır.
 - `paper/plos/`: PLOS ONE versiyası (arxiv, v0.5 anına aiddir; draft-da "Appendices" adı dəyişdiyi üçün `build_plos.py` artıq işləmir, köməkçi funksiyaları `build_ijie.py` istifadə edir). `build_plos.py` draft.md-dən yığır (əl ilə redaktə etmə): `manuscript.tex/.pdf` (19 səhifə), `figures/Fig1–5.tif`, `S1_Appendix.pdf`, `S2_Appendix.pdf`, `plos_submission.zip`. Şablon: `plos_latex_template.tex`, `plos2025.bst` (PLOS v3.8). `cover_letter.md` və `submission_form.md` (forma bəyanatları, TODO-lar müəllifə). Yoxlayıcı manuscript.tex-in draft.md-nin cari halından yığıldığını hash ilə yoxlayır.
 - `paper/latex/main.tex`: köhnə, qısa IEEE konfrans versiyası (arxiv; 8 səhifə; hədəf deyil). `paper/overleaf_ieee.zip`: onun arxivi.
 - `README.md`, `LICENSE` (kod MIT, data mənbə lisenziyaları ilə), `CITATION.cff`, `.gitignore` (`data/study/` heç vaxt əlavə edilmir).
@@ -365,7 +375,7 @@ Hamısını işə salmaq üçün: `python -X utf8 run_all.py` (`--prep` ilə kor
      - Qeyd: Win11 Notepad-ının avtomatik düzəlişi "azərbaycan" sözünü "Azərbaycan" edir, adi düzülüşdə də. Bu, düzülüşün xətası deyil.
 9. [x] Model SA-nın v1 → v2 dəyişikliyini müəllif təsdiqlədi (04.11.2026). Məqalədə Optimal = v2-dir.
 10. [x] **Ən yaxşı k-dəyişmə** (`kswap_optimal.py`, 12-ci tapıntı). Müəllif QÜERTY+6-nı saxlamağı seçdi. Məqaləyə §4.7 və Table 4 əlavə olundu.
-11. [x] **Rəqəm yoxlayıcısı** (`tests/check_paper_numbers.py`, 06.12.2026-da 683 yoxlama). Tapdığı və düzəldilən səhvlər:
+11. [x] **Rəqəm yoxlayıcısı** (`tests/check_paper_numbers.py`, 06.12.2026-da 707 yoxlama). Tapdığı və düzəldilən səhvlər:
     - "bütün cütləşmiş fərqlər əhəmiyyətlidir" iddiası səhv idi: kitabda QÜERTY+6 − PÜŞUD sol əl fərqi CI [−0,04; 0,04];
     - SFB CI yarım-eni 0,08 deyil, 0,07-dir;
     - ölçülmüş k əyrisinin minimumu şərhdə k=9-dadır, "11 və 12-ci dəyişmələr artırır" ifadəsi dəqiqləşdirildi;

@@ -7,10 +7,13 @@
                           standartlaşdırılmış); 3 korpus
   continuations.csv     — QÜERTY+3-ün ən yaxşı davamları: ilk üç dəyişmənin 6 hərfi yerində qalır, qalan 26 hərf
                           üzərində ən çox 3 əlavə dəyişmə (dəqiq tam sayma, kitab, xərc A və B)
-  pusud_matched.csv     — PÜŞUD-un barmaq və sıra yükləri ilə (hər biri ±1 faiz bəndi) təsadüfi düzülüşlər (MCMC):
-                          SFB və SFB-lərdə sait–samit payı; eyni məhdudiyyətlə SFB-ni minimallaşdıran düzülüş
+  matched_loads.csv     — PÜŞUD, QÜERTY-Az və QÜERTY+6-nın barmaq və sıra yükləri ilə (±1 faiz bəndi) təsadüfi
+                          düzülüşlər (MCMC, 8 zəncir: 4-ü düzülüşdən, 4-ü ən aşağı SFB-li düzülüşdən): SFB, sait–samit
+                          payı; eyni məhdudiyyətlə ən aşağı SFB (8 SA işi, neçəsinin eyni minimuma çatdığı)
   cost_b_scenarios.csv  — xərc B: alternasiya xanaları elə sürüşdürülür ki, alternasiya − eyni əl fərqi Dhakal et al.
-                          (2018) qruplarındakı qiymətlərə bərabər olsun
+                          (2018) qruplarındakı qiymətlərə bərabər olsun; PÜŞUD, QÜERTY+6, eyni əl +6; bərabərləşmə
+  ergonomics.csv        — 8 barmağın yükü, çeçələlər, şəhadətlər, ən yüklü barmaq (5 düzülüş × 3 korpus)
+  candidates.csv-ə əlavə: "milli hərflər (A/B)" — 7 milli hərf öz düymələri arasında (7! = 5040, ingilis hərfləri yerində)
   us_qwerty.csv         — QÜERTY-Az-da ABŞ QWERTY ilə ortaq hərflər və onların yeri
 
 İstifadə: python -X utf8 revision_checks.py   (~15 dəq, 16 nüvədə; tam sayma paraleldir)
@@ -76,6 +79,9 @@ def candidates(S):
     lam, fa = front_a()
     lays = {"QÜERTY+2": qwerty_k(2), "QÜERTY+3": qwerty_k(3), "QÜERTY+6": LAYOUTS["QÜERTY+6"],
             "Eyni əl +6": dc.layouts()["Eyni əl +6"], f"cəbhə A ({lam})": fa, "PÜŞUD": LAYOUTS["PÜŞUD"]}
+    nat, _ = national_best()
+    lays["milli hərflər (A)"] = nat["A"]
+    lays["milli hərflər (B)"] = nat["B"]
     hist = dc.load_hist()[0]
     n, med = dc.medians(hist)
     TC, TN, D = dc.fit_matrix(n, med, dc.N_MIN)[0], dc.fit_practice_neutral(n, med, dc.N_MIN)[0], key_matrix()
@@ -182,7 +188,7 @@ def continuations():
     write("continuations.csv", rows)
 
 
-# ----------------------------------------------------------------------------- PÜŞUD-a bənzər yüklər
+# ----------------------------------------------------------------------- oxşar yüklü düzülüşlər (null)
 def load_vec(p, u):
     fl = np.bincount(FINGER_OF[p], weights=u, minlength=8)
     rl = np.bincount(ROW_OF[p], weights=u, minlength=3)
@@ -196,85 +202,167 @@ def sfb_parts(p, F):
     return 100 * sfb, 100 * vc / sfb if sfb else 0.0
 
 
-def pusud_matched(S):
+def _chain(p0, ok, F, rng, n_keep):
+    """Uniform Metropolis zənciri məhdud çoxluq üzərində (simmetrik cüt dəyişmə; mümkünsüz addım = yerində qal)."""
+    p, acc, tried, out = p0.copy(), 0, 0, []
+    for step in range(BURN + THIN * n_keep):
+        i, j = rng.choice(NL, 2, replace=False)
+        q = p.copy()
+        q[i], q[j] = q[j], q[i]
+        tried += 1
+        if ok(q):
+            p, acc = q, acc + 1
+        if step >= BURN and (step - BURN) % THIN == THIN - 1:
+            out.append(sfb_parts(p, F))
+    return out, acc, tried, p
+
+
+def _sa_min(p0, s0, ok, F, r):
+    p, cur, best = p0.copy(), s0, (s0, p0.copy())
+    for t in range(SA_STEPS):
+        T = 0.5 * (1 - t / SA_STEPS) + 1e-3
+        i, j = r.choice(NL, 2, replace=False)
+        q = p.copy()
+        q[i], q[j] = q[j], q[i]
+        if not ok(q):
+            continue
+        sq = sfb_parts(q, F)[0]
+        if sq <= cur or r.random() < np.exp((cur - sq) / T):
+            p, cur = q, sq
+            if cur < best[0]:
+                best = (cur, p.copy())
+    return best
+
+
+def matched_loads(S):
+    """Hər düzülüşün 8 barmaq və 3 sıra yükü ilə (±TOL) təsadüfi düzülüşlər: SFB və sait–samit payı.
+    Ən aşağı SFB: 8 SA işi (4-ü düzülüşün özündən, 4-ü zəncirin təsadüfi vəziyyətlərindən). Zəncirlər: 4-ü
+    düzülüşdən, 4-ü tapılan ən aşağı SFB-li düzülüşdən başlayır (yığılma yoxlaması: zəncir medianları)."""
     uni, bi = S["kitab"]
     U = sum(uni.values())
     u = np.array([uni.get(ch, 0) / U for ch in LETTERS])
     F = bigram_matrix(bi)
-    p0 = to_perm(LAYOUTS["PÜŞUD"])
-    target = load_vec(p0, u)
-    s0, vc0 = sfb_parts(p0, F)
-    m0 = metrics(LAYOUTS["PÜŞUD"], uni, bi)
-    assert abs(s0 - m0["Eyni barmaq bigram %"]) < 1e-9, (s0, m0["Eyni barmaq bigram %"])
+    rows = []
+    for k, name in enumerate(("PÜŞUD", "QÜERTY-Az", "QÜERTY+6")):
+        p0 = to_perm(LAYOUTS[name])
+        target = load_vec(p0, u)
+        s0, vc0 = sfb_parts(p0, F)
+        assert abs(s0 - metrics(LAYOUTS[name], uni, bi)["Eyni barmaq bigram %"]) < 1e-9
 
-    def ok(p):
-        return bool(np.all(np.abs(load_vec(p, u) - target) <= TOL))
+        def ok(p, target=target):
+            return bool(np.all(np.abs(load_vec(p, u) - target) <= TOL))
 
-    rng = np.random.default_rng(SEED)
-    samples, acc, tried = [], 0, 0
-    for _ in range(N_CHAINS):
-        p = p0.copy()
-        for step in range(BURN + THIN * PER_CHAIN):
-            i, j = rng.choice(NL, 2, replace=False)
-            q = p.copy()
-            q[i], q[j] = q[j], q[i]
-            tried += 1
-            if ok(q):
-                p, acc = q, acc + 1
-            if step >= BURN and (step - BURN) % THIN == THIN - 1:
-                samples.append(sfb_parts(p, F))
-    sf = np.array([s for s, _ in samples])
-    vc = np.array([v for _, v in samples])
-    # SFB-ni minimallaşdıran düzülüş eyni məhdudiyyətlə (SA)
-    best = (s0, vc0, p0)
-    for run in range(SA_RUNS):
-        r = np.random.default_rng(SEED + 1 + run)
-        p, cur = p0.copy(), s0
-        for t in range(SA_STEPS):
-            T = 0.5 * (1 - t / SA_STEPS) + 1e-3
-            i, j = r.choice(NL, 2, replace=False)
-            q = p.copy()
-            q[i], q[j] = q[j], q[i]
-            if not ok(q):
-                continue
-            sq = sfb_parts(q, F)[0]
-            if sq <= cur or r.random() < np.exp((cur - sq) / T):
-                p, cur = q, sq
-                if cur < best[0]:
-                    best = (cur, sfb_parts(p, F)[1], p.copy())
-    lay = to_layout(best[2])
-    rows = [{"nə": "PÜŞUD", "SFB %": round(s0, 2), "SFB-də sait–samit %": round(vc0, 2)},
-            {"nə": f"oxşar yüklü təsadüfi düzülüşlər (n = {len(sf)}; ±{TOL} faiz bəndi, 8 barmaq və 3 sıra; MCMC qəbul {acc / tried:.3f})",
-             "SFB %": round(float(np.median(sf)), 2), "SFB 2.5%": round(float(np.percentile(sf, 2.5)), 2),
-             "SFB 97.5%": round(float(np.percentile(sf, 97.5)), 2),
-             "PÜŞUD-dan yüksək SFB payı %": round(100 * float((sf >= s0).mean()), 2),
-             "SFB-də sait–samit %": round(float(np.median(vc)), 2),
-             "sait–samit 2.5%": round(float(np.percentile(vc, 2.5)), 2), "sait–samit 97.5%": round(float(np.percentile(vc, 97.5)), 2)},
-            {"nə": "oxşar yüklü, SFB minimallaşdırılmış (SA)", "SFB %": round(best[0], 2), "SFB-də sait–samit %": round(best[1], 2),
-             "düzülüş": " / ".join(" ".join(ch for ch, pos in sorted(lay.items(), key=lambda kv: kv[1][1]) if pos[0] == r) for r in (0, 1, 2))}]
-    for r in rows:
-        print("  ".join(f"{k}: {v}" for k, v in r.items()))
-    write("pusud_matched.csv", rows)
+        rng = np.random.default_rng(SEED + 100 * k)
+        # SA başlanğıcları: düzülüşün özü (4) və qısa zəncirin son vəziyyətləri (4)
+        starts = [p0] * 4 + [_chain(p0, ok, F, np.random.default_rng(SEED + 100 * k + 50 + i), 1)[3] for i in range(4)]
+        sa = [_sa_min(st, sfb_parts(st, F)[0], ok, F, np.random.default_rng(SEED + 100 * k + 1 + i)) for i, st in enumerate(starts)]
+        floor, pmin = min(sa, key=lambda x: x[0])
+        hits = sum(1 for s, _ in sa if s - floor < 0.01)
+        chains = [_chain(p0 if c < N_CHAINS // 2 else pmin, ok, F, rng, PER_CHAIN) for c in range(N_CHAINS)]
+        samples = [x for ch in chains for x in ch[0]]
+        acc, tried = sum(ch[1] for ch in chains), sum(ch[2] for ch in chains)
+        sf = np.array([s for s, _ in samples])
+        vc = np.array([v for _, v in samples])
+        med = [float(np.median([s for s, _ in ch[0]])) for ch in chains]
+        lay = to_layout(pmin)
+        rows.append({"düzülüş": name, "SFB %": round(s0, 2), "SFB-də sait–samit %": round(vc0, 2), "n": len(sf),
+                     "MCMC qəbul": round(acc / tried, 3),
+                     "təsadüfi: SFB median %": round(float(np.median(sf)), 2),
+                     "təsadüfi: SFB 2.5%": round(float(np.percentile(sf, 2.5)), 2),
+                     "təsadüfi: SFB 97.5%": round(float(np.percentile(sf, 97.5)), 2),
+                     "düzülüşdən yüksək SFB payı %": round(100 * float((sf >= s0).mean()), 2),
+                     "zəncir medianları: min": round(min(med), 2), "zəncir medianları: max": round(max(med), 2),
+                     "təsadüfi: sait–samit median %": round(float(np.median(vc)), 2),
+                     "təsadüfi: sait–samit 2.5%": round(float(np.percentile(vc, 2.5)), 2),
+                     "təsadüfi: sait–samit 97.5%": round(float(np.percentile(vc, 97.5)), 2),
+                     "ən aşağı SFB (SA) %": round(floor, 2), "ən aşağıya çatan SA işi (8-dən)": hits,
+                     "ən aşağı SFB-li düzülüş": " / ".join(" ".join(ch for ch, pos in sorted(lay.items(), key=lambda kv: kv[1][1]) if pos[0] == r) for r in (0, 1, 2))})
+        print("  ".join(f"{a}: {b}" for a, b in rows[-1].items()))
+    write("matched_loads.csv", rows)
 
 
 # ------------------------------------------------------------------------------- xərc B ssenariləri
 def cost_b_scenarios(S):
+    """Alternasiya xanalarına bərabər sürüşmə δ: alternasiya − eyni əl (orta xana) fərqi d olsun.
+    Hər korpusda iki cüt üçün fərq: PÜŞUD − QÜERTY+6 və eyni əl +6 − QÜERTY+6; bərabərləşmə nöqtələri d ilə."""
+    import dhakal_cost as dc
     D = key_matrix()
     alt = np.array([[hand(pi) != hand(pj) for pj in POS] for pi in POS])
     off = ~np.eye(NL, dtype=bool)
     gap0 = float(D[alt].mean() - D[~alt & off].mean())
+    lays = {"PÜŞUD": LAYOUTS["PÜŞUD"], "QÜERTY+6": LAYOUTS["QÜERTY+6"], "Eyni əl +6": dc.layouts()["Eyni əl +6"]}
+    Fs = {c: bigram_matrix(bi) for c, (uni, bi) in S.items()}
+
+    def diff(c, a, b, d):
+        D2 = D + (d - gap0) * alt
+        return cost(to_perm(lays[a]), Fs[c], D2) - cost(to_perm(lays[b]), Fs[c], D2)
+
     rows = []
-    for label, d in DHAKAL_SCENARIOS:
-        delta = d - gap0
-        D2 = D + delta * alt
-        row = {"ssenari": label, "alternasiya − eyni əl (ms)": d, "alternasiya xanalarına sürüşmə (ms)": round(delta, 1),
+    for label, d in DHAKAL_SCENARIOS + [("fərq yoxdur", 0.0)]:
+        row = {"ssenari": label, "alternasiya − eyni əl (ms)": d, "alternasiya xanalarına sürüşmə (ms)": round(d - gap0, 1),
                "indiki alternasiya − eyni əl (ms)": round(gap0, 1)}
-        for corpus, (uni, bi) in S.items():
-            F = bigram_matrix(bi)
-            row[f"PÜŞUD − QÜERTY+6, {corpus} (ms)"] = round(cost(to_perm(LAYOUTS["PÜŞUD"]), F, D2) - cost(to_perm(LAYOUTS["QÜERTY+6"]), F, D2), 2)
+        for c in S:
+            row[f"PÜŞUD − QÜERTY+6, {c} (ms)"] = round(diff(c, "PÜŞUD", "QÜERTY+6", d), 2)
+            row[f"eyni əl +6 − QÜERTY+6, {c} (ms)"] = round(diff(c, "Eyni əl +6", "QÜERTY+6", d), 2)
+            row[f"eyni əl +6 − PÜŞUD, {c} (ms)"] = round(diff(c, "Eyni əl +6", "PÜŞUD", d), 2)
         rows.append(row)
-        print("  ".join(f"{k}: {v}" for k, v in row.items()))
+        print("  ".join(f"{a}: {b}" for a, b in row.items()))
+    # bərabərləşmə: fərq d-yə görə xəttidir, iki nöqtədən həll olunur
+    be = {"ssenari": "bərabərləşmə (fərq = 0 olan alternasiya − eyni əl, ms)"}
+    for c in S:
+        for a, b, key in (("PÜŞUD", "QÜERTY+6", "PÜŞUD − QÜERTY+6"), ("Eyni əl +6", "QÜERTY+6", "eyni əl +6 − QÜERTY+6")):
+            y0, y1 = diff(c, a, b, 0.0), diff(c, a, b, 10.0)
+            be[f"{key}, {c} (ms)"] = round(-y0 * 10.0 / (y1 - y0), 1)
+    rows.append(be)
+    print(be)
     write("cost_b_scenarios.csv", rows)
+
+
+# ------------------------------------------------------------------------- yalnız milli hərflər
+NATIONAL = "əıöüğçş"
+
+
+def national_best():
+    """7 milli hərf öz QÜERTY-Az düymələri arasında (7! = 5040), ingilis hərfləri yerində; kitab, xərc A və B."""
+    from sa_model import make_cost
+    uni, bi = load_stats(os.path.join(DATA, CORPORA["kitab"]))
+    cfA, F, D = make_cost(uni, bi), bigram_matrix(bi), key_matrix()
+    base = to_perm(QUERTY_AZ)
+    idx = [LETTERS.index(ch) for ch in NATIONAL]
+    best = {"A": (float("inf"), None), "B": (float("inf"), None)}
+    n = 0
+    for perm in itertools.permutations([base[i] for i in idx]):
+        p = base.copy()
+        p[idx] = perm
+        n += 1
+        for m, v in (("A", cfA(p)), ("B", cost(p, F, D))):
+            if v < best[m][0]:
+                best[m] = (v, p.copy())
+    assert n == 5040
+    return {m: to_layout(p) for m, (v, p) in best.items()}, n
+
+
+# ------------------------------------------------------------------------------- erqonomik yüklər
+FNAME = ["sol çeçələ", "sol adsız", "sol orta", "sol şəhadət", "sağ şəhadət", "sağ orta", "sağ adsız", "sağ çeçələ"]
+
+
+def ergonomics(S):
+    import dhakal_cost as dc
+    lays = {"QÜERTY-Az": LAYOUTS["QÜERTY-Az"], "PÜŞUD": LAYOUTS["PÜŞUD"], "QÜERTY+6": LAYOUTS["QÜERTY+6"],
+            "Eyni əl +6": dc.layouts()["Eyni əl +6"], "Optimal": LAYOUTS["Optimal"]}
+    rows = []
+    for c, (uni, bi) in S.items():
+        U = sum(uni.values())
+        for name, lay in lays.items():
+            fl = np.zeros(8)
+            for ch, n in uni.items():
+                fl[finger(lay[ch])] += 100 * n / U
+            row = {"korpus": c, "düzülüş": name}
+            row.update({FNAME[i]: round(float(fl[i]), 2) for i in range(8)})
+            row.update({"çeçələlər %": round(float(fl[0] + fl[7]), 2), "şəhadətlər %": round(float(fl[3] + fl[4]), 2),
+                        "ən yüklü barmaq": FNAME[int(fl.argmax())], "ən yüklü barmaq %": round(float(fl.max()), 2)})
+            rows.append(row)
+    write("ergonomics.csv", rows)
 
 
 # ------------------------------------------------------------------------------------- ABŞ QWERTY
@@ -295,7 +383,8 @@ def main():
     us_qwerty()
     cost_b_scenarios(S)
     candidates(S)
-    pusud_matched(S)
+    ergonomics(S)
+    matched_loads(S)
     continuations()
 
 
