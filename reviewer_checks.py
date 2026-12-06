@@ -13,6 +13,7 @@
                              bigram rolları, ABŞ QWERTY ilə ziddiyyət (yeri fərqli olan ingilis hərflərinin basma payı)
   sfs_top_trigrams.csv     — hər düzülüşdə ən tez-tez rast gələn eyni barmaq skipgramları (kitab)
   qap_bounds.csv           — Gilmore–Lawler aşağı sərhədi: tapılmış ən yaxşı A və B düzülüşlərinin optimallıq boşluğu
+                             (ən yaxşı / sərhəd − 1; optimum ≥ sərhəd olduğu üçün məxrəc sərhəddir)
   sfs_summary.csv          — SFS-lərin mənşəyi: sait–samit–sait payı, ən çox SFS olan barmaq
   class_alternation.csv    — A/B/M/S bigram siniflərində əl alternasiyası QÜERTY-Az və QÜERTY+6-da (H1-in qarışıqlığı)
 İstifadə: python reviewer_checks.py   (16 nüvədə ~5 dəq; dhakal_cost.py, learning_burden.py, sa_measured.py,
@@ -394,9 +395,9 @@ def qap_bounds(S, lays):
     best_b = cost(to_perm(lays["Optimal (B)"]), F, D)
     lb_b = gilmore_lawler(np.zeros((32, 32)), F, Ds)
     rows = [{"xərc": "A (model)", "tapılmış ən yaxşı": round(best_a, 5), "Gilmore–Lawler aşağı sərhədi": round(lb_a, 5),
-             "boşluq % (ən çox)": round(100 * (best_a - lb_a) / best_a, 1)},
+             "boşluq % (ən çox)": round(100 * (best_a - lb_a) / lb_a, 2)},
             {"xərc": "B (ms)", "tapılmış ən yaxşı": round(best_b, 3), "Gilmore–Lawler aşağı sərhədi": round(lb_b, 3),
-             "boşluq % (ən çox)": round(100 * (best_b - lb_b) / best_b, 1)}]
+             "boşluq % (ən çox)": round(100 * (best_b - lb_b) / lb_b, 2)}]
     write("qap_bounds.csv", rows)
 
 

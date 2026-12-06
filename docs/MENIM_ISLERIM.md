@@ -151,6 +151,8 @@ PLOS ONE-da nəşr haqqı (APC) var, siz isə ödənişsiz jurnal istədiniz. On
 3. **Bəyanatları yoxlayın.** Draft-dakı "Declarations" (maraq toqquşması, maliyyə, data, generativ süni intellekt) və "Use of AI tools" bölmələrindəki TODO-ları təsdiqləyin.
 4. **Cover letter.** `paper/ijie/cover_letter.md`: tarixi yazın, oxuyun, PDF-ə çevirin.
 5. ~~**Aykaç-a yazın**~~ Göndərildi (06.12.2026); Aykaç cavab verdi, istədiyi istinad (IEEE Access 2026) əlavə olundu. İstəsəniz göndərişdən sonra əlyazmanı ona göndərə bilərsiniz (oxumağı təklif edib). Ekşioğlu-ya da (İşeri cədvəllərinin repoda saxlanması üçün icazə + 10 uyğunsuz xana) göndərildi. Ekşioğlu-nun cavabını gözləyirik; gələndə Claude-a göstərin.
+5a. **Seçim tarixçəsini təsdiqləyin (ikinci rəydən sonra, 06.12.2026).** Draft-ın Methods bölməsində ("Selection history") yazılıb ki, 6 dəyişmə kitab korpusunda seçilib, amma k = 6 kitab və şərh korpusunun köhnə nüsxəsi təhlil olunandan sonra, əvvəlcədən qayda olmadan təyin edilib; ona görə şərhlərin nəticəsi k = 6 seçiminə təsir etmiş ola bilər. Əgər 6-da dayanmağı şərhlərə baxmazdan əvvəl qərara almısınızsa, Claude-a deyin: cümlə gücləndirilər. Rəyin cavab cədvəli: `docs/review/major_revision_2026-12-06.md`.
+5b. **Göndərişdən dərhal əvvəl yeni release.** Rəydən sonrakı dəyişikliklər v0.7-də yoxdur. Göndərməzdən əvvəl Claude-a deyin, v0.8 release-i yaradılsın (məqalə concept DOI göstərdiyi üçün mətndə dəyişiklik lazım deyil).
 6. **Göndərin.** Elsevier Editorial Manager: `manuscript.pdf`, `highlights.txt`, cover letter; ORCID. Ətraflısı: `paper/ijie/submission_notes.md`.
 7. **İstəyə görə:** preprint-i arXiv-ə qoyun (pulsuzdur, görünürlüyü artırır). Elsevier buna icazə verir, amma jurnalın paylaşma qaydasını yoxlayın.
 

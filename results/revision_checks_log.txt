@@ -1,0 +1,19 @@
+{'ABŞ QWERTY ilə ortaq hərf': 25, 'eyni yerdə': 25, 'W düyməsində': 'ü', 'Azərbaycan əlifbasında olmayan ingilis hərfi': 'w'}
+Yazıldı: results/us_qwerty.csv (1 sətir)
+ssenari: sürətli / təlimli / təlimsiz: 20 ms üstünlük  alternasiya − eyni əl (ms): -20.0  alternasiya xanalarına sürüşmə (ms): 13.8  indiki alternasiya − eyni əl (ms): -33.8  PÜŞUD − QÜERTY+6, kitab (ms): 4.91  PÜŞUD − QÜERTY+6, şərh (ms): 4.04  PÜŞUD − QÜERTY+6, vikipediya (ms): 5.49
+ssenari: sürətli / təlimli / təlimsiz: 5 ms üstünlük  alternasiya − eyni əl (ms): -5.0  alternasiya xanalarına sürüşmə (ms): 28.8  indiki alternasiya − eyni əl (ms): -33.8  PÜŞUD − QÜERTY+6, kitab (ms): 1.84  PÜŞUD − QÜERTY+6, şərh (ms): 0.75  PÜŞUD − QÜERTY+6, vikipediya (ms): 2.68
+ssenari: yavaş: 20 ms geriləmə  alternasiya − eyni əl (ms): 20.0  alternasiya xanalarına sürüşmə (ms): 53.8  indiki alternasiya − eyni əl (ms): -33.8  PÜŞUD − QÜERTY+6, kitab (ms): -3.28  PÜŞUD − QÜERTY+6, şərh (ms): -4.73  PÜŞUD − QÜERTY+6, vikipediya (ms): -1.99
+ssenari: yavaş: 28 ms geriləmə  alternasiya − eyni əl (ms): 28.0  alternasiya xanalarına sürüşmə (ms): 61.8  indiki alternasiya − eyni əl (ms): -33.8  PÜŞUD − QÜERTY+6, kitab (ms): -4.92  PÜŞUD − QÜERTY+6, şərh (ms): -6.48  PÜŞUD − QÜERTY+6, vikipediya (ms): -3.49
+Yazıldı: results/cost_b_scenarios.csv (4 sətir)
+Yazıldı: results/candidates.csv (18 sətir)
+nə: PÜŞUD  SFB %: 14.42  SFB-də sait–samit %: 85.6
+nə: oxşar yüklü təsadüfi düzülüşlər (n = 4000; ±1.0 faiz bəndi, 8 barmaq və 3 sıra; MCMC qəbul 0.150)  SFB %: 17.6  SFB 2.5%: 15.42  SFB 97.5%: 19.88  PÜŞUD-dan yüksək SFB payı %: 99.62  SFB-də sait–samit %: 89.43  sait–samit 2.5%: 84.16  sait–samit 97.5%: 93.7
+nə: oxşar yüklü, SFB minimallaşdırılmış (SA)  SFB %: 11.15  SFB-də sait–samit %: 92.43  düzülüş: ğ ş k n q t o y ü c f p / e s m r ə d a l i v x / j z g ç b u ı h ö
+Yazıldı: results/pusud_matched.csv (3 sətir)
+xərc: A  əlavə dəyişmə: 1  sayılan düzülüş (hamısı, k ≤ 3): 4909125  ən yaxşı davam: 1.5963  acgöz QÜERTY+(3+k): 1.5963  acgöz = ən yaxşı: True  acgözün qazanc payı % (QÜERTY+3-dən): 100.0  ən yaxşı davamda yerini dəyişən hərflər: m ü
+xərc: A  əlavə dəyişmə: 2  sayılan düzülüş (hamısı, k ≤ 3): 4909125  ən yaxşı davam: 1.508  acgöz QÜERTY+(3+k): 1.5184  acgöz = ən yaxşı: False  acgözün qazanc payı % (QÜERTY+3-dən): 94.4  ən yaxşı davamda yerini dəyişən hərflər: e m y ü
+xərc: A  əlavə dəyişmə: 3  sayılan düzülüş (hamısı, k ≤ 3): 4909125  ən yaxşı davam: 1.4347  acgöz QÜERTY+(3+k): 1.4446  acgöz = ən yaxşı: False  acgözün qazanc payı % (QÜERTY+3-dən): 96.2  ən yaxşı davamda yerini dəyişən hərflər: e h i m y ü
+xərc: B  əlavə dəyişmə: 1  sayılan düzülüş (hamısı, k ≤ 3): 4909125  ən yaxşı davam: 155.35  acgöz QÜERTY+(3+k): 156.5  acgöz = ən yaxşı: False  acgözün qazanc payı % (QÜERTY+3-dən): 51.3  ən yaxşı davamda yerini dəyişən hərflər: e l
+xərc: B  əlavə dəyişmə: 2  sayılan düzülüş (hamısı, k ≤ 3): 4909125  ən yaxşı davam: 153.08  acgöz QÜERTY+(3+k): 155.48  acgöz = ən yaxşı: False  acgözün qazanc payı % (QÜERTY+3-dən): 48.2  ən yaxşı davamda yerini dəyişən hərflər: e i l
+xərc: B  əlavə dəyişmə: 3  sayılan düzülüş (hamısı, k ≤ 3): 4909125  ən yaxşı davam: 150.99  acgöz QÜERTY+(3+k): 153.82  acgöz = ən yaxşı: False  acgözün qazanc payı % (QÜERTY+3-dən): 58.0  ən yaxşı davamda yerini dəyişən hərflər: e i l ü ş
+Yazıldı: results/continuations.csv (6 sətir)

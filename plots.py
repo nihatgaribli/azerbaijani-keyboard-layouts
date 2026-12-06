@@ -31,7 +31,7 @@ from kbd_eval import finger, load_stats  # noqa: E402
 FIG = os.path.join(RESULTS, "figures")
 
 # Etiketlər (ingiliscə draft üçün; Azərbaycan dilinə keçmək üçün yalnız bunu dəyiş)
-NAME = {"QÜERTY-Az": "QWERTY-Az", "PÜŞUD": "PÜŞUD", "QÜERTY+6": "QWERTY+6", "Optimal": "Optimal (SA)"}
+NAME = {"QÜERTY-Az": "QWERTY-Az", "PÜŞUD": "PÜŞUD", "QÜERTY+6": "QWERTY+6", "Optimal": "Best found"}
 CORPUS = {"kitab": "Books", "şərh": "Comments", "vikipediya": "Wikipedia"}
 FINGERS = ["L pinky", "L ring", "L middle", "L index", "R index", "R middle", "R ring", "R pinky"]
 COST, SFB = "Xərc (aşağı=yaxşı)", "Eyni barmaq bigram %"

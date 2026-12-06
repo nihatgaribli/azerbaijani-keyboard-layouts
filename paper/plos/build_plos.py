@@ -40,6 +40,7 @@ CITE = {
     ("Karrenbauer", "2014"): "karrenbauer2014", ("Liebowitz", "1990"): "liebowitz1990",
     ("Noyes", "1983"): "noyes1983", ("Osgood", "1949"): "osgood1949",
     ("Aykaç", "2025"): "corpus_comments", ("Aykaç", "2026"): "aykac2026",
+    ("Microsoft", "2024"): "microsoft2024",
 }
 NAMES = sorted({n for n, _ in CITE}, key=len, reverse=True)
 

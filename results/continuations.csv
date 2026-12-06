@@ -1,0 +1,7 @@
+﻿xərc,əlavə dəyişmə,"sayılan düzülüş (hamısı, k ≤ 3)",ən yaxşı davam,acgöz QÜERTY+(3+k),acgöz = ən yaxşı,acgözün qazanc payı % (QÜERTY+3-dən),ən yaxşı davamda yerini dəyişən hərflər
+A,1,4909125,1.5963,1.5963,True,100.0,m ü
+A,2,4909125,1.508,1.5184,False,94.4,e m y ü
+A,3,4909125,1.4347,1.4446,False,96.2,e h i m y ü
+B,1,4909125,155.35,156.5,False,51.3,e l
+B,2,4909125,153.08,155.48,False,48.2,e i l
+B,3,4909125,150.99,153.82,False,58.0,e i l ü ş
