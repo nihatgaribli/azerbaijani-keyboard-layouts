@@ -96,7 +96,7 @@ def fig_kcurve():
             ax.plot(ks, ys, color=COLOR["QÜERTY-Az"], lw=1.6, marker="o", ms=3, mew=0,
                     zorder=3, label="QWERTY-Az + k swaps")
             ax.plot([6], [ys[6]], marker="o", ms=8, color=COLOR["QÜERTY+6"], mec=SURFACE,
-                    mew=1.5, zorder=4, ls="none", label="QWERTY+6 (proposal)")
+                    mew=1.5, zorder=4, ls="none", label="QWERTY+6 (candidate)")
             ax.annotate(f"{ys[6]:.2f}", (6, ys[6]), xytext=(-6, -6) if i == 0 else (0, -12),
                         textcoords="offset points", ha="right" if i == 0 else "center",
                         va="top" if i == 0 else "baseline", fontsize=8, color=INK)
