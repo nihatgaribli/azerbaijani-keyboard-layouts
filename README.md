@@ -4,7 +4,7 @@ Code, data and materials for a corpus-based comparison of Azerbaijani keyboard l
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24887170.svg)](https://doi.org/10.5281/zenodo.24887170) Archived on Zenodo: all versions https://doi.org/10.5281/zenodo.24887170; version 0.7 (journal submission) https://doi.org/10.5281/zenodo.24892363; version 0.6 https://doi.org/10.5281/zenodo.24887171.
 
-The national standard **PÜŞUD** (AZS 495-2010) has a same-finger bigram rate of 14.4% on the book corpus, about twice that of **QWERTY-Az** (7.7%), the default Azerbaijani keyboard in Windows. **QWERTY+6** keeps QWERTY-Az and swaps six letter pairs (`f↔n, a↔k, j↔ə, m↔ü, e↔y, h↔i`). This lowers the same-finger rate to 4.2%.
+The national standard **PÜŞUD** (AZS 495-2010) has a same-finger bigram rate of 14.4% on the book corpus, about twice that of **QWERTY-Az** (7.7%), the default Azerbaijani keyboard in Windows. **QWERTY+6**, a research and simulation candidate rather than a recommended layout, keeps QWERTY-Az and swaps six letter pairs (`f↔n, a↔k, j↔ə, m↔ü, e↔y, h↔i`). This lowers the same-finger rate to 4.2%.
 
 In simulation, QWERTY+6 (a candidate, not a proven best layout) has a lower modelled cost than PÜŞUD on three corpora (books, social-media and e-commerce comments, Wikipedia) under cost model A (a simplified effort model; all 27 penalty-weight settings tested) and under cost model B (hybrid digraph costs of İşeri & Ekşioğlu, 2015: measured same-hand cells, derived alternation cells), the latter only if hand alternation saves at least about 2 ms per bigram. Under cost C (inter-key times from 136M Keystrokes) the two are close with raw English timings; QWERTY+6 is ahead in an exploratory, post hoc frequency-standardised version. Relearning and interference costs have not been measured.
 
@@ -81,10 +81,12 @@ Participant data (`data/study/`) is excluded from the repository.
 | Book corpus (`data/book.txt`) | NijatZeynalov/norvig-s-spell-checker-algorithm-for-azerbaijani-language | GPL-3.0 |
 | Comments (`data/comments.txt`) | evrenaykac/SentimentLabeledComments (Aykaç, 2025; see also Aykaç et al., 2026, IEEE Access, doi:10.1109/ACCESS.2026.3659042), original `.xlsx` | MIT |
 | Wikipedia sample (`data/wiki.txt`, `docs/stimuli/`, `study/typing_test.html`) | wikimedia/wikipedia `20231101.az`; source article of each sentence in `docs/stimuli/sources.csv` | CC BY-SA 4.0 (see `docs/stimuli/README.md`) |
-| Digraph costs (`data/iseri2015_*.txt`) | Transcribed from İşeri & Ekşioğlu (2015), *Int. J. Industrial Ergonomics* 48, 127–138 | Cite the original paper; permission to keep the transcription public has been requested from the authors, and the files will be removed if it is refused |
+| Digraph costs (`data/iseri2015_*.txt`) | Transcribed from İşeri & Ekşioğlu (2015), *Int. J. Industrial Ergonomics* 48, 127–138 | Cite the original paper; permission to keep the transcription public has been requested from the authors (see below) |
 | KBDAZEL definition (`data/raw/KBDAZEL_kbdlayout.info.klc`) | kbdlayout.info export of Windows `kbdazel.dll` | © Microsoft; used as reference |
 
 The corpus files (`data/book.txt`, `data/comments.txt`, `data/wiki.txt`) are not stored in the repository: `data_prep.py` rebuilds them from the pinned sources and verifies their hashes. Only the small reference files (`data/iseri2015_*.txt`, `data/raw/KBDAZEL_kbdlayout.info.klc`, `data/raw/xkb_symbols_az`) are included.
+
+**İşeri–Ekşioğlu files.** If the authors refuse permission, `data/iseri2015_*.txt` will be removed from the repository and from all later releases, and a new Zenodo version will be made. Cost B can then be reproduced by transcribing Table 6 (and Table 3 for variant B′) of the original paper into the same file format; every other result is unaffected. Earlier Zenodo versions (0.6 onwards) that contain the files would be handled through Zenodo support.
 
 The code is released under the MIT licence (`LICENSE`). Data files keep the licences of their sources.
 

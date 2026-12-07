@@ -43,5 +43,5 @@ Fallback journals, all free for the author: *International Journal of Human–Co
 
 ## Third-party material
 
-- **İşeri & Ekşioğlu (2015), Table 6 and Table 3.** The manuscript does not reproduce these tables. It uses the transcribed values for computation (cost B) and cites the paper. The transcription is in the repository (`data/iseri2015_*.txt`); permission to keep it public was requested from M. Ekşioğlu on 6 December 2026. If permission is refused, remove the files from the repository and make a new release; the manuscript itself needs no change.
+- **İşeri & Ekşioğlu (2015), Table 6 and Table 3.** The manuscript does not reproduce these tables. It uses the transcribed values for computation (cost B) and cites the paper. The transcription is in the repository (`data/iseri2015_*.txt`); permission to keep it public was requested from M. Ekşioğlu on 6 December 2026. If permission is refused, remove the files from the repository and from later releases and make a new Zenodo version; cost B then has to be reproduced by transcribing Table 6 (and Table 3 for B′) from the original paper, and earlier Zenodo versions containing the files are handled through Zenodo support (see README, "İşeri–Ekşioğlu files"). The manuscript itself needs no change.
 - **Cover letter date.** `cover_letter.md` keeps `[TODO: date]` on purpose until the submission day.

@@ -1,5 +1,7 @@
 # QÜERTY+6 klaviatura düzülüşü (eksperimental)
 
+> Bu, tədqiqat və simulyasiya namizədidir, tövsiyə olunan və ya standart düzülüş deyil. Onun real yazıda faydası hələ istifadəçi testi ilə yoxlanılmayıb.
+
 Bu düzülüş adi Azərbaycan QÜERTY klaviaturasından yalnız **6 cüt hərf dəyişməsi** ilə fərqlənir:
 
 `f↔n, a↔k, j↔ə, m↔ü, e↔y, h↔i`
