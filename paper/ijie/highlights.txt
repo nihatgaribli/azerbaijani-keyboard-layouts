@@ -1,7 +1,7 @@
 Highlights
 
 • Six letter swaps cut same-finger bigrams on QWERTY-Az from 7.7% to 4.2%.
-• Gains hold on held-out corpora, and under measured costs if alternation helps.
+• Gains hold on held-out corpora, and under hybrid digraph costs if alternation helps.
 • The national standard PÜŞUD nearly doubles same-finger bigrams, to 14.4%.
 • With PÜŞUD's finger loads, the best layout found still has 11% same-finger bigrams.
 • The six swaps still relocate letters that carry 52% of keystrokes.

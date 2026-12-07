@@ -213,6 +213,12 @@ Qeyd: `ə`-nin payı kitabda 9,93%, Vikipediyada 8,96%, sosial şərhlərdə is�
    - **İstifadəçi testi protokolu məqalədən çıxarıldı:** n = 25/40, proqnoz −0,101, real sıfırda 77,7–92,3% rədd, kovariatlı güc — hamısı yalnız plan/ön qeydiyyatda (2-ci məqalə). Məqalədə qısa paraqraf qalır (A bigramları həm barmaq, həm əl dəyişir; test birgə təsiri ölçə bilər). Töhfə 5: "draft materials for a planned user study".
    - Annotasiya 247 söz, PDF 32 səhifə, yoxlayıcı 706.
 
+39. **Beşinci simulyasiya rəyi — Minor Revision (07.12.2026; 4/5 Minor, 1/5 Major; xülasə).** Üç tələb tətbiq olundu (yeni hesablama yoxdur):
+   - **B "hibrid" adlanır** (eyni əl xanaları ölçülüb, alternasiya xanaları törədilib): Methods və Results başlıqları "Cost model B: hybrid digraph costs", Table 7 "modelled ... hybrid", mətndə "measured cost" → "cost B"; annotasiya "hybrid digraph times from seven typists (B)". **Standart C kəşfiyyat xarakterlidir** (annotasiya, nəticələr, müzakirə); model CI-ləri hüceyrə səviyyəlidir, yazanlar arası dəyişkənliyi əhatə etmir (yazıldı).
+   - **Skipgram:** "no measurable penalty" → ingilis məlumatında nöqtəvi qiymət, qeyri-müəyyənlik hesablanmayıb, kiçik cəza istisna edilə bilməz.
+   - **Göndəriş paketi:** "people already use" → "default layout"; README əsas mətnə uyğunlaşdırıldı (namizəd, hibrid B, kəşfiyyat C, revision_checks, İşeri cədvəlləri üçün icazə qeydi); submission_notes-a üçüncü tərəf materialı bölməsi (Table 6 məqalədə təkrarlanmır; icazə istənib) və tarix TODO-sunun qəsdən saxlanması.
+   - Annotasiya 249 söz, PDF 33 səhifə, yoxlayıcı 710.
+
 ## Düzülüşlər (ANSI, 32 hərf yeri)
 
 Sıralar: yuxarı 12 düymə (Q…]), orta 11 düymə (A…'), aşağı 9 düymə (Z….).
@@ -323,7 +329,7 @@ Hamısını işə salmaq üçün: `python -X utf8 run_all.py` (`--prep` ilə kor
 - `study_design_checks.py`: H1-in əl alternasiyası ilə qarışıqlığı — real sıfır, SESOI və proqnoz ssenariləri, əsas və kovariatlı model (33-cü tapıntı; `power_sim.py`-dən sonra, 16 nüvədə ~1 saat 56 dəq). Çıxış: `study_design_checks.csv`.
 - `kswap_optimal.py`: ən yaxşı k-dəyişmə axtarışı (12-ci tapıntı). Təxminən 11 dəqiqə çəkir (16 nüvədə, 06.12.2026). Çıxışlar: `kswap_optimal.csv`, `kswap_best6.csv`, `kswap_optimal_layouts.txt`.
 - `analysis.py` həm də `sfb_top_bigrams.csv`-ni yazır: hər düzülüş və korpus üçün ən böyük 10 SFB bigramı. Draft §4.1-dəki `ar 1,82%` və s. buradan gəlir.
-- **`tests/check_paper_numbers.py`**: draft, LaTeX, CLAUDE.md, plan və ön qeydiyyatdakı rəqəmləri `results/` fayllarına qarşı yoxlayır (706 yoxlama, 07.12.2026). Bunlara cədvəllər sətir-sətir, mətn iddiaları və məntiqi iddialar daxildir. `run_all.py`-nin son addımıdır. **Mətndə rəqəm dəyişəndə və ya yeni rəqəm əlavə ediləndə yoxlayıcıya da əlavə et.**
+- **`tests/check_paper_numbers.py`**: draft, LaTeX, CLAUDE.md, plan və ön qeydiyyatdakı rəqəmləri `results/` fayllarına qarşı yoxlayır (710 yoxlama, 07.12.2026). Bunlara cədvəllər sətir-sətir, mətn iddiaları və məntiqi iddialar daxildir. `run_all.py`-nin son addımıdır. **Mətndə rəqəm dəyişəndə və ya yeni rəqəm əlavə ediləndə yoxlayıcıya da əlavə et.**
 
 ## Sənədlər və materiallar
 
@@ -341,7 +347,7 @@ Hamısını işə salmaq üçün: `python -X utf8 run_all.py` (`--prep` ilə kor
   - A və B bigramlarının hamısında yerini dəyişən hərf var. Ona görə müqayisə qrupu M-dir (mətnin 72,43%-i), S deyil: belə olanda tanışsızlıq effekti ayrılır.
 - `keyboards/README.md`: Windows, Linux və macOS üçün quraşdırma təlimatı.
 - `paper/draft.md`: ingiliscə məqalə, **yeganə mənbə mətn** (v0.7, hədəf IJIE; jurnaldan asılı olmayan struktur: Highlights, Declarations, Appendix A/B).
-- `paper/ijie/`: IJIE (Elsevier) versiyası. `build_ijie.py` draft.md-dən yığır (əl ilə redaktə etmə): `manuscript.tex/.pdf` (elsarticle, preprint 12pt, müəllif-il istinadları, elsarticle-harv; 32 səhifə, 37 istinad; fiqurlar mətndə; 9+ sütunlu cədvəllər `\scriptsize`; böyük Ə çevrilmiş və böyüdülmüş `e` ilə çəkilir, çünki T1 şriftində Ə yoxdur), `highlights.txt`, `highlights.docx`, `figures/Figure_1–5.pdf/.tif`, `ijie_submission.zip`; `cover_letter.md`, `submission_notes.md`. `run_all.py` onu yoxlayıcıdan əvvəl işə salır; yoxlayıcı hash ilə draft.md-nin cari halından yığıldığını yoxlayır.
+- `paper/ijie/`: IJIE (Elsevier) versiyası. `build_ijie.py` draft.md-dən yığır (əl ilə redaktə etmə): `manuscript.tex/.pdf` (elsarticle, preprint 12pt, müəllif-il istinadları, elsarticle-harv; 33 səhifə, 37 istinad; fiqurlar mətndə; 9+ sütunlu cədvəllər `\scriptsize`; böyük Ə çevrilmiş və böyüdülmüş `e` ilə çəkilir, çünki T1 şriftində Ə yoxdur), `highlights.txt`, `highlights.docx`, `figures/Figure_1–5.pdf/.tif`, `ijie_submission.zip`; `cover_letter.md`, `submission_notes.md`. `run_all.py` onu yoxlayıcıdan əvvəl işə salır; yoxlayıcı hash ilə draft.md-nin cari halından yığıldığını yoxlayır.
 - `paper/plos/`: PLOS ONE versiyası (arxiv, v0.5 anına aiddir; draft-da "Appendices" adı dəyişdiyi üçün `build_plos.py` artıq işləmir, köməkçi funksiyaları `build_ijie.py` istifadə edir). `build_plos.py` draft.md-dən yığır (əl ilə redaktə etmə): `manuscript.tex/.pdf` (19 səhifə), `figures/Fig1–5.tif`, `S1_Appendix.pdf`, `S2_Appendix.pdf`, `plos_submission.zip`. Şablon: `plos_latex_template.tex`, `plos2025.bst` (PLOS v3.8). `cover_letter.md` və `submission_form.md` (forma bəyanatları, TODO-lar müəllifə). Yoxlayıcı manuscript.tex-in draft.md-nin cari halından yığıldığını hash ilə yoxlayır.
 - `paper/latex/main.tex`: köhnə, qısa IEEE konfrans versiyası (arxiv; 8 səhifə; hədəf deyil). `paper/overleaf_ieee.zip`: onun arxivi.
 - `README.md`, `LICENSE` (kod MIT, data mənbə lisenziyaları ilə), `CITATION.cff`, `.gitignore` (`data/study/` heç vaxt əlavə edilmir).
@@ -383,7 +389,7 @@ Hamısını işə salmaq üçün: `python -X utf8 run_all.py` (`--prep` ilə kor
      - Qeyd: Win11 Notepad-ının avtomatik düzəlişi "azərbaycan" sözünü "Azərbaycan" edir, adi düzülüşdə də. Bu, düzülüşün xətası deyil.
 9. [x] Model SA-nın v1 → v2 dəyişikliyini müəllif təsdiqlədi (04.11.2026). Məqalədə Optimal = v2-dir.
 10. [x] **Ən yaxşı k-dəyişmə** (`kswap_optimal.py`, 12-ci tapıntı). Müəllif QÜERTY+6-nı saxlamağı seçdi. Məqaləyə §4.7 və Table 4 əlavə olundu.
-11. [x] **Rəqəm yoxlayıcısı** (`tests/check_paper_numbers.py`, 07.12.2026-da 706 yoxlama). Tapdığı və düzəldilən səhvlər:
+11. [x] **Rəqəm yoxlayıcısı** (`tests/check_paper_numbers.py`, 07.12.2026-da 710 yoxlama). Tapdığı və düzəldilən səhvlər:
     - "bütün cütləşmiş fərqlər əhəmiyyətlidir" iddiası səhv idi: kitabda QÜERTY+6 − PÜŞUD sol əl fərqi CI [−0,04; 0,04];
     - SFB CI yarım-eni 0,08 deyil, 0,07-dir;
     - ölçülmüş k əyrisinin minimumu şərhdə k=9-dadır, "11 və 12-ci dəyişmələr artırır" ifadəsi dəqiqləşdirildi;

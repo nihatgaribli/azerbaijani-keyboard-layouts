@@ -23,7 +23,7 @@ Everything is also in `ijie_submission.zip`.
 
 ## What the manuscript already meets
 
-- Abstract 245 words (limit 250); 6 keywords (1–7); highlights 5 × ≤ 85 characters.
+- Abstract 249 words (limit 250); 6 keywords (1–7); highlights 5 × ≤ 85 characters.
 - Numbered sections; cross-references by number (Section 3.1.2, …); numbered display equations.
 - Tables cited and numbered, captions above, no vertical rules; appendix table numbered A.1.
 - Figures cited and numbered, captions with title and description; text in figures Arial, at least 8 pt.
@@ -40,3 +40,8 @@ Everything is also in `ijie_submission.zip`.
 4. Y. E. Aykaç replied (6 December 2026): the use is fine; the citation he asked for is in the paper. He offered to read the manuscript. The reply from M. Ekşioğlu (tables) can come after submission; if Ekşioğlu objects, remove the tables from the repository.
 
 Fallback journals, all free for the author: *International Journal of Human–Computer Interaction*, *Behaviour & Information Technology*, *International Journal on Artificial Intelligence Tools*, *Hittite Journal of Science and Engineering* (diamond open access).
+
+## Third-party material
+
+- **İşeri & Ekşioğlu (2015), Table 6 and Table 3.** The manuscript does not reproduce these tables. It uses the transcribed values for computation (cost B) and cites the paper. The transcription is in the repository (`data/iseri2015_*.txt`); permission to keep it public was requested from M. Ekşioğlu on 6 December 2026. If permission is refused, remove the files from the repository and make a new release; the manuscript itself needs no change.
+- **Cover letter date.** `cover_letter.md` keeps `[TODO: date]` on purpose until the submission day.

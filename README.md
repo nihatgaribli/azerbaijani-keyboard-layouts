@@ -4,11 +4,11 @@ Code, data and materials for a corpus-based comparison of Azerbaijani keyboard l
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24887170.svg)](https://doi.org/10.5281/zenodo.24887170) Archived on Zenodo: all versions https://doi.org/10.5281/zenodo.24887170; version 0.7 (journal submission) https://doi.org/10.5281/zenodo.24892363; version 0.6 https://doi.org/10.5281/zenodo.24887171.
 
-The national standard **PÜŞUD** (AZS 495-2010) has a same-finger bigram rate of 14.4% on the book corpus, about twice that of the common **QWERTY-Az** layout (7.7%). **QWERTY+6** keeps QWERTY-Az and swaps six letter pairs (`f↔n, a↔k, j↔ə, m↔ü, e↔y, h↔i`). This lowers the same-finger rate to 4.2%.
+The national standard **PÜŞUD** (AZS 495-2010) has a same-finger bigram rate of 14.4% on the book corpus, about twice that of **QWERTY-Az** (7.7%), the default Azerbaijani keyboard in Windows. **QWERTY+6** keeps QWERTY-Az and swaps six letter pairs (`f↔n, a↔k, j↔ə, m↔ü, e↔y, h↔i`). This lowers the same-finger rate to 4.2%.
 
-QWERTY+6 outperforms PÜŞUD on three corpora (books, social-media and e-commerce comments, Wikipedia) under cost models A (a simplified effort model) and B (the measured digraph costs of İşeri & Ekşioğlu, 2015); under cost C (inter-key times from 136M Keystrokes) the two are close until English typing practice is removed by a post hoc adjustment. The ranking holds for all 27 penalty-weight settings tested.
+In simulation, QWERTY+6 (a candidate, not a proven best layout) has a lower modelled cost than PÜŞUD on three corpora (books, social-media and e-commerce comments, Wikipedia) under cost model A (a simplified effort model; all 27 penalty-weight settings tested) and under cost model B (hybrid digraph costs of İşeri & Ekşioğlu, 2015: measured same-hand cells, derived alternation cells), the latter only if hand alternation saves at least about 2 ms per bigram. Under cost C (inter-key times from 136M Keystrokes) the two are close with raw English timings; QWERTY+6 is ahead in an exploratory, post hoc frequency-standardised version. Relearning and interference costs have not been measured.
 
-Paper: [`paper/draft.md`](paper/draft.md) (master text, PLOS ONE structure). The journal version for the *International Journal of Industrial Ergonomics* (Elsevier, elsarticle) is built from it by `paper/ijie/build_ijie.py` into [`paper/ijie/`](paper/ijie/); an earlier PLOS ONE build is archived in [`paper/plos/`](paper/plos/). An earlier, shorter IEEE conference version is archived in [`paper/latex/`](paper/latex/).
+Paper: *A few letter swaps for the Azerbaijani keyboard: A corpus-based simulation of gains, relearning burden, and comparison with the national standard*; master text [`paper/draft.md`](paper/draft.md). The journal version for the *International Journal of Industrial Ergonomics* (Elsevier, elsarticle) is built from it by `paper/ijie/build_ijie.py` into [`paper/ijie/`](paper/ijie/); an earlier PLOS ONE build is archived in [`paper/plos/`](paper/plos/). An earlier, shorter IEEE conference version is archived in [`paper/latex/`](paper/latex/).
 
 ## Reproduce
 
@@ -30,16 +30,16 @@ python -X utf8 run_all.py --prep
 | `kcurve.py` | Computes the k-swap curve (greedy swaps chosen on books) |
 | `sensitivity.py` | Tests 27 penalty-weight settings |
 | `bootstrap.py` | Computes bootstrap 95% CIs (paired) |
-| `measured_cost.py` | Evaluates the layouts under the İşeri–Ekşioğlu measured digraph costs |
+| `measured_cost.py` | Evaluates the layouts under the İşeri–Ekşioğlu hybrid digraph costs (cost B) |
 | `sa_measured.py`, `sa_model.py` | Finds best-known optima (SA + 2-opt, verified by ILS) |
 | `kswap_optimal.py` | Finds the best layout within k swaps of QWERTY-Az (exhaustive for k ≤ 3, ILS up to 12) |
 | `robustness.py` | Perturbs both cost models (1,000 draws per setting), measures their agreement, and computes the keystroke share of moved letters |
 | `pareto.py` | Pareto front of cost against the share of relocated keystrokes (cost A and cost B) |
 | `trigram_metrics.py` | Trigram statistics: same-finger skipgrams, rolls, redirects; skipgram-penalty sensitivity |
-| `dhakal_cost.py` | Cost model C from the 136M Keystrokes data (Dhakal et al., 2018): raw and practice-adjusted inter-key times, filling-rule sensitivity, stratified check |
+| `dhakal_cost.py` | Cost model C from the 136M Keystrokes data (Dhakal et al., 2018): raw and frequency-standardised inter-key times, filling-rule sensitivity, stratified check |
 | `power_sim.py` | Simulation-based power analysis of the user study: empirical anchor for the same-finger slowdown, the mixed-model test with practice and baseline data, and the two-stage sequential design (`power_sequential.csv`, `sesoi_calibration.csv`) |
 | `lmm.py` | Crossed random-effects mixed model (REML) for the primary user-study test; checked against statsmodels by `tests/test_lmm.py` |
-| `learning_burden.py` | Relearning burden relative to QWERTY-Az (relocated keystrokes, same finger / same hand / other hand, displacement) for the greedy and same-hand swap sequences, PÜŞUD and Optimal; robustness of the same-hand alternative |
+| `learning_burden.py` | Relearning burden relative to QWERTY-Az (relocated keystrokes, same finger / same hand / other hand, displacement) for the greedy and same-hand swap sequences, PÜŞUD and the best-found layout; robustness of the same-hand alternative |
 | `pusud_original.py` | Compares with PÜŞUD's original design (Abbasov et al., 2009): checks that its Fig. 1 matches KBDAZST, the vowel–consonant share of PÜŞUD's same-finger bigrams, and all layouts with the original *lər*/*lar* suffix keys |
 | `plots.py` | Draws the figures |
 | `power_analysis.py`, `make_stimuli.py`, `make_baseline_block.py` | Prepare the user study: initial power analysis (superseded), stimulus sets, and the session-0 baseline block |
@@ -48,6 +48,7 @@ python -X utf8 run_all.py --prep
 | `make_typing_test.py` | Builds the typing-test app |
 | `analyze_study.py` | Analyses the user-study data |
 | `reviewer_checks.py` | Checks requested by the simulated five-reviewer panel: cost decompositions and break-even points, re-derived greedy swaps, cost-C variants, QAP lower bounds, extra layout metrics, hand alternation of the study's bigram classes |
+| `revision_checks.py` | Checks requested by the later simulated review rounds: candidate layouts (QWERTY+2/+3/+6, same-hand +6, Pareto front point, national letters only), exhaustive continuations of QWERTY+3, random layouts with matched finger and row loads, cost-B alternation scenarios, finger loads, letters shared with US QWERTY |
 | `study_design_checks.py` | Simulates the user study under a realistic null (hand alternation without a same-finger cost) with and without covariates |
 | `paper/ijie/build_ijie.py` | Builds the journal manuscript (elsarticle LaTeX, PDF), highlights and figure files from `paper/draft.md` |
 | `tests/check_paper_numbers.py` | Checks every number in the paper against `results/` (last step of `run_all.py`) |
@@ -80,7 +81,7 @@ Participant data (`data/study/`) is excluded from the repository.
 | Book corpus (`data/book.txt`) | NijatZeynalov/norvig-s-spell-checker-algorithm-for-azerbaijani-language | GPL-3.0 |
 | Comments (`data/comments.txt`) | evrenaykac/SentimentLabeledComments (Aykaç, 2025; see also Aykaç et al., 2026, IEEE Access, doi:10.1109/ACCESS.2026.3659042), original `.xlsx` | MIT |
 | Wikipedia sample (`data/wiki.txt`, `docs/stimuli/`, `study/typing_test.html`) | wikimedia/wikipedia `20231101.az`; source article of each sentence in `docs/stimuli/sources.csv` | CC BY-SA 4.0 (see `docs/stimuli/README.md`) |
-| Digraph costs (`data/iseri2015_*.txt`) | Transcribed from İşeri & Ekşioğlu (2015), *Int. J. Industrial Ergonomics* 48, 127–138 | Cite the original paper |
+| Digraph costs (`data/iseri2015_*.txt`) | Transcribed from İşeri & Ekşioğlu (2015), *Int. J. Industrial Ergonomics* 48, 127–138 | Cite the original paper; permission to keep the transcription public has been requested from the authors, and the files will be removed if it is refused |
 | KBDAZEL definition (`data/raw/KBDAZEL_kbdlayout.info.klc`) | kbdlayout.info export of Windows `kbdazel.dll` | © Microsoft; used as reference |
 
 The corpus files (`data/book.txt`, `data/comments.txt`, `data/wiki.txt`) are not stored in the repository: `data_prep.py` rebuilds them from the pinned sources and verifies their hashes. Only the small reference files (`data/iseri2015_*.txt`, `data/raw/KBDAZEL_kbdlayout.info.klc`, `data/raw/xkb_symbols_az`) are included.
