@@ -359,7 +359,9 @@ def ergonomics(S):
                 fl[finger(lay[ch])] += 100 * n / U
             row = {"korpus": c, "düzülüş": name}
             row.update({FNAME[i]: round(float(fl[i]), 2) for i in range(8)})
+            stretch = sum(n for ch, n in uni.items() if lay[ch] in ((0, 10), (0, 11), (1, 10))) * 100 / U
             row.update({"çeçələlər %": round(float(fl[0] + fl[7]), 2), "şəhadətlər %": round(float(fl[3] + fl[4]), 2),
+                        "uzanma düymələri ([ ] ') %": round(float(stretch), 2),
                         "ən yüklü barmaq": FNAME[int(fl.argmax())], "ən yüklü barmaq %": round(float(fl.max()), 2)})
             rows.append(row)
     write("ergonomics.csv", rows)
@@ -386,6 +388,88 @@ def main():
     ergonomics(S)
     matched_loads(S)
     continuations()
+    c_count_fill(S)
+    cost_b_scenarios_layouts(S)
+    matched_tolerance(S)
+
+
+
+# ------------------------------------------------- yeddinci tur: C-nin tezliyə uyğun doldurulması
+def c_count_fill(S):
+    """Xam C-də n < N_MIN xanalar adətən tezlikdən asılı olmayan modellə doldurulur. Burada log(n) əmsallı model
+    (fit_practice_neutral ilə eyni uyğunlaşdırma) hər xananı öz sayı ilə proqnozlaşdırır: (a) öz n-i ilə
+    (uyğunlaşdırma aralığından aşağı ekstrapolyasiya), (b) n-i N_MIN-dən aşağı salmadan (ehtiyatlı)."""
+    import dhakal_cost as dc
+    hist = dc.load_hist()[0]
+    n, med = dc.medians(hist)
+    X = dc.design()
+    obs = n >= dc.N_MIN
+    Xf = np.concatenate([X, np.log(np.maximum(n, 1))[..., None]], axis=2)
+    w = np.sqrt(np.minimum(n[obs], dc.W_CAP))
+    coef, *_ = np.linalg.lstsq(Xf[obs] * w[:, None], np.log(med[obs]) * w, rcond=None)
+    TC = dc.fit_matrix(n, med, dc.N_MIN)[0]
+    mats = {"xam C (indiki)": TC}
+    for label, cnt in (("tezliyə uyğun, öz n", np.maximum(n, 1)), ("tezliyə uyğun, n ≥ N_MIN", np.maximum(n, dc.N_MIN))):
+        Xg = Xf.copy()
+        Xg[..., -1] = np.log(cnt)
+        mats[label] = np.where(obs, med, np.exp(Xg @ coef))
+    lays = {"QÜERTY-Az": LAYOUTS["QÜERTY-Az"], "PÜŞUD": LAYOUTS["PÜŞUD"], "QÜERTY+3": qwerty_k(3), "QÜERTY+6": LAYOUTS["QÜERTY+6"],
+            "Eyni əl +6": dc.layouts()["Eyni əl +6"], "Optimal": LAYOUTS["Optimal"]}
+    rows = []
+    for c, (uni, bi) in S.items():
+        F = bigram_matrix(bi)
+        for label, M in mats.items():
+            row = {"korpus": c, "variant": label}
+            row.update({f"{k} (ms)": round(cost(to_perm(L), F, M), 2) for k, L in lays.items()})
+            rows.append(row)
+            print("  ".join(f"{a}: {b}" for a, b in row.items()))
+    write("cost_c_countfill.csv", rows)
+
+
+def cost_b_scenarios_layouts(S):
+    """B ssenarilərində düzülüşlərin mütləq xərci (ms): QÜERTY-Az, PÜŞUD, QÜERTY+3, QÜERTY+6, eyni əl +6."""
+    import dhakal_cost as dc
+    D = key_matrix()
+    alt = np.array([[hand(pi) != hand(pj) for pj in POS] for pi in POS])
+    off = ~np.eye(NL, dtype=bool)
+    gap0 = float(D[alt].mean() - D[~alt & off].mean())
+    lays = {"QÜERTY-Az": LAYOUTS["QÜERTY-Az"], "PÜŞUD": LAYOUTS["PÜŞUD"], "QÜERTY+3": qwerty_k(3), "QÜERTY+6": LAYOUTS["QÜERTY+6"],
+            "Eyni əl +6": dc.layouts()["Eyni əl +6"]}
+    rows = []
+    for label, d in [("transkripsiya olunmuş B", gap0)] + DHAKAL_SCENARIOS + [("fərq yoxdur", 0.0)]:
+        D2 = D + (d - gap0) * alt
+        for c, (uni, bi) in S.items():
+            F = bigram_matrix(bi)
+            row = {"ssenari": label, "alternasiya − eyni əl (ms)": round(d, 1), "korpus": c}
+            row.update({f"{k} (ms)": round(cost(to_perm(L), F, D2), 2) for k, L in lays.items()})
+            rows.append(row)
+    write("cost_b_scenarios_layouts.csv", rows)
+
+
+def matched_tolerance(S):
+    """PÜŞUD üçün yük tolerantlığına həssaslıq: ±0,5, ±1, ±2 faiz bəndi. Hər biri üçün 4 zəncir × 250 nümunə
+    (median SFB) və 4 SA işi (ən aşağı SFB)."""
+    global TOL
+    uni, bi = S["kitab"]
+    U = sum(uni.values())
+    u = np.array([uni.get(ch, 0) / U for ch in LETTERS])
+    F = bigram_matrix(bi)
+    p0 = to_perm(LAYOUTS["PÜŞUD"])
+    target = load_vec(p0, u)
+    s0 = sfb_parts(p0, F)[0]
+    rows = []
+    for tol in (0.5, 1.0, 2.0):
+        def ok(p, tol=tol):
+            return bool(np.all(np.abs(load_vec(p, u) - target) <= tol))
+        rng = np.random.default_rng(SEED + 7)
+        ch = [_chain(p0, ok, F, rng, 250) for _ in range(4)]
+        sf = np.array([x for c in ch for x, _ in c[0]])
+        sa = [_sa_min(p0, s0, ok, F, np.random.default_rng(SEED + 70 + i)) for i in range(4)]
+        rows.append({"tolerantlıq (faiz bəndi)": tol, "təsadüfi: SFB median %": round(float(np.median(sf)), 2),
+                     "PÜŞUD-dan yüksək SFB payı %": round(100 * float((sf >= s0).mean()), 2),
+                     "ən aşağı SFB (SA, 4 iş) %": round(min(x for x, _ in sa), 2), "n": len(sf)})
+        print(rows[-1])
+    write("matched_tolerance.csv", rows)
 
 
 if __name__ == "__main__":

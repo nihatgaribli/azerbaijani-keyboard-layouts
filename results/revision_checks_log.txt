@@ -20,7 +20,22 @@ xərc: B  əlavə dəyişmə: 1  sayılan düzülüş (hamısı, k ≤ 3): 49091
 xərc: B  əlavə dəyişmə: 2  sayılan düzülüş (hamısı, k ≤ 3): 4909125  ən yaxşı davam: 153.08  acgöz QÜERTY+(3+k): 155.48  acgöz = ən yaxşı: False  acgözün qazanc payı % (QÜERTY+3-dən): 48.2  ən yaxşı davamda yerini dəyişən hərflər: e i l
 xərc: B  əlavə dəyişmə: 3  sayılan düzülüş (hamısı, k ≤ 3): 4909125  ən yaxşı davam: 150.99  acgöz QÜERTY+(3+k): 153.82  acgöz = ən yaxşı: False  acgözün qazanc payı % (QÜERTY+3-dən): 58.0  ən yaxşı davamda yerini dəyişən hərflər: e i l ü ş
 Yazıldı: results/continuations.csv (6 sətir)
+korpus: kitab  variant: xam C (indiki)  QÜERTY-Az (ms): 190.86  PÜŞUD (ms): 182.9  QÜERTY+3 (ms): 181.86  QÜERTY+6 (ms): 185.14  Eyni əl +6 (ms): 191.05  Optimal (ms): 174.37
+korpus: kitab  variant: tezliyə uyğun, öz n  QÜERTY-Az (ms): 204.15  PÜŞUD (ms): 200.88  QÜERTY+3 (ms): 206.05  QÜERTY+6 (ms): 209.32  Eyni əl +6 (ms): 212.83  Optimal (ms): 197.03
+korpus: kitab  variant: tezliyə uyğun, n ≥ N_MIN  QÜERTY-Az (ms): 197.54  PÜŞUD (ms): 194.4  QÜERTY+3 (ms): 195.97  QÜERTY+6 (ms): 198.95  Eyni əl +6 (ms): 202.67  Optimal (ms): 188.21
+korpus: şərh  variant: xam C (indiki)  QÜERTY-Az (ms): 185.1  PÜŞUD (ms): 184.69  QÜERTY+3 (ms): 179.11  QÜERTY+6 (ms): 184.09  Eyni əl +6 (ms): 188.9  Optimal (ms): 174.41
+korpus: şərh  variant: tezliyə uyğun, öz n  QÜERTY-Az (ms): 195.43  PÜŞUD (ms): 200.35  QÜERTY+3 (ms): 199.52  QÜERTY+6 (ms): 204.86  Eyni əl +6 (ms): 207.26  Optimal (ms): 194.63
+korpus: şərh  variant: tezliyə uyğun, n ≥ N_MIN  QÜERTY-Az (ms): 189.74  PÜŞUD (ms): 194.73  QÜERTY+3 (ms): 190.7  QÜERTY+6 (ms): 195.51  Eyni əl +6 (ms): 198.72  Optimal (ms): 186.65
+korpus: vikipediya  variant: xam C (indiki)  QÜERTY-Az (ms): 185.6  PÜŞUD (ms): 182.08  QÜERTY+3 (ms): 178.89  QÜERTY+6 (ms): 182.62  Eyni əl +6 (ms): 190.43  Optimal (ms): 174.12
+korpus: vikipediya  variant: tezliyə uyğun, öz n  QÜERTY-Az (ms): 197.63  PÜŞUD (ms): 200.78  QÜERTY+3 (ms): 200.11  QÜERTY+6 (ms): 204.28  Eyni əl +6 (ms): 210.63  Optimal (ms): 195.86
+korpus: vikipediya  variant: tezliyə uyğun, n ≥ N_MIN  QÜERTY-Az (ms): 192.01  PÜŞUD (ms): 194.18  QÜERTY+3 (ms): 191.37  QÜERTY+6 (ms): 195.29  Eyni əl +6 (ms): 201.35  Optimal (ms): 187.18
+Yazıldı: results/cost_c_countfill.csv (9 sətir)
+Yazıldı: results/cost_b_scenarios_layouts.csv (18 sətir)
+{'tolerantlıq (faiz bəndi)': 0.5, 'təsadüfi: SFB median %': 17.82, 'PÜŞUD-dan yüksək SFB payı %': 100.0, 'ən aşağı SFB (SA, 4 iş) %': 12.97, 'n': 1000}
+{'tolerantlıq (faiz bəndi)': 1.0, 'təsadüfi: SFB median %': 17.59, 'PÜŞUD-dan yüksək SFB payı %': 99.8, 'ən aşağı SFB (SA, 4 iş) %': 11.18, 'n': 1000}
+{'tolerantlıq (faiz bəndi)': 2.0, 'təsadüfi: SFB median %': 15.14, 'PÜŞUD-dan yüksək SFB payı %': 62.2, 'ən aşağı SFB (SA, 4 iş) %': 2.0, 'n': 1000}
+Yazıldı: results/matched_tolerance.csv (3 sətir)
 
-real	3m5.282s
-user	0m0.000s
+real	4m23.984s
+user	0m0.015s
 sys	0m0.015s

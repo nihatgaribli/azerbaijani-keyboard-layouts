@@ -139,10 +139,12 @@ for c, tex_name, u in [("kitab", "Books", "sent."), ("şərh", "Comments", "comm
     table("Korpus cədvəli", "tex", r"\label{tab:corpora}", tex_name,
           [f"{units[c]:,}", f"{int(CS[c]['hərf']):,}", f"{int(CS[c]['bigram']):,}"])
 mil = {c: f(int(CS[c]["hərf"]) / 1e6, 1) for c in CORP}
-need("Korpus həcmi (annotasiya)", f"books ({mil['kitab']} M letters)", "md", "tex")
-need("Korpus həcmi (annotasiya)", f"commerce comments ({mil['şərh']} M)", "md")
+need("Korpus həcmi (annotasiya)", f"books ({mil['kitab']} M letters)", "tex")
+need("Korpus həcmi (annotasiya, md)", f"books, {mil['kitab']} M letters", "md")
+need("Korpus həcmi (annotasiya)", f"commerce comments, {mil['şərh']} M", "md")
 need("Korpus həcmi (annotasiya, tex)", f"e-commerce ({mil['şərh']} M)", "tex")
-need("Korpus həcmi (annotasiya)", f"Wikipedia ({mil['vikipediya']} M)", "md", "tex")
+need("Korpus həcmi (annotasiya)", f"Wikipedia ({mil['vikipediya']} M)", "tex")
+need("Korpus həcmi (annotasiya, md)", f"Wikipedia, {mil['vikipediya']} M)", "md")
 
 # ---------------------------------------------------------------- 2. Cədvəl 1 (kitab)
 T1 = [("Orta sıra %", "Home row %", "Home row \\%"), ("Yuxarı sıra %", "Top row %", "Top row \\%"),
@@ -178,7 +180,8 @@ for m, lab in AZ.items():
 # ---------------------------------------------------------------- 3. Annotasiya və 4.1
 fl = FL["PÜŞUD"]
 idx = float(fl["L index"]) + float(fl["R index"])
-need("PÜŞUD şəhadət barmaqları", f"places {f(idx, 0)}% of keystrokes", "md", "tex")
+need("PÜŞUD şəhadət barmaqları", f"places {f(idx, 0)}% of keystrokes", "tex")
+need("PÜŞUD şəhadət barmaqları (md)", f"PÜŞUD's finger loads, {f(idx, 0)}% on the index fingers", "md")
 need("SFB PÜŞUD / QÜERTY-Az (annotasiya)",
      f"{f(LONG[('kitab', 'PÜŞUD', SFB)], 1)}% of its within-word bigrams", "tex")
 need("SFB PÜŞUD (annotasiya, md)", f"PÜŞUD {f(LONG[('kitab', 'PÜŞUD', SFB)], 1)}%", "md")
@@ -193,9 +196,11 @@ absent("Köhnə iddia: əksər yazanlar (annotasiya)", "Most Azerbaijani typists
 need("SFB və alternasiya QÜERTY+6 (annotasiya)",
      f"to {f(LONG[('kitab', 'QÜERTY+6', SFB)], 1)}% and raises hand alternation from "
      f"{f(LONG[('kitab', 'QÜERTY-Az', 'Əl alternasiyası %')], 0)}% to "
-     f"{f(LONG[('kitab', 'QÜERTY+6', 'Əl alternasiyası %')], 0)}%", "md", "tex")
+     f"{f(LONG[('kitab', 'QÜERTY+6', 'Əl alternasiyası %')], 0)}%", "tex")
+need("Annotasiya: SFB və çeçələ (md)", f"cut same-finger bigrams to {f(LONG[('kitab', 'QÜERTY+6', SFB)], 1)}% and little-finger load to "
+     f"{f(LONG[('kitab', 'QÜERTY+6', 'Çeçələ barmaqlar %')], 0)}%", "md")
 need("Ölçülmüş xərc (annotasiya)",
-     f"from {f(ms('kitab', 'QÜERTY-Az'), 1)} ms to {f(ms('kitab', 'QÜERTY+6'), 1)} ms", "md", "tex")
+     f"from {f(ms('kitab', 'QÜERTY-Az'), 1)} ms to {f(ms('kitab', 'QÜERTY+6'), 1)} ms", "tex")
 for r in TOP[:6]:
     tail = " of all bigrams)" if r["sıra"] == "1" else ")"
     need("PÜŞUD-un ən böyük SFB-ləri", f"*{r['bigram']}* ({f(float(r['bütün bigramların %-i']), 2)}%{tail}", "md")
@@ -313,7 +318,7 @@ need("Ölçülmüş yuxarı sərhəd", f"({f(float(SAM[('kitab', 'Optimal (ölç
 combos = {(r["SFB_PEN"], r["SAME_HAND_PEN"], r["ROW_JUMP_PEN"]) for r in SENS}
 okc = sum(r["tam sıralama gözlənilən"] == "True" for r in SENS)
 need("Həssaslıq: kombinasiya sayı", f"for all {len(combos)} penalty-weight settings tested", "tex")
-need("Həssaslıq: kombinasiya sayı (md)", f"for all {len(combos)} weight settings tested", "md")
+need("Həssaslıq: kombinasiya sayı (md)", f"for all {len(combos)} weight settings", "md")
 need("Həssaslıq: 81/81", f"({okc}/{len(SENS)})", "md")
 need("Həssaslıq: 81/81", f"holds in {okc} of {len(SENS)} cases", "tex")
 marg = [(float(r["xərc PÜŞUD"]) - float(r["xərc QÜERTY+6"]), r) for r in SENS]
@@ -325,7 +330,7 @@ fact("Ən kiçik fərq (1, 0, 0)-dadır",
 # ---------------------------------------------------------------- 7. Test korpusları və bootstrap
 for m, lab in [(SFB, "Same-finger %"), (HOME, "Home row %"), (COST, "Cost A")]:
     for c, cn in [("şərh", "Comments"), ("vikipediya", "Wikipedia")]:
-        table("Cədvəl 7", "md", "**Table 9.**", f"{lab} | {cn}", [WIDE[m][f"{n} ({c})"] for n in LAY])
+        table("Cədvəl 7", "md", "**Table 10.**", f"{lab} | {cn}", [WIDE[m][f"{n} ({c})"] for n in LAY])
 for c, cn in [("şərh", "comments"), ("vikipediya", "Wikipedia")]:
     v = [WIDE[SFB][f"{n} ({c})"] for n in LAY]
     need("Test korpuslarında SFB", f"{v[0]}%, {v[1]}%, {v[2]}%, and {v[3]}% on {cn}", "tex")
@@ -392,7 +397,8 @@ s6 = f(float(KS[("A", 6)]["acgöz, ən yaxşının qazancının %-i"]), 1)
 need("k=6 payı", f"attain {s6}% of the", "tex")  # md annotasiyasından çıxdı
 need("k=6 payı", f"attains {s6}%", "md", "tex")
 need("Minimum pay (A)", f"at least {f(min(share('A')), 1)}%", "md", "tex")
-need("Minimum pay (B)", f"at least {f(min(share('B')), 1)}% under cost B", "md", "tex")
+need("Minimum pay (B)", f"at least {f(min(share('B')), 1)}% under cost B", "tex")
+need("Minimum pay (B, md)", f"and {f(min(share('B')), 1)}% under cost B", "md")
 need("ILS k=6", f"{KS[('A', 6)]['ILS ən yaxşıya çatan iş'].replace('/', ' of ')} runs", "md")
 fact("Ən yaxşı 6 (A) = (a k) (e m) (f n) (h ə) (i j) (y ü)", KS[("A", 6)]["ən yaxşı dövrlər"] == "(a k) (e m) (f n) (h ə) (i j) (y ü)")
 moved = lambda cyc: set(re.sub(r"[() ]", "", cyc))  # noqa: E731
@@ -540,7 +546,8 @@ need("Yerini dəyişən hərflərin payı (kitab)", f"{f(MV[('kitab', 'QÜERTY+6
 need("Yerini dəyişən hərflərin payı (şərh, viki)",
      f"{f(MV[('şərh', 'QÜERTY+6')], 2)}% on comments, {f(MV[('vikipediya', 'QÜERTY+6')], 2)}% on Wikipedia", "md")
 need("PÜŞUD-un yerini dəyişən hərfləri", f"{f(MV[('kitab', 'PÜŞUD')], 2)}%", "md", "tex")
-need("Annotasiya: 52% / 96%", f"account for {f(MV[('kitab', 'QÜERTY+6')], 0)}% of keystrokes (PÜŞUD", "md", "tex")
+need("Annotasiya: 52% / 96%", f"account for {f(MV[('kitab', 'QÜERTY+6')], 0)}% of keystrokes (PÜŞUD", "tex")
+need("Annotasiya: 52% / 96% (md)", f"carrying {f(MV[('kitab', 'QÜERTY+6')], 0)}% of keystrokes (PÜŞUD", "md")
 need("Annotasiya: 96%", f"{f(MV[('kitab', 'PÜŞUD')], 0)}%)", "md", "tex")
 rel = [-100 * float(MC[(c, VA, "QÜERTY+6 − PÜŞUD")]["ms"]) / ms(c, "PÜŞUD") for c in CORP]
 need("Nisbi fərq (B)", f"{f(min(rel), 1)}–{f(max(rel), 1)}%", "md", "tex")
@@ -598,7 +605,7 @@ CLAB = {"QWERTY-Az": "QÜERTY-Az", "PÜŞUD": "PÜŞUD", "QWERTY+6": "QÜERTY+6"
         "Optimal (cost A)": "Optimal", "Optimal (cost B)": "Optimal (B)"}
 CRAW, ADJ = "C (ms)", "C məşqsiz, n_min=100 (ms)"
 for lab, nm in CLAB.items():
-    table("Cədvəl 6 (C)", "md", "**Table 8.**", lab.replace("Optimal", "Best found"), [f(float(CC[(c, nm)][k]), 2) for k in (CRAW, ADJ) for c in CORP])
+    table("Cədvəl 6 (C)", "md", "**Table 9.**", lab.replace("Optimal", "Best found"), [f(float(CC[(c, nm)][k]), 2) for k in (CRAW, ADJ) for c in CORP])
     table("Cədvəl C (tex)", "tex", r"\label{tab:costC}", lab, [f(float(CC[("kitab", nm)][k]), 2) for k in (CRAW, ADJ)])
 dl = log("dhakal_cost_log.txt")
 pid, npair = re.search(r"seçilmiş ([\d,]+), məlumat verən [\d,]+; düymə cütü \(IKI\) sayı ([\d,]+)", dl).groups()
@@ -695,7 +702,8 @@ need("Skipgram (md)", f"the same-finger factor is {f(float(SKC['eyni barmaq əms
 need("Skipgram (tex)", f"(median {SKC['median SFS (ms)']} vs {SKC['median qeyri-SFS (ms)']} ms; adjusted factor "
      f"{f(float(SKC['eyni barmaq əmsalı exp(γ)']), 3)})", "tex")
 tqs, tas = TG[("kitab", "QÜERTY+6")]["SFS"], TG[("kitab", "QÜERTY-Az")]["SFS"]
-need("Annotasiya: SFS", f"raises same-finger skipgrams from {f(float(tas), 1)}% to {f(float(tqs), 1)}%", "md", "tex")
+need("Annotasiya: SFS", f"raises same-finger skipgrams from {f(float(tas), 1)}% to {f(float(tqs), 1)}%", "tex")
+need("Annotasiya: SFS (md)", f"raise same-finger skipgrams from {f(float(tas), 1)}% to {f(float(tqs), 1)}%", "md")
 
 PEV = {(r["korpus"], r["düzülüş"]): r for r in rows("pareto_eval.csv")}
 FA = next(k for c, k in PEV if c == "kitab" and k.startswith("cəbhə A"))
@@ -1159,10 +1167,18 @@ need("Oxşar yüklər: nümunə", f"{int(_p['n']):,} samples from 8 chains, 4 st
 need("Oxşar yüklər: PÜŞUD", f"With PÜŞUD's loads, the median same-finger rate is {f(_p['təsadüfi: SFB median %'], 2)}% (95% range "
      f"{f(_p['təsadüfi: SFB 2.5%'], 2)}–{f(_p['təsadüfi: SFB 97.5%'], 2)}%; chain medians {f(_p['zəncir medianları: min'], 2)}–"
      f"{f(_p['zəncir medianları: max'], 2)}%), and PÜŞUD's {f(_p['SFB %'], 2)}% is lower than {f(_p['düzülüşdən yüksək SFB payı %'], 2)}% of them", "md")
-need("Oxşar yüklər: PÜŞUD alt hədd", f"The lowest rate found under these loads by simulated annealing is {f(_p['ən aşağı SFB (SA) %'], 2)}% "
-     f"({_p['ən aşağıya çatan SA işi (8-dən)']} of 8 runs)", "md")
-need("Oxşar yüklər: QÜERTY-Az və QÜERTY+6", f"random layouts with them have median rates of {f(_a['təsadüfi: SFB median %'], 2)}% and "
-     f"{f(_q['təsadüfi: SFB median %'], 2)}%, and layouts with {f(_a['ən aşağı SFB (SA) %'], 2)}% and {f(_q['ən aşağı SFB (SA) %'], 2)}% exist", "md")
+need("Oxşar yüklər: PÜŞUD alt hədd", f"{f(_p['ən aşağı SFB (SA) %'], 2)}% within ±1 point ({_p['ən aşağıya çatan SA işi (8-dən)']} of 8 runs)", "md")
+need("Oxşar yüklər: QÜERTY-Az və QÜERTY+6 medianları", f"With the loads of QWERTY-Az and QWERTY+6 the medians are {f(_a['təsadüfi: SFB median %'], 2)}% and {f(_q['təsadüfi: SFB median %'], 2)}%", "md")
+need("Oxşar yüklər: QÜERTY-Az və QÜERTY+6 ən aşağı", f"layouts with {f(_a['ən aşağı SFB (SA) %'], 2)}% and {f(_q['ən aşağı SFB (SA) %'], 2)}% were found", "md")
+_mp, _ma = float(_p["təsadüfi: SFB median %"]), float(_a["təsadüfi: SFB median %"])
+need("Oxşar yüklər: simmetrik müqayisə", f"PÜŞUD's loads raise the typical same-finger rate by about {f(_mp - _ma, 1)} points ({f(_mp, 2)}% against {f(_ma, 2)}%)", "md")
+fact("Oxşar yüklər: yük fərqi PÜŞUD-un bütün artıq SFB-sindən böyükdür", _mp - _ma > float(_p["SFB %"]) - float(_a["SFB %"]))
+need("Oxşar yüklər: yerləşmə", f"PÜŞUD lies {f(_mp - float(_p['SFB %']), 1)} points below the median for its loads, whereas QWERTY-Az lies at the median for its own "
+     f"({f(_a['düzülüşdən yüksək SFB payı %'], 2)}% of its matched layouts have a higher rate)", "md")
+MTOL = {r["tolerantlıq (faiz bəndi)"]: r for r in rows("matched_tolerance.csv")}
+need("Oxşar yüklər: tolerantlıq", f"and {f(MTOL['0.5']['ən aşağı SFB (SA, 4 iş) %'], 2)}% within ±0.5 points, but {f(MTOL['2.0']['ən aşağı SFB (SA, 4 iş) %'], 2)}% within ±2 points, "
+     f"where the median is {f(MTOL['2.0']['təsadüfi: SFB median %'], 2)}% and PÜŞUD is lower than {f(MTOL['2.0']['PÜŞUD-dan yüksək SFB payı %'], 1)}% of the random layouts", "md")
+fact("Tolerantlıq: ±2-də alt hədd kəskin düşür (kövrəkdir)", float(MTOL["2.0"]["ən aşağı SFB (SA, 4 iş) %"]) < 5 < float(MTOL["1.0"]["ən aşağı SFB (SA, 4 iş) %"]))
 need("Oxşar yüklər: sait–samit", f"is {f(_p['təsadüfi: sait–samit median %'], 2)}% ({f(_p['təsadüfi: sait–samit 2.5%'], 2)}–"
      f"{f(_p['təsadüfi: sait–samit 97.5%'], 2)}%), so PÜŞUD's {f(_p['SFB-də sait–samit %'], 1)}% is typical", "md")
 fact("Oxşar yüklər: PÜŞUD-un sait–samit payı 95% aralığındadır",
@@ -1172,9 +1188,8 @@ fact("Oxşar yüklər: QÜERTY-Az və QÜERTY+6 yükləri < 1% SFB-yə imkan ver
      float(_a["ən aşağı SFB (SA) %"]) < 1 and float(_q["ən aşağı SFB (SA) %"]) < 1 and float(_p["ən aşağı SFB (SA) %"]) > 10)
 _half = (float(_p["ən aşağı SFB (SA) %"]) - float(WIDE[SFB]["QÜERTY-Az (kitab)"])) / (float(_p["SFB %"]) - float(WIDE[SFB]["QÜERTY-Az (kitab)"]))
 fact("Oxşar yüklər: alt hədd PÜŞUD-un QÜERTY-Az-dan artıq SFB-sinin təxminən yarısıdır (0,4–0,6)", 0.4 <= _half <= 0.6, str(_half))
-need("Oxşar yüklər: alt həddən yuxarı", f"but {f(float(_p['SFB %']) - float(_p['ən aşağı SFB (SA) %']), 1)} points above the best layout found under the same loads", "md")
-need("Nəticələr: 11% alt hədd", f"the best layout found by our heuristic search has {f(_p['ən aşağı SFB (SA) %'], 0)}% same-finger bigrams", "md")
-need("Annotasiya: 11% alt hədd", f"with these loads the best layout found has {f(_p['ən aşağı SFB (SA) %'], 0)}% same-finger bigrams", "md")
+need("Nəticələr: median", f"Random layouts with such loads have a median same-finger rate of {f(_mp, 1)}%, against {f(_ma, 1)}% with the loads of QWERTY-Az", "md")
+need("Annotasiya: median", f"random layouts with the same loads have a median of {f(_mp, 1)}%", "md")
 absent("Köhnə iddia: yük, yerləşmə yox", "not its letter placement", "md")
 absent("Köhnə səhv: less than halves", "less than halves", "md")
 
@@ -1244,22 +1259,88 @@ need("ABŞ QWERTY (md)", f"The {USQ['eyni yerdə']} letters that the Azerbaijani
      f"of QWERTY-Az; the remaining letter key, W, carries {USQ['W düyməsində']}", "md")
 absent("Köhnə iddia: bütün latın hərfləri yerindədir", "keeps every Latin letter of US QWERTY in place", "md")
 
+# ---------------------------------------------------------------- 40. Yeddinci panel (revision_checks.py)
+_SC = [("transkripsiya olunmuş B", "As transcribed (−33.8 ms)"), ("sürətli / təlimli / təlimsiz: 20 ms üstünlük", "Alternation 20 ms faster"),
+       ("sürətli / təlimli / təlimsiz: 5 ms üstünlük", "Alternation 5 ms faster"), ("fərq yoxdur", "No difference"),
+       ("yavaş: 20 ms geriləmə", "Alternation 20 ms slower"), ("yavaş: 28 ms geriləmə", "Alternation 28 ms slower")]
+BSL = {(r["ssenari"], r["korpus"]): r for r in rows("cost_b_scenarios_layouts.csv")}
+for _s, _lab in _SC:
+    table("Cədvəl 8 (B ssenariləri)", "md", "**Table 8.**", _lab,
+          [f(BSL[(_s, "kitab")][f"{k} (ms)"], 2) for k in ("QÜERTY-Az", "PÜŞUD", "QÜERTY+3", "QÜERTY+6", "Eyni əl +6")])
+fact("B ssenariləri (mütləq): transkripsiya olunmuş sətir measured_cost ilə eynidir",
+     f(BSL[(_SC[0][0], "kitab")]["QÜERTY+6 (ms)"], 1) == f(ms("kitab", "QÜERTY+6"), 1))
+_bl = lambda s_, c, k: float(BSL[(s_, c)][f"{k} (ms)"])  # noqa: E731
+_gain = {s_: _bl(s_, "kitab", "QÜERTY-Az") - _bl(s_, "kitab", "QÜERTY+6") for s_, _ in _SC}
+need("B: QÜERTY-Az üzərində qazanc", f"falls from {f(_gain[_SC[0][0]], 1)} ms as transcribed to {f(_gain[_SC[2][0]], 1)} ms with a 5 ms alternation benefit and "
+     f"{f(_gain[_SC[4][0]], 1)} ms with a 20 ms penalty", "md")
+_q5 = [_bl(_SC[2][0], c, "QÜERTY+3") - _bl(_SC[2][0], c, "QÜERTY+6") for c in CORP]
+_q0 = [_bl(_SC[3][0], c, "QÜERTY+3") - _bl(_SC[3][0], c, "QÜERTY+6") for c in CORP]
+need("QÜERTY+3: 5 ms", f"with a 5 ms benefit QWERTY+3 is within {f(max(abs(x) for x in _q5), 2)} ms of QWERTY+6 on every corpus, and with no benefit it is ahead on every corpus", "md")
+fact("QÜERTY+3: fayda olmayanda hər korpusda QÜERTY+6-dan yaxşı", all(x < 0 for x in _q0))
+fact("QÜERTY+3: A, B, xam C, standart C-də PÜŞUD-dan yaxşı (hər korpus)", all(
+    float(CAND[(c, "QÜERTY+3")][k]) < float(CAND[(c, "PÜŞUD")][k]) for c in CORP for k in ("xərc A", "xərc B (ms)", "C xam (ms)", "C standartlaşdırılmış (ms)")))
+fact("QÜERTY+3: xam C-də hər korpusda QÜERTY+6-dan yaxşı", all(float(CAND[(c, "QÜERTY+3")]["C xam (ms)"]) < float(CAND[(c, "QÜERTY+6")]["C xam (ms)"]) for c in CORP))
+need("QÜERTY+3: R və SFB", f"QWERTY+3 moves 6 letters carrying {f(CAND[('kitab', 'QÜERTY+3')]['R %'], 2)}% of keystrokes", "md")
+
+CFL = {(r["korpus"], r["variant"]): r for r in rows("cost_c_countfill.csv")}
+_cg = lambda c, v, k: float(CFL[(c, v)][f"{k} (ms)"])  # noqa: E731
+_own, _flo = "tezliyə uyğun, öz n", "tezliyə uyğun, n ≥ N_MIN"
+_rg = lambda v: f"{f(min(v), 2)}–{f(max(v), 2)}"  # noqa: E731
+_dpo = [_cg(c, _own, "QÜERTY+6") - _cg(c, _own, "PÜŞUD") for c in CORP]
+_dpf = [_cg(c, _flo, "QÜERTY+6") - _cg(c, _flo, "PÜŞUD") for c in CORP]
+_dao = [_cg(c, _own, "QÜERTY+6") - _cg(c, _own, "QÜERTY-Az") for c in CORP]
+_daf = [_cg(c, _flo, "QÜERTY+6") - _cg(c, _flo, "QÜERTY-Az") for c in CORP]
+fact("C tezliyə uyğun doldurma: QÜERTY+6 hər korpusda PÜŞUD və QÜERTY-Az-dan geri", min(_dpo + _dpf + _dao + _daf) > 0)
+fact("C tezliyə uyğun doldurma: xam C (indiki) cost_c.csv ilə eynidir",
+     all(f(_cg(c, "xam C (indiki)", "QÜERTY+6"), 2) == f(float(CC[(c, "QÜERTY+6")][CRAW]), 2) for c in CORP))
+need("C tezliyə uyğun doldurma (md)", f"QWERTY+6 is behind PÜŞUD on every corpus (by {_rg(_dpo)} ms with each cell's own count, {_rg(_dpf)} ms with counts of at least 100) "
+     f"and also behind QWERTY-Az ({_rg(_dao)} and {_rg(_daf)} ms)", "md")
+fact("C tezliyə uyğun doldurma: optimallar hər doldurmada ən yaxşıdır", all(
+    _cg(c, v, "Optimal") < min(_cg(c, v, k) for k in ("QÜERTY-Az", "PÜŞUD", "QÜERTY+3", "QÜERTY+6", "Eyni əl +6")) for c in CORP for v in (_own, _flo)))
+fact("QÜERTY+3 tezliyə uyğun doldurmada yalnız kitabda PÜŞUD-dan geri", all(
+    (_cg(c, v, "QÜERTY+3") > _cg(c, v, "PÜŞUD")) == (c == "kitab") for c in CORP for v in (_own, _flo)))
+
+_st = lambda n: ERG[("kitab", n)]["uzanma düymələri ([ ] ') %"]  # noqa: E731
+need("Uzanma düymələri", f"carry {_st('QÜERTY-Az')}% of keystrokes in QWERTY-Az, almost all of it ə, against {_st('QÜERTY+6')}% in QWERTY+6 and {_st('PÜŞUD')}% in PÜŞUD", "md")
+need("Roll-lar", f"inward rolls fall from {LMX[('kitab', 'QÜERTY-Az')]['içəri bigram rolu %']}% to {LMX[('kitab', 'QÜERTY+6')]['içəri bigram rolu %']}% and outward rolls from "
+     f"{LMX[('kitab', 'QÜERTY-Az')]['çölə bigram rolu %']}% to {LMX[('kitab', 'QÜERTY+6')]['çölə bigram rolu %']}%", "md")
+KB6 = {(r["korpus"], r["düzülüş"]): r for r in rows("kswap_best6.csv")}
+_b6a = {c: 100 * (float(KB6[(c, "QÜERTY+6 (acgöz A)")]["xərc A"]) / float(KB6[(c, "ən yaxşı 6 (A)")]["xərc A"]) - 1) for c in CORP}
+_b6b = [float(KB6[(c, "QÜERTY+6 (acgöz A)")]["xərc B (ms)"]) - float(KB6[(c, "ən yaxşı 6 (A)")]["xərc B (ms)"]) for c in ("şərh", "vikipediya")]
+need("Ən yaxşı 6: test korpusları", f"is about 1% on books but {f(_b6a['şərh'], 1)}% (comments) and {f(_b6a['vikipediya'], 1)}% (Wikipedia) on the held-out corpora", "md")
+need("Ən yaxşı 6: B test korpusları", f"the best six-swap layout is {_rg(_b6b)} ms better on the held-out corpora", "md")
+fact("Ən yaxşı 6: kitabda A itkisi ~1%", round(_b6a["kitab"]) == 1)
+KS = {(r["model"], r["k"]): r["ILS ən yaxşıya çatan iş"] for r in rows("kswap_optimal.csv")}
+_hits = [int(KS[(m, str(k))].split("/")[0]) for m in ("A", "B") for k in (10, 11, 12)]
+need("ILS vuruşları k ≥ 10", f"for *k* ≥ 10 the best layout was reached in only {min(_hits)}–{max(_hits)} of 16 runs", "md")
+_sv = lambda a, b: 100 * (a - b) / a  # noqa: E731
+need("QÜERTY-Az üzərində qənaət", f"QWERTY+6 lowers cost A by {f(_sv(LONG[('kitab', 'QÜERTY-Az', 'Xərc (aşağı=yaxşı)')], LONG[('kitab', 'QÜERTY+6', 'Xərc (aşağı=yaxşı)')]), 1)}%, "
+     f"cost B by {f(_sv(_bl(_SC[0][0], 'kitab', 'QÜERTY-Az'), _bl(_SC[0][0], 'kitab', 'QÜERTY+6')), 1)}% as transcribed and "
+     f"{f(_sv(_bl(_SC[2][0], 'kitab', 'QÜERTY-Az'), _bl(_SC[2][0], 'kitab', 'QÜERTY+6')), 1)}% with a 5 ms alternation benefit, frequency-standardised C by "
+     f"{f(_sv(float(CC[('kitab', 'QÜERTY-Az')][ADJ]), float(CC[('kitab', 'QÜERTY+6')][ADJ])), 1)}% and raw C by "
+     f"{f(_sv(float(CC[('kitab', 'QÜERTY-Az')][CRAW]), float(CC[('kitab', 'QÜERTY+6')][CRAW])), 1)}% with the frequency-neutral fill, but raw C rises by "
+     f"{f(-_sv(_cg('kitab', _own, 'QÜERTY-Az'), _cg('kitab', _own, 'QÜERTY+6')), 1)}% with a frequency-consistent fill", "md")
+need("Klaviş etiketləri (ABŞ)", f"15 of the {USQ['eyni yerdə']} letters shared with English stay correct", "md")
+fact("Klaviş etiketləri: QÜERTY+6 25 ortaq hərfdən 10-nu köçürür", LMX[("kitab", "QÜERTY+6")]["ABŞ QWERTY ilə ziddiyyət: hərf sayı"] == "10")
+absent("Köhnə iddia: xam C-də bərabərlik", "tied with raw timings", "md")
+absent("Köhnə iddia: yükün yarısı", "account for about half", "md")
+
 # ---- Highlights (Elsevier: 3–5 bənd, hər biri ≤ 85 simvol)
 _hl = RAW["md"][RAW["md"].index("## Highlights"):RAW["md"].index("## Introduction")]
 _hli = [ln[2:] for ln in _hl.splitlines() if ln.startswith("- ")]
 fact("Highlights: 3–5 bənd, hər biri ≤ 85 simvol", 3 <= len(_hli) <= 5 and all(len(x) <= 85 for x in _hli), str([len(x) for x in _hli]))
 need("Highlight 1", f"same-finger bigrams on QWERTY-Az from {f(LONG[('kitab', 'QÜERTY-Az', SFB)], 1)}% to {f(LONG[('kitab', 'QÜERTY+6', SFB)], 1)}%.", "md")
 need("Highlight 3", f"nearly doubles same-finger bigrams, to {f(LONG[('kitab', 'PÜŞUD', SFB)], 1)}%.", "md")
-need("Highlight 4", f"With PÜŞUD's finger loads, the best layout found still has {f(_p['ən aşağı SFB (SA) %'], 0)}% same-finger bigrams.", "md")
-need("Highlight 2", "Gains hold on held-out corpora, and under hybrid digraph costs if alternation helps.", "md")
+need("Highlight 4", f"Random layouts with PÜŞUD's finger loads have a median of {f(_mp, 1)}% same-finger bigrams.", "md")
+need("Highlight 2", "Lower modelled cost than PÜŞUD; under cost B only if hand alternation saves ≥2 ms.", "md")
 absent("Köhnə iddia: skipgram cəzası yoxdur", "no measurable penalty", "md")
 absent("Köhnə iddia: B ölçülmüş xərc", "measured digraph costs", "md")
 need("C standartlaşdırılmış: kəşfiyyat", "which was added post hoc and is exploratory", "md")
 need("C: hüceyrə səviyyəli CI", "These intervals resample cells, not typists", "md")
 absent("Köhnə iddia: 11% alt hədd (floor)", "floor", "md")
 absent("Köhnə iddia: təklif", "as the proposal", "md")
-need("Heuristik nəticə, sübut olunmuş sərhəd deyil", "is a best-found heuristic result, not a proven lower bound", "md")
-need("Highlight 5", f"relocate letters that carry {f(MV[('kitab', 'QÜERTY+6')], 0)}% of keystrokes", "md")
+need("Heuristik nəticə, sübut olunmuş sərhəd deyil", "are best-found heuristic results, not proven lower bounds", "md")
+need("Highlight 5", f"The 12 moved letters carry {f(MV[('kitab', 'QÜERTY+6')], 0)}% of keystrokes; relearning costs are unmeasured.", "md")
 _abs = RAW["md"][RAW["md"].index("## Abstract") + 11:RAW["md"].index("**Keywords")]
 fact("Annotasiya ≤ 250 söz", len(_abs.split()) <= 250, str(len(_abs.split())))
 
