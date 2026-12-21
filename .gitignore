@@ -81,11 +81,10 @@ token*.json
 *.mov
 Thumbs.db
 desktop.ini
-# data/: korpuslar data_prep.py ilə sabit mənbələrdən (SHA-256) yenidən yaradılır; yalnız əl ilə hazırlanmış
-# və ya başqa yolla əldə olunmayan kiçik istinad faylları repoya daxildir
+# data/: korpuslar data_prep.py ilə sabit mənbələrdən (SHA-256) yenidən yaradılır; yalnız kiçik istinad
+# faylları repoya daxildir. İşeri & Ekşioğlu (2015) cədvəlləri (data/iseri2015_*.txt) müəllif hüququna görə
+# paylanmır (22.12.2026-dan; README, "İşeri–Ekşioğlu files")
 data/*
-!data/iseri2015_table3.txt
-!data/iseri2015_table6_lower.txt
 !data/raw/
 data/raw/*
 !data/raw/KBDAZEL_kbdlayout.info.klc

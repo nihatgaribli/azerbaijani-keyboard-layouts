@@ -17,6 +17,7 @@ Bootstrap: bootstrap.py ilə eyni vahidlər, SEED = 42, 2000 təkrar.
 Nəticə: results/measured_cost.csv, results/measured_kcurve.csv
 """
 import csv
+import hashlib
 import os
 import sys
 
@@ -37,9 +38,34 @@ for (r, c) in POS:
 LEFT = set(range(1, 16))  # 1–15 sol əl, 16–32 sağ əl
 
 
-def load_table6():
+# İşeri & Ekşioğlu (2015) cədvəlləri repoda deyil (müəllif hüququ; README, "İşeri–Ekşioğlu files").
+# Oxucu onları orijinal məqalədən köçürür; köçürmə məqalədəki nəticələrlə eyni olsun deyə
+# rəqəmlərin kanonik SHA-256 xülasəsi yoxlanılır (şərh sətirləri və boşluqlar nəzərə alınmır).
+T6_DIGEST = "d44cfbe1c3d6c20c32e8d3be91d45744db58d5abef95aa5a8c929078a9c6a81c"
+T3_DIGEST = "0141658a02c558e9cb5ee6c0276c071feedb125432e8caae4e52ad18d742c6c3"
+
+
+def iseri_path(name):
+    path = os.path.join(DATA, name)
+    if not os.path.exists(path):
+        sys.exit(f"{path} yoxdur. Bu fayl İşeri & Ekşioğlu (2015, Int. J. Industrial Ergonomics 48, "
+                 "127–138) məqaləsindən köçürülməlidir və repoda paylanmır; format və yoxlama "
+                 "üçün README-dəki \"İşeri–Ekşioğlu files\" bölməsinə baxın.")
+    return path
+
+
+def check_digest(name, rows, expected):
+    got = hashlib.sha256("\n".join(rows).encode("utf-8")).hexdigest()
+    if got != expected:
+        print(f"  XƏBƏRDARLIQ: {name} rəqəmləri məqalədə istifadə olunan köçürmədən fərqlənir "
+              f"(sha256 {got[:12]}…, gözlənilən {expected[:12]}…); B nəticələri fərqli olacaq.")
+    return got
+
+
+def load_table6(verify=True):
     C = np.zeros((33, 33))
-    with open(os.path.join(DATA, "iseri2015_table6_lower.txt"), encoding="utf-8") as f:
+    rows = []
+    with open(iseri_path("iseri2015_table6_lower.txt"), encoding="utf-8") as f:
         for line in f:
             if line.startswith("#") or not line.strip():
                 continue
@@ -47,14 +73,17 @@ def load_table6():
             vals = [float(v) for v in vals.split()]
             i = int(i)
             assert len(vals) == i, (i, len(vals))
+            rows.append(f"{i}:" + " ".join(f"{v:g}" for v in vals))
             for j, v in enumerate(vals, start=1):
                 C[i, j] = C[j, i] = v
+    if verify:
+        check_digest("Table 6", sorted(rows, key=lambda r: int(r.split(":")[0])), T6_DIGEST)
     return C
 
 
-def load_table3():
+def load_table3(verify=True):
     out = {}
-    with open(os.path.join(DATA, "iseri2015_table3.txt"), encoding="utf-8") as f:
+    with open(iseri_path("iseri2015_table3.txt"), encoding="utf-8") as f:
         for line in f:
             if line.startswith("#") or not line.strip():
                 continue
@@ -62,6 +91,8 @@ def load_table3():
             key = (min(int(i), int(j)), max(int(i), int(j)))
             assert key not in out, f"təkrar cüt {key}"
             out[key] = float(m)
+    if verify:
+        check_digest("Table 3", [f"{i} {j} {m:g}" for (i, j), m in sorted(out.items())], T3_DIGEST)
     return out
 
 

@@ -81,12 +81,17 @@ Participant data (`data/study/`) is excluded from the repository.
 | Book corpus (`data/book.txt`) | NijatZeynalov/norvig-s-spell-checker-algorithm-for-azerbaijani-language | GPL-3.0 |
 | Comments (`data/comments.txt`) | evrenaykac/SentimentLabeledComments (Aykaç, 2025; see also Aykaç et al., 2026, IEEE Access, doi:10.1109/ACCESS.2026.3659042), original `.xlsx` | MIT |
 | Wikipedia sample (`data/wiki.txt`, `docs/stimuli/`, `study/typing_test.html`) | wikimedia/wikipedia `20231101.az`; source article of each sentence in `docs/stimuli/sources.csv` | CC BY-SA 4.0 (see `docs/stimuli/README.md`) |
-| Digraph costs (`data/iseri2015_*.txt`) | Transcribed from İşeri & Ekşioğlu (2015), *Int. J. Industrial Ergonomics* 48, 127–138 | Cite the original paper; permission to keep the transcription public has been requested from the authors (see below) |
+| Digraph costs (`data/iseri2015_*.txt`, not included) | Transcribed from Tables 3 and 6 of İşeri & Ekşioğlu (2015), *Int. J. Industrial Ergonomics* 48, 127–138 | Copyright of the original publisher; not redistributed (see below) |
 | KBDAZEL definition (`data/raw/KBDAZEL_kbdlayout.info.klc`) | kbdlayout.info export of Windows `kbdazel.dll` | © Microsoft; used as reference |
 
-The corpus files (`data/book.txt`, `data/comments.txt`, `data/wiki.txt`) are not stored in the repository: `data_prep.py` rebuilds them from the pinned sources and verifies their hashes. Only the small reference files (`data/iseri2015_*.txt`, `data/raw/KBDAZEL_kbdlayout.info.klc`, `data/raw/xkb_symbols_az`) are included.
+The corpus files (`data/book.txt`, `data/comments.txt`, `data/wiki.txt`) are not stored in the repository: `data_prep.py` rebuilds them from the pinned sources and verifies their hashes. Only the small reference files `data/raw/KBDAZEL_kbdlayout.info.klc` and `data/raw/xkb_symbols_az` are included.
 
-**İşeri–Ekşioğlu files.** If the authors refuse permission, `data/iseri2015_*.txt` will be removed from the repository and from all later releases, and a new Zenodo version will be made. Cost B can then be reproduced by transcribing Table 6 (and Table 3 for variant B′) of the original paper into the same file format; every other result is unaffected. Earlier Zenodo versions (0.6 onwards) that contain the files would be handled through Zenodo support.
+**İşeri–Ekşioğlu files.** Cost B uses Tables 3 and 6 of İşeri & Ekşioğlu (2015). Our transcription was included in versions 0.6 and 0.7; from version 0.8 it is not redistributed, because permission to share it could not be obtained. To reproduce cost B, enter the tables from the original paper in two UTF-8 text files (lines starting with `#` are comments; key numbers follow Fig. 1 of that paper: top row 1, 4, …, 28, 30, 32; home row 2, 5, …, 29, 31; bottom row 3, 6, …, 27):
+
+- `data/iseri2015_table6_lower.txt`: the lower triangle of Table 6 (interkey times in ms), one line per key `i: v1 v2 … vi`, giving the values for keys 1…i;
+- `data/iseri2015_table3.txt`: the 241 same-hand pairs of Table 3, one line per pair `i j m`.
+
+`measured_cost.py` stops with a message if the files are missing, and warns if the entered values differ from the transcription used in the paper (it compares a SHA-256 digest of the numbers, ignoring comments and spacing). Every result that does not use cost B is reproduced without these files.
 
 The code is released under the MIT licence (`LICENSE`). Data files keep the licences of their sources.
 
