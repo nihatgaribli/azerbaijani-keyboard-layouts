@@ -93,7 +93,7 @@ Proqram real Chrome-da avtomatik yoxlanılıb: tam sessiyalar, fayl yükləmə, 
 
 ### 8. GitHub repozitoriyası — ✅ edildi (06.12.2026)
 
-Repo public-dir: https://github.com/nihatgaribli/azerbaijani-keyboard-layouts. Göndəriş versiyası v0.7 Zenodo-da arxivləşdirilib: https://doi.org/10.5281/zenodo.24892363 (v0.6: 10.5281/zenodo.24887171). Məqalədə v0.7 və bütün versiyaların DOI-si (10.5281/zenodo.24887170) yazılıb.
+Repo public-dir: https://github.com/nihatgaribli/azerbaijani-keyboard-layouts. Göndəriş versiyası v0.8 (22.12.2026) Zenodo-da arxivləşdirilib: https://doi.org/10.5281/zenodo.25513440 (v0.7: 10.5281/zenodo.24892363; v0.6: 10.5281/zenodo.24887171). Məqalədə v0.8 və bütün versiyaların DOI-si (10.5281/zenodo.24887170) yazılıb.
 
 ---
 
@@ -152,7 +152,7 @@ PLOS ONE-da nəşr haqqı (APC) var, siz isə ödənişsiz jurnal istədiniz. On
 4. **Cover letter.** `paper/ijie/cover_letter.md`: tarixi yazın, oxuyun, PDF-ə çevirin.
 5. ~~**Aykaç-a yazın**~~ Göndərildi (06.12.2026); Aykaç cavab verdi, istədiyi istinad (IEEE Access 2026) əlavə olundu. İstəsəniz göndərişdən sonra əlyazmanı ona göndərə bilərsiniz (oxumağı təklif edib). Ekşioğlu-ya da (İşeri cədvəllərinin repoda saxlanması üçün icazə + 10 uyğunsuz xana) göndərildi. Ekşioğlu 22.12.2026-ya qədər cavab vermədi, ona görə cədvəl faylları repodan çıxarıldı (v0.8-dən; README, "İşeri–Ekşioğlu files"). Xatırlatma 22.12.2026-da göndərildi (6 dekabr yazışmasının davamı kimi); icazə gəlsə fayllar geri qaytarıla bilər, etiraz gəlsə Claude-a göstərin (Zenodo v0.6/v0.7 üçün dəstəyə müraciət).
 5a. ~~**Seçim tarixçəsini təsdiqləyin.**~~ Təsdiqlədiniz (06.12.2026): 6 dəyişmə şərhlərə baxmazdan əvvəl seçilib; Methods bölməsi buna uyğun yazılıb.
-5b. **Göndərişdən dərhal əvvəl yeni release.** Rəydən sonrakı dəyişikliklər v0.7-də yoxdur. Göndərməzdən əvvəl Claude-a deyin, v0.8 release-i yaradılsın (məqalə concept DOI göstərdiyi üçün mətndə dəyişiklik lazım deyil).
+5b. ~~**Göndərişdən dərhal əvvəl yeni release**~~ ✅ v0.8 yaradıldı (22.12.2026). Göndəriş paketi: `paper/ijie/ijie_submission.zip`, müraciət məktubu: `paper/ijie/cover_letter.pdf`.
 6. **Göndərin.** Elsevier Editorial Manager: `manuscript.pdf`, `highlights.txt`, cover letter; ORCID. Ətraflısı: `paper/ijie/submission_notes.md`.
 7. **İstəyə görə:** preprint-i arXiv-ə qoyun (pulsuzdur, görünürlüyü artırır). Elsevier buna icazə verir, amma jurnalın paylaşma qaydasını yoxlayın.
 
