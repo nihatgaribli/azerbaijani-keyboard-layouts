@@ -19,7 +19,7 @@ Everything is also in `ijie_submission.zip`.
 | `figures/Figure_1.pdf` … `Figure_5.pdf` | Artwork as separate files, vector PDF with embedded fonts (TIFF versions also provided) |
 | `highlights.docx` (or `highlights.txt`) | Separate editable file with "highlights" in the name; 5 bullets, each at most 85 characters |
 | Declarations tool output (.docx) | Generate with Elsevier's declarations tool, select "I have nothing to declare", upload at "attach files" |
-| Cover letter | `cover_letter.md`: add the date, convert to PDF |
+| Cover letter | `cover_letter.pdf` (built from `cover_letter.md`; if you submit on another day, change the date there and rebuild) |
 
 ## What the manuscript already meets
 
@@ -29,7 +29,7 @@ Everything is also in `ijie_submission.zip`.
 - Figures cited and numbered, captions with title and description; text in figures Arial, at least 8 pt.
 - Author–year citations; references alphabetical with DOIs (any consistent style is accepted at submission).
 - Title page: name, affiliation with full postal address (Baku State University, Academician Zahid Khalilov Street 33, AZ1148 Baku, Azerbaijan; taken from the university's own pages), corresponding author e-mail.
-- Declarations section before the reference list: CRediT; competing interests (none); funding (the journal's standard sentence); data availability (GitHub; Zenodo version 0.7, concept DOI 10.5281/zenodo.24887170; research data Option C); "Declaration of generative AI and AI-assisted technologies in the manuscript preparation process" in the journal's wording.
+- Declarations section before the reference list: CRediT; competing interests (none); funding (the journal's standard sentence); data availability (GitHub; Zenodo version 0.8, concept DOI 10.5281/zenodo.24887170; research data Option C); "Declaration of generative AI and AI-assisted technologies in the manuscript preparation process" in the journal's wording.
 - British English throughout; no he/she.
 
 ## Before submitting (author)
@@ -37,11 +37,11 @@ Everything is also in `ijie_submission.zip`.
 1. Read `manuscript.pdf` in full.
 2. Generate the declarations .docx with Elsevier's tool.
 3. Submission system: ORCID, choose **Subscription**, optional SSRN preprint, optional suggested reviewers (people you know of, with no conflict of interest).
-4. Y. E. Aykaç replied (6 December 2026): the use is fine; the citation he asked for is in the paper. He offered to read the manuscript. The reply from M. Ekşioğlu (tables) can come after submission; if Ekşioğlu objects, remove the tables from the repository.
+4. Y. E. Aykaç replied (6 December 2026): the use is fine; the citation he asked for is in the paper. He offered to read the manuscript. M. Ekşioğlu has not replied (reminder sent 22 December 2026); submission does not depend on it, see *Third-party material*.
 
 Fallback journals, all free for the author: *International Journal of Human–Computer Interaction*, *Behaviour & Information Technology*, *International Journal on Artificial Intelligence Tools*, *Hittite Journal of Science and Engineering* (diamond open access).
 
 ## Third-party material
 
 - **İşeri & Ekşioğlu (2015), Table 6 and Table 3.** The manuscript does not reproduce these tables. It uses the transcribed values for computation (cost B) and cites the paper. Permission to keep the transcription public was requested from M. Ekşioğlu on 6 December 2026; there was no reply by 22 December 2026, so the files (`data/iseri2015_*.txt`) were removed from the repository from version 0.8 on, and the Data statement says they are not redistributed. Readers with access to the paper can enter the tables; `measured_cost.py` checks them against a SHA-256 digest of our transcription (README, "İşeri–Ekşioğlu files"). Versions 0.6 and 0.7 on Zenodo and the git history still contain the files; if the authors or the publisher object, ask Zenodo support to restrict those versions. If permission arrives later, the files can be added back.
-- **Cover letter date.** `cover_letter.md` keeps `[TODO: date]` on purpose until the submission day.
+- **Cover letter date.** Set to 22 December 2026; change it in `cover_letter.md` and run `build_ijie.py` again if the submission day is different.

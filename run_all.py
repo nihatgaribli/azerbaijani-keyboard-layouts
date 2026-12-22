@@ -17,6 +17,12 @@ STEPS = ["analysis", "kcurve", "sensitivity", "bootstrap", "measured_cost",
          "sa_measured", "sa_model", "kswap_optimal", "robustness", "pusud_original", "learning_burden", "pareto", "trigram_metrics", "dhakal_cost", "reviewer_checks", "revision_checks", "plots", "make_stimuli", "make_baseline_block", "stimuli_attribution", "make_keyboards",
          "make_typing_test", "power_analysis", "power_sim", "study_design_checks", "tests/test_lmm", "tests/test_analyze_study", "paper/ijie/build_ijie",
          "tests/check_paper_numbers"]
+# İşeri & Ekşioğlu (2015) cədvəllərini (data/iseri2015_*.txt; repoda paylanmır, README) tələb edən addımlar.
+# Fayllar yoxdursa ötürülür və repodakı hazır nəticələri qalır.
+NEEDS_ISERI = {"measured_cost", "sa_measured", "kswap_optimal", "robustness", "pusud_original", "learning_burden", "pareto",
+               "dhakal_cost", "reviewer_checks", "revision_checks", "power_sim", "study_design_checks",
+               "tests/test_analyze_study"}
+ISERI_FILES = ["iseri2015_table6_lower.txt", "iseri2015_table3.txt"]
 
 
 def software_versions():
@@ -42,7 +48,14 @@ def main():
     if "--from" in sys.argv:   # yarımçıq qalmış işləməni davam etdirmək üçün: python run_all.py --from power_sim
         start = sys.argv[sys.argv.index("--from") + 1]
         steps = steps[steps.index(start):]
+    missing = [f for f in ISERI_FILES if not os.path.exists(os.path.join(ROOT, "data", f))]
+    if missing:
+        print(f"data/ qovluğunda yoxdur: {', '.join(missing)}. Cost B tələb edən addımlar ötürülür "
+              "(README, \"İşeri–Ekşioğlu files\").", flush=True)
     for name in steps:
+        if missing and name in NEEDS_ISERI:
+            print(f"{os.path.basename(name):18} ÖTÜRÜLDÜ", flush=True)
+            continue
         t = time.time()
         log = os.path.join(ROOT, "results", f"{os.path.basename(name)}_log.txt")
         with open(log, "w", encoding="utf-8") as f:

@@ -277,8 +277,12 @@ def main():
     pages = re.search(r"Output written on manuscript.pdf \((\d+) pages", log)
     warn = [ln for ln in log.splitlines() if "Warning" in ln and "Overfull" not in ln and "float specifier" not in ln]
     over = len(re.findall(r"Overfull \\hbox", log))
+    # Müraciət məktubu: cover_letter.md → PDF (Cambria: ə, ş, İ, Ü var)
+    subprocess.run(["pandoc", "-f", "markdown", "cover_letter.md", "-o", "cover_letter.pdf", "--pdf-engine=xelatex",
+                    "-V", "mainfont=Cambria", "-V", "fontsize=11pt", "-V", "papersize=a4", "-V", "geometry:margin=2.3cm",
+                    "-V", "pagestyle=empty"], cwd=HERE, check=True)
     with zipfile.ZipFile(os.path.join(HERE, "ijie_submission.zip"), "w", zipfile.ZIP_DEFLATED) as z:
-        for f in ["manuscript.pdf", "manuscript.tex", "references.bib", "highlights.txt", "highlights.docx"] + \
+        for f in ["manuscript.pdf", "manuscript.tex", "references.bib", "highlights.txt", "highlights.docx", "cover_letter.pdf"] + \
                  [f"figures/Figure_{n}.{e}" for n in sorted(figs) for e in ("pdf", "tif")]:
             z.write(os.path.join(HERE, f), f)
     print(f"manuscript.pdf: {pages.group(1) if pages else '?'} səhifə; istinad olunan mənbə: {len(set(used))}; "

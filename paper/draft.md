@@ -8,7 +8,7 @@
 
 \* Corresponding author: qaribli.nihat.nemat@bsu.edu.az (ORCID 0009-0003-4755-6356)
 
-*Draft v0.7 (target: International Journal of Industrial Ergonomics), 6 December 2026. All numbers are produced by the scripts in the project repository (`run_all.py`); see Software and reproducibility.*
+*Draft v0.8 (target: International Journal of Industrial Ergonomics), 22 December 2026. All numbers are produced by the scripts in the project repository (`run_all.py`); see Software and reproducibility.*
 
 ---
 
@@ -187,7 +187,7 @@ We estimate 95% percentile bootstrap confidence intervals (2,000 resamples, seed
 
 ### Software and reproducibility
 
-**Code.** All analyses are written in Python 3.14.5 with NumPy 2.4.4, SciPy 1.17.1, Matplotlib 3.10.9, openpyxl 3.1.5 and PyArrow 24.0.0; statsmodels 0.15.0 is used only to validate the mixed-model code of the user-study analysis (`results/software_versions.csv`). The code, all result files and the small reference files (the Windows and xkb layout definitions) are available at https://github.com/nihatgaribli/azerbaijani-keyboard-layouts and archived at Zenodo (version 0.7; https://doi.org/10.5281/zenodo.24887170 resolves to the latest version). `python run_all.py --prep` downloads the source data, verifies their SHA-256 hashes, and regenerates every number and figure in this paper; on a 16-core machine the full run takes about 5 h, most of it in simulations for the planned user study, which are not part of this paper's results. All random seeds are fixed. A script compares every number reported in the text and tables with the output files (`tests/check_paper_numbers.py`).
+**Code.** All analyses are written in Python 3.14.5 with NumPy 2.4.4, SciPy 1.17.1, Matplotlib 3.10.9, openpyxl 3.1.5 and PyArrow 24.0.0; statsmodels 0.15.0 is used only to validate the mixed-model code of the user-study analysis (`results/software_versions.csv`). The code, all result files and the small reference files (the Windows and xkb layout definitions) are available at https://github.com/nihatgaribli/azerbaijani-keyboard-layouts and archived at Zenodo (version 0.8; https://doi.org/10.5281/zenodo.24887170 resolves to the latest version). `python run_all.py --prep` downloads the source data, verifies their SHA-256 hashes and, once the two tables behind cost B have been entered (see *Data* below), regenerates every number and figure in this paper; without these tables it skips the scripts that need them and keeps their archived output files; on a 16-core machine the full run takes about 5 h, most of it in simulations for the planned user study, which are not part of this paper's results. All random seeds are fixed. A script compares every number reported in the text and tables with the output files (`tests/check_paper_numbers.py`).
 
 **Data.** The corpora are derived from third-party datasets (licences GPL-3.0, MIT and CC BY-SA 4.0). They are not stored in the repository; `data_prep.py` rebuilds them from the pinned sources, and the result is identical byte for byte. The digraph costs of cost B are transcribed from Tables 3 and 6 of İşeri and Ekşioğlu (2015) and are not redistributed; readers with access to that paper can enter them in the documented format, and the code checks the entered values against a SHA-256 digest of our transcription. The 136M Keystrokes data are free for non-commercial research with attribution (Dhakal et al., 2018); we do not redistribute them, and `data_prep.py` downloads them and verifies their hash.
 
@@ -525,7 +525,7 @@ This research did not receive any specific grant from funding agencies in the pu
 
 ### Data availability
 
-Code and results are available at https://github.com/nihatgaribli/azerbaijani-keyboard-layouts and archived at Zenodo (version 0.7; https://doi.org/10.5281/zenodo.24887170 resolves to the latest version); the corpora are rebuilt from pinned public sources by `data_prep.py`; the sources and licences of the corpora and the access conditions of the 136M Keystrokes data are given under *Software and reproducibility*.
+Code and results are available at https://github.com/nihatgaribli/azerbaijani-keyboard-layouts and archived at Zenodo (version 0.8; https://doi.org/10.5281/zenodo.24887170 resolves to the latest version); the corpora are rebuilt from pinned public sources by `data_prep.py`; the sources and licences of the corpora and the access conditions of the 136M Keystrokes data are given under *Software and reproducibility*.
 
 ### Declaration of generative AI and AI-assisted technologies in the manuscript preparation process
 

@@ -19,7 +19,7 @@ python -X utf8 run_all.py --prep
 ```
 
 - **Run time.** About 5 h on 16 cores (measured 06.12.2026): about 26 min for the corpus analyses, 2 h 43 min for `power_sim.py` and 1 h 56 min for `study_design_checks.py`. `data_prep.py` also downloads the 136M Keystrokes archive (1.5 GB, non-commercial research licence with attribution); it is not redistributed.
-- **What it does.** It downloads the corpora into `data/raw/` (pinned to fixed commits and verified by SHA-256) and regenerates every number in `results/` and every figure in `results/figures/`.
+- **What it does.** It downloads the corpora into `data/raw/` (pinned to fixed commits and verified by SHA-256) and regenerates every number in `results/` and every figure in `results/figures/`. This needs the two İşeri–Ekşioğlu tables, which are not included (see below); without them, the scripts that need them are skipped and their archived outputs in `results/` are kept.
 - **Seeds.** All random seeds are fixed.
 - **Logs.** Each script writes its output to `results/<script>_log.txt`.
 
@@ -91,7 +91,7 @@ The corpus files (`data/book.txt`, `data/comments.txt`, `data/wiki.txt`) are not
 - `data/iseri2015_table6_lower.txt`: the lower triangle of Table 6 (interkey times in ms), one line per key `i: v1 v2 … vi`, giving the values for keys 1…i;
 - `data/iseri2015_table3.txt`: the 241 same-hand pairs of Table 3, one line per pair `i j m`.
 
-`measured_cost.py` stops with a message if the files are missing, and warns if the entered values differ from the transcription used in the paper (it compares a SHA-256 digest of the numbers, ignoring comments and spacing). Every result that does not use cost B is reproduced without these files.
+`run_all.py` skips the scripts that need these files if they are missing (`NEEDS_ISERI`), and `measured_cost.py` warns if the entered values differ from the transcription used in the paper (it compares a SHA-256 digest of the numbers, ignoring comments and spacing). Some skipped scripts also compute results for costs A and C, so those outputs are not regenerated without the tables either.
 
 The code is released under the MIT licence (`LICENSE`). Data files keep the licences of their sources.
 
